@@ -258,9 +258,20 @@ export default function PortfolioScreen() {
             style={[styles.hero, isDarkMode && styles.heroDark, isMedium && styles.heroCompact]}
           >
             <View pointerEvents="none" style={styles.heroSkyGlow} />
-            <View pointerEvents="none" style={styles.heroCloudOne} />
-            <View pointerEvents="none" style={styles.heroCloudTwo} />
-            <View pointerEvents="none" style={styles.heroMeadow} />
+            <View pointerEvents="none" style={styles.heroCloudOne}>
+              <Ionicons name="flower-outline" size={42} color="#75548A" />
+            </View>
+            <View pointerEvents="none" style={styles.heroCloudTwo}>
+              <Ionicons name="heart-outline" size={44} color="#557359" />
+            </View>
+            <View
+              pointerEvents="none"
+              style={[styles.heroMeadow, isDarkMode && styles.heroFloorDark]}
+            />
+            <View
+              pointerEvents="none"
+              style={[styles.heroRug, isDarkMode && styles.heroRugDark]}
+            />
             <View
               style={[
                 styles.heroCopy,
@@ -515,71 +526,96 @@ export default function PortfolioScreen() {
               dark={isDarkMode}
             />
 
-            <View style={styles.projectGrid}>
-              {projectsData.map((project, index) => (
-                <View
-                  key={project.id}
-                  style={[
-                    styles.projectCard,
-                    { width: isMedium ? '100%' : '48.5%' },
-                    index % 2 === 1 && !isMedium && styles.projectCardOffset,
-                    !isMedium && (index % 2 === 0 ? styles.tiltLeft : styles.tiltRight),
-                  ]}
-                >
+            <View
+              style={[
+                styles.pegboard,
+                isDarkMode && styles.pegboardDark,
+                isCompact && styles.pegboardCompact,
+              ]}
+            >
+              <View pointerEvents="none" style={styles.pegboardHoles}>
+                {Array.from({ length: 108 }).map((_, index) => (
+                  <View key={index} style={styles.pegboardHoleCell}>
+                    <View style={[styles.pegboardHole, isDarkMode && styles.pegboardHoleDark]} />
+                  </View>
+                ))}
+              </View>
+              <View style={styles.pegboardLabel}>
+                <Ionicons name="push-outline" size={15} color="#70472F" />
+                <Text style={styles.pegboardLabelText}>Pinned work</Text>
+              </View>
+
+              <View style={styles.projectGrid}>
+                {projectsData.map((project, index) => (
                   <View
+                    key={project.id}
                     style={[
-                      styles.projectImageWrap,
-                      index % 3 === 0
-                        ? styles.projectImageSage
-                        : index % 3 === 1
-                          ? styles.projectImageCoral
-                          : styles.projectImageCream,
+                      styles.projectCard,
+                      isDarkMode && styles.projectCardDark,
+                      { width: isMedium ? '100%' : '48.5%' },
+                      index % 2 === 1 && !isMedium && styles.projectCardOffset,
+                      !isMedium && (index % 2 === 0 ? styles.tiltLeft : styles.tiltRight),
                     ]}
                   >
-                    <View style={[styles.cardTape, index % 2 === 1 && styles.cardTapeAlt]} />
-                    <Text style={styles.projectIndex}>0{index + 1}</Text>
-                    <Image source={project.image} style={styles.projectImage} resizeMode="contain" />
-                  </View>
-                  <View style={styles.projectContent}>
-                    <View style={styles.projectTitleRow}>
-                      <Text style={[styles.projectTitle, isDarkMode && styles.strongTextDark]}>
-                        {project.name}
-                      </Text>
-                      <Pressable
-                        accessibilityLabel={`Open ${project.name} GitHub repository`}
-                        onPress={() => openLink(project.githubRepoUrl)}
-                        style={styles.roundLink}
-                      >
-                        <Ionicons name="arrow-up-outline" size={19} color={palette.paper} />
-                      </Pressable>
-                    </View>
-                    <Text
-                      style={[styles.projectDescription, isDarkMode && styles.bodyTextDark]}
+                    <View
+                      style={[
+                        styles.projectImageWrap,
+                        index % 3 === 0
+                          ? styles.projectImageSage
+                          : index % 3 === 1
+                            ? styles.projectImageCoral
+                            : styles.projectImageCream,
+                      ]}
                     >
-                      {project.description}
-                    </Text>
-                    <View style={styles.pillRow}>
-                      {project.skills.slice(0, 4).map((skill) => (
-                        <Pill key={skill} dark={isDarkMode}>
-                          {skill}
-                        </Pill>
-                      ))}
+                      <View style={[styles.cardTape, index % 2 === 1 && styles.cardTapeAlt]} />
+                      <Text style={styles.projectIndex}>0{index + 1}</Text>
+                      <Image
+                        source={project.image}
+                        style={styles.projectImage}
+                        resizeMode="contain"
+                      />
                     </View>
-                    <View style={styles.projectLinks}>
-                      <Pressable onPress={() => openLink(project.videoDemoUrl)}>
-                        <Text style={[styles.inlineLink, isDarkMode && styles.strongTextDark]}>
-                          View demo
+                    <View style={styles.projectContent}>
+                      <View style={styles.projectTitleRow}>
+                        <Text style={[styles.projectTitle, isDarkMode && styles.strongTextDark]}>
+                          {project.name}
                         </Text>
-                      </Pressable>
-                      <Pressable onPress={() => openLink(project.githubRepoUrl)}>
-                        <Text style={[styles.inlineLink, isDarkMode && styles.strongTextDark]}>
-                          Source code
-                        </Text>
-                      </Pressable>
+                        <Pressable
+                          accessibilityLabel={`Open ${project.name} GitHub repository`}
+                          onPress={() => openLink(project.githubRepoUrl)}
+                          style={styles.roundLink}
+                        >
+                          <Ionicons name="arrow-up-outline" size={19} color={palette.paper} />
+                        </Pressable>
+                      </View>
+                      <Text
+                        style={[styles.projectDescription, isDarkMode && styles.bodyTextDark]}
+                      >
+                        {project.description}
+                      </Text>
+                      <View style={styles.pillRow}>
+                        {project.skills.slice(0, 4).map((skill) => (
+                          <Pill key={skill} dark={isDarkMode}>
+                            {skill}
+                          </Pill>
+                        ))}
+                      </View>
+                      <View style={styles.projectLinks}>
+                        <Pressable onPress={() => openLink(project.videoDemoUrl)}>
+                          <Text style={[styles.inlineLink, isDarkMode && styles.strongTextDark]}>
+                            View demo
+                          </Text>
+                        </Pressable>
+                        <Pressable onPress={() => openLink(project.githubRepoUrl)}>
+                          <Text style={[styles.inlineLink, isDarkMode && styles.strongTextDark]}>
+                            Source code
+                          </Text>
+                        </Pressable>
+                      </View>
                     </View>
                   </View>
-                </View>
-              ))}
+                ))}
+              </View>
             </View>
           </View>
 
@@ -946,7 +982,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: '6%',
     overflow: 'hidden',
-    backgroundColor: '#F8D7E5',
+    backgroundColor: '#EBCFC2',
   },
   heroDark: { backgroundColor: '#242132' },
   heroCompact: { flexDirection: 'column', gap: 56, paddingTop: 58 },
@@ -957,38 +993,60 @@ const styles = StyleSheet.create({
     width: 680,
     height: 390,
     borderRadius: 340,
-    backgroundColor: 'rgba(255,247,232,0.5)',
+    backgroundColor: 'rgba(255,225,165,0.48)',
     transform: [{ rotate: '-8deg' }],
   },
   heroCloudOne: {
     position: 'absolute',
-    top: 82,
+    top: 86,
     left: '4%',
-    width: 180,
-    height: 55,
-    borderRadius: 40,
-    backgroundColor: 'rgba(255,255,255,0.5)',
+    width: 150,
+    height: 108,
+    borderRadius: 5,
+    borderWidth: 9,
+    borderColor: 'rgba(255,254,248,0.82)',
+    backgroundColor: '#D8C7ED',
+    alignItems: 'center',
+    justifyContent: 'center',
+    transform: [{ rotate: '-5deg' }],
   },
   heroCloudTwo: {
     position: 'absolute',
-    top: 160,
-    right: '8%',
-    width: 240,
-    height: 70,
-    borderRadius: 45,
-    backgroundColor: 'rgba(255,255,255,0.38)',
+    top: 112,
+    right: '5%',
+    width: 174,
+    height: 124,
+    borderRadius: 5,
+    borderWidth: 9,
+    borderColor: 'rgba(255,254,248,0.78)',
+    backgroundColor: '#BFD7C1',
+    alignItems: 'center',
+    justifyContent: 'center',
+    transform: [{ rotate: '4deg' }],
   },
   heroMeadow: {
     position: 'absolute',
     left: '-8%',
     right: '-8%',
-    bottom: -80,
-    height: 300,
-    borderTopLeftRadius: 180,
-    borderTopRightRadius: 280,
-    backgroundColor: '#A9CE7D',
-    transform: [{ rotate: '-2deg' }],
+    bottom: 0,
+    height: 210,
+    borderTopWidth: 8,
+    borderTopColor: '#966A4D',
+    backgroundColor: '#C89468',
   },
+  heroFloorDark: { backgroundColor: '#6B4B3E', borderTopColor: '#49342E' },
+  heroRug: {
+    position: 'absolute',
+    zIndex: 1,
+    right: '2%',
+    bottom: 22,
+    width: '48%',
+    height: 105,
+    borderRadius: 55,
+    backgroundColor: 'rgba(216,199,237,0.75)',
+    transform: [{ rotate: '-3deg' }],
+  },
+  heroRugDark: { backgroundColor: 'rgba(99,82,119,0.72)' },
   heroCopy: {
     zIndex: 2,
     width: '51%',
@@ -1192,8 +1250,86 @@ const styles = StyleSheet.create({
     lineHeight: 25,
   },
   sectionIntroDark: { color: '#B9C3BB' },
-  projectGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 24 },
-  projectCard: { marginBottom: 42 },
+  pegboard: {
+    position: 'relative',
+    paddingTop: 76,
+    paddingHorizontal: 34,
+    paddingBottom: 28,
+    borderWidth: 12,
+    borderColor: '#8E5E3C',
+    borderRadius: 10,
+    overflow: 'hidden',
+    backgroundColor: '#C99560',
+    shadowColor: '#5C3A29',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.2,
+    shadowRadius: 12,
+  },
+  pegboardCompact: { paddingHorizontal: 16, borderWidth: 8 },
+  pegboardDark: { backgroundColor: '#76503C', borderColor: '#4B332A' },
+  pegboardHoles: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
+  pegboardHoleCell: {
+    width: '8.333%',
+    height: '11.111%',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pegboardHole: {
+    width: 5,
+    height: 5,
+    borderRadius: 3,
+    backgroundColor: 'rgba(91,55,35,0.48)',
+  },
+  pegboardHoleDark: { backgroundColor: 'rgba(38,24,21,0.62)' },
+  pegboardLabel: {
+    position: 'absolute',
+    zIndex: 3,
+    top: 20,
+    left: 30,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    paddingHorizontal: 13,
+    paddingVertical: 8,
+    borderRadius: 3,
+    backgroundColor: '#FFF0A8',
+    transform: [{ rotate: '-2deg' }],
+  },
+  pegboardLabelText: {
+    color: '#70472F',
+    fontFamily: 'SpaceMono',
+    fontSize: 10,
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
+  },
+  projectGrid: {
+    zIndex: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: 24,
+  },
+  projectCard: {
+    marginBottom: 42,
+    padding: 12,
+    borderWidth: 1.5,
+    borderColor: '#D5C5B3',
+    borderRadius: 4,
+    backgroundColor: '#FFFAF0',
+    shadowColor: '#5B3B2A',
+    shadowOffset: { width: 2, height: 5 },
+    shadowOpacity: 0.18,
+    shadowRadius: 6,
+  },
+  projectCardDark: { backgroundColor: '#292735', borderColor: '#5D5667' },
   projectCardOffset: { marginTop: 64 },
   projectImageWrap: {
     height: 410,
@@ -1211,14 +1347,20 @@ const styles = StyleSheet.create({
   cardTape: {
     position: 'absolute',
     zIndex: 3,
-    top: -8,
-    left: '38%',
-    width: 110,
-    height: 28,
-    backgroundColor: 'rgba(248,217,123,0.86)',
-    transform: [{ rotate: '-3deg' }],
+    top: -6,
+    left: '48%',
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    borderWidth: 3,
+    borderColor: '#F9D6E0',
+    backgroundColor: '#E95F80',
+    shadowColor: '#6F3546',
+    shadowOffset: { width: 1, height: 2 },
+    shadowOpacity: 0.26,
+    shadowRadius: 2,
   },
-  cardTapeAlt: { backgroundColor: 'rgba(191,227,192,0.9)', transform: [{ rotate: '4deg' }] },
+  cardTapeAlt: { borderColor: '#FFF0B8', backgroundColor: '#EABF4F' },
   projectIndex: {
     position: 'absolute',
     left: 22,
@@ -1229,7 +1371,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   projectImage: { width: '74%', height: '74%' },
-  projectContent: { paddingTop: 22 },
+  projectContent: { paddingHorizontal: 7, paddingTop: 22, paddingBottom: 8 },
   projectTitleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16 },
   projectTitle: { flex: 1, color: palette.ink, fontFamily: 'CooperHewittBold', fontSize: 28 },
   roundLink: {
