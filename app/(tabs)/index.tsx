@@ -140,22 +140,36 @@ export default function PortfolioScreen() {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [contentHeight, setContentHeight] = useState(height);
 
-  const avatarSize = isCompact ? 74 : 96;
+  const avatarSize = isCompact ? 56 : 72;
+  const avatarHeight = avatarSize * 2.25;
   const maxScroll = Math.max(contentHeight - height, 1);
-  const avatarTravel = Math.max(height - avatarSize - 170, 80);
+  const avatarTravel = Math.max(height - avatarHeight - 170, 80);
   const avatarProgress = scrollY.interpolate({
     inputRange: [0, maxScroll],
     outputRange: [0, avatarTravel],
     extrapolate: 'clamp',
   });
-  const walkCycle = Animated.modulo(scrollY, 40);
+  const walkCycle = Animated.modulo(scrollY, 96);
+  const avatarFrameOffset = walkCycle.interpolate({
+    inputRange: [0, 23, 24, 47, 48, 71, 72, 95],
+    outputRange: [
+      0,
+      0,
+      -avatarSize,
+      -avatarSize,
+      -avatarSize * 2,
+      -avatarSize * 2,
+      -avatarSize * 3,
+      -avatarSize * 3,
+    ],
+  });
   const avatarBob = walkCycle.interpolate({
-    inputRange: [0, 20, 40],
-    outputRange: [0, -5, 0],
+    inputRange: [0, 12, 24, 36, 48, 60, 72, 84, 96],
+    outputRange: [0, -3, 0, -3, 0, -3, 0, -3, 0],
   });
   const avatarTilt = walkCycle.interpolate({
-    inputRange: [0, 20, 40],
-    outputRange: ['-2deg', '2deg', '-2deg'],
+    inputRange: [0, 24, 48, 72, 96],
+    outputRange: ['-1deg', '1deg', '-1deg', '1deg', '-1deg'],
   });
 
   useEffect(() => {
@@ -777,14 +791,27 @@ export default function PortfolioScreen() {
             style={[
               styles.avatarBuddy,
               isDarkMode && styles.avatarBuddyDark,
-              { width: avatarSize, transform: [{ translateY: avatarBob }, { rotate: avatarTilt }] },
+              {
+                width: avatarSize,
+                height: avatarHeight,
+                transform: [{ translateY: avatarBob }, { rotate: avatarTilt }],
+              },
             ]}
           >
-            <Image
-              source={require('../../assets/images/scroll-buddy.png')}
-              style={styles.avatarBuddyImage}
-              resizeMode="contain"
-            />
+            <View style={styles.avatarSpriteViewport}>
+              <Animated.Image
+                source={require('../../assets/images/scroll-buddy-walk.png')}
+                style={[
+                  styles.avatarSprite,
+                  {
+                    width: avatarSize * 4,
+                    height: avatarHeight,
+                    transform: [{ translateX: avatarFrameOffset }],
+                  },
+                ]}
+                resizeMode="stretch"
+              />
+            </View>
           </Animated.View>
         </Animated.View>
       </View>
@@ -816,7 +843,6 @@ const styles = StyleSheet.create({
   },
   avatarTrailDark: { borderColor: 'rgba(248,217,123,0.3)' },
   avatarBuddy: {
-    aspectRatio: 2 / 3,
     shadowColor: '#4A3142',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.24,
@@ -827,7 +853,12 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.2,
     shadowRadius: 8,
   },
-  avatarBuddyImage: { width: '100%', height: '100%' },
+  avatarSpriteViewport: {
+    width: '100%',
+    height: '100%',
+    overflow: 'hidden',
+  },
+  avatarSprite: { position: 'absolute', top: 0, left: 0 },
   scrollContent: { flexGrow: 1 },
   nav: {
     minHeight: 84,
