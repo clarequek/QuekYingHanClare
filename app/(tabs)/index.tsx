@@ -12,10 +12,12 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import Svg, { Circle, Defs, Pattern, Rect } from 'react-native-svg';
 
 import experienceData from '../../api/experienceAPI';
 import CozyRoomScene, { ROOM, ROOM_WALL } from '../../components/CozyRoomScene';
 import MiniClare, { MINI_CLARE_RATIO } from '../../components/MiniClare';
+import PhotoCarousel from '../../components/PhotoCarousel';
 import projectsData from '../../api/projectsAPI';
 import skillsData from '../../api/skillsAPI';
 
@@ -562,32 +564,54 @@ export default function PortfolioScreen() {
                     <Text style={styles.timelineRole}>
                       {experience.jobTitle} · {experience.period}
                     </Text>
-                    <View style={styles.reflectionTitleWrap}>
-                      <Text style={styles.reflectionTitle}>{experience.reflectionTitle}</Text>
+                    <View style={[styles.timelineContent, !isMedium && styles.timelineContentWide]}>
+                      {experience.photos.length > 0 && isMedium ? (
+                        <View style={styles.timelinePostCompact}>
+                          <PhotoCarousel
+                            photos={experience.photos}
+                            account={experience.instagramHandle}
+                            dark={isDarkMode}
+                          />
+                        </View>
+                      ) : null}
+                      <View style={styles.timelineText}>
+                        <View style={styles.reflectionTitleWrap}>
+                          <Text style={styles.reflectionTitle}>{experience.reflectionTitle}</Text>
+                        </View>
+                        <View style={styles.reflectionParagraphs}>
+                          {experience.reflections.map((reflection, reflectionIndex) => (
+                            <Text
+                              key={reflectionIndex}
+                              style={[
+                                styles.reflectionParagraph,
+                                isDarkMode && styles.bodyTextDark,
+                              ]}
+                            >
+                              {reflection}
+                            </Text>
+                          ))}
+                        </View>
+                        {experience.caseStudyUrl && experience.caseStudyLabel ? (
+                          <Pressable
+                            onPress={() => openLink(experience.caseStudyUrl)}
+                            style={styles.caseStudyLink}
+                          >
+                            <Ionicons name="book-outline" size={17} color={palette.cherry} />
+                            <Text style={styles.caseStudyLinkText}>{experience.caseStudyLabel}</Text>
+                            <Ionicons name="arrow-up-outline" size={16} color={palette.cherry} />
+                          </Pressable>
+                        ) : null}
+                      </View>
+                      {experience.photos.length > 0 && !isMedium ? (
+                        <View style={styles.timelinePost}>
+                          <PhotoCarousel
+                            photos={experience.photos}
+                            account={experience.instagramHandle}
+                            dark={isDarkMode}
+                          />
+                        </View>
+                      ) : null}
                     </View>
-                    <View style={styles.reflectionParagraphs}>
-                      {experience.reflections.map((reflection, reflectionIndex) => (
-                        <Text
-                          key={reflectionIndex}
-                          style={[
-                            styles.reflectionParagraph,
-                            isDarkMode && styles.bodyTextDark,
-                          ]}
-                        >
-                          {reflection}
-                        </Text>
-                      ))}
-                    </View>
-                    {experience.caseStudyUrl && experience.caseStudyLabel ? (
-                      <Pressable
-                        onPress={() => openLink(experience.caseStudyUrl)}
-                        style={styles.caseStudyLink}
-                      >
-                        <Ionicons name="book-outline" size={17} color={palette.cherry} />
-                        <Text style={styles.caseStudyLinkText}>{experience.caseStudyLabel}</Text>
-                        <Ionicons name="arrow-up-outline" size={16} color={palette.cherry} />
-                      </Pressable>
-                    ) : null}
                   </View>
                 </View>
               ))}
@@ -613,11 +637,19 @@ export default function PortfolioScreen() {
               ]}
             >
               <View pointerEvents="none" style={styles.pegboardHoles}>
-                {Array.from({ length: 108 }).map((_, index) => (
-                  <View key={index} style={styles.pegboardHoleCell}>
-                    <View style={[styles.pegboardHole, isDarkMode && styles.pegboardHoleDark]} />
-                  </View>
-                ))}
+                <Svg width="100%" height="100%">
+                  <Defs>
+                    <Pattern id="pegboard-holes" width={34} height={34} patternUnits="userSpaceOnUse">
+                      <Circle
+                        cx={17}
+                        cy={17}
+                        r={2.6}
+                        fill={isDarkMode ? 'rgba(38,24,21,0.62)' : 'rgba(91,55,35,0.48)'}
+                      />
+                    </Pattern>
+                  </Defs>
+                  <Rect width="100%" height="100%" fill="url(#pegboard-holes)" />
+                </Svg>
               </View>
               <View style={styles.pegboardLabel}>
                 <Ionicons name="push-outline" size={15} color="#70472F" />
@@ -1237,19 +1269,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
   },
-  pegboardHoleCell: {
-    width: '8.333%',
-    height: '11.111%',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  pegboardHole: {
-    width: 5,
-    height: 5,
-    borderRadius: 3,
-    backgroundColor: 'rgba(91,55,35,0.48)',
-  },
-  pegboardHoleDark: { backgroundColor: 'rgba(38,24,21,0.62)' },
   pegboardLabel: {
     position: 'absolute',
     zIndex: 3,
@@ -1684,7 +1703,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     transform: [{ rotate: '-8deg' }],
   },
-  timelineBody: { flex: 1, maxWidth: 880 },
+  timelineBody: { flex: 1, maxWidth: 1200 },
+  timelineContent: {},
+  timelineContentWide: { flexDirection: 'row', alignItems: 'flex-start', gap: 44 },
+  timelineText: { flex: 1, maxWidth: 820 },
+  timelinePost: { width: 340, marginTop: 26, transform: [{ rotate: '1.2deg' }] },
+  timelinePostCompact: { width: '100%', maxWidth: 420, marginTop: 22 },
   timelineCompany: {
     color: palette.ink,
     fontFamily: 'CooperHewittBold',

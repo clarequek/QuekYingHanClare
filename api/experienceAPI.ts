@@ -1,3 +1,5 @@
+import type { ExperiencePhoto } from '../components/PhotoCarousel';
+
 const experienceData = [
   {
     id: 1,
@@ -12,6 +14,8 @@ const experienceData = [
     ],
     caseStudyLabel: null,
     caseStudyUrl: null,
+    instagramHandle: 'monee',
+    photos: [] as ExperiencePhoto[],
   },
   {
     id: 2,
@@ -25,6 +29,9 @@ const experienceData = [
     ],
     caseStudyLabel: null,
     caseStudyUrl: null,
+    instagramHandle: 'underarmour',
+    // Solo photo first, then the team photos.
+    photos: [] as ExperiencePhoto[],
   },
   {
     id: 3,
@@ -41,6 +48,13 @@ const experienceData = [
     caseStudyLabel: 'View the multi-language help centre article',
     caseStudyUrl:
       'https://help.ww.coffeemeetsbagel.com/hc/en-us/articles/51421126097427-Multi-language-Support',
+    instagramHandle: 'coffeemeetsbagel',
+    photos: [
+      {
+        source: require('@/assets/images/experience/cmb-team.jpg'),
+        alt: 'Clare with the Coffee Meets Bagel team in the office, making heart and peace signs',
+      },
+    ] as ExperiencePhoto[],
   },
 ].map((experience) => ({
   ...experience,
