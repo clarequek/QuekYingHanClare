@@ -426,7 +426,7 @@ export default function PortfolioScreen() {
             <SectionHeading
               eyebrow="Experience"
               title="Learning by doing."
-              introduction="I bring an analytical mindset, genuine user empathy, and a bias toward collaboration."
+              introduction="Three internships, three different chapters in how I learned to think, build, and grow as a product person."
             />
 
             <View style={styles.spiralRow}>
@@ -441,27 +441,24 @@ export default function PortfolioScreen() {
                   style={[styles.timelineItem, isCompact && styles.timelineItemCompact]}
                 >
                   <View style={styles.timelineMeta}>
-                    <Text style={styles.timelineNumber}>0{index + 1}</Text>
-                    <Text style={styles.timelinePeriod}>{experience.period}</Text>
+                    <Text style={styles.timelineNumber}>Chapter 0{index + 1}</Text>
+                    <View style={styles.timelineDoodle}>
+                      <Ionicons name="flower-outline" size={25} color={palette.cherry} />
+                    </View>
                   </View>
                   <View style={styles.timelineBody}>
-                    <Text style={styles.timelineRole}>{experience.jobTitle}</Text>
                     <Text style={styles.timelineCompany}>{experience.company}</Text>
-                    <View style={styles.bulletList}>
-                      {experience.jobDesc.split('\n').map((item, itemIndex) => (
-                        <View key={itemIndex} style={styles.bulletRow}>
-                          <View style={styles.bullet} />
-                          <Text style={styles.timelineDescription}>
-                            {item.replace(/^[•\s]+/, '')}
-                          </Text>
-                        </View>
-                      ))}
+                    <Text style={styles.timelineRole}>
+                      {experience.jobTitle} · {experience.period}
+                    </Text>
+                    <View style={styles.reflectionTitleWrap}>
+                      <Text style={styles.reflectionTitle}>{experience.reflectionTitle}</Text>
                     </View>
-                    <View style={styles.pillRow}>
-                      {experience.skills.map((skill) => (
-                        <Pill key={skill} light>
-                          {skill}
-                        </Pill>
+                    <View style={styles.reflectionParagraphs}>
+                      {experience.reflections.map((reflection, reflectionIndex) => (
+                        <Text key={reflectionIndex} style={styles.reflectionParagraph}>
+                          {reflection}
+                        </Text>
                       ))}
                     </View>
                     {experience.caseStudyUrl && experience.caseStudyLabel ? (
@@ -1249,28 +1246,67 @@ const styles = StyleSheet.create({
   },
   timelineItem: {
     flexDirection: 'row',
-    gap: '8%',
-    paddingVertical: 48,
+    gap: '6%',
+    paddingVertical: 62,
     borderBottomWidth: 2,
     borderBottomColor: '#D9D0C7',
     borderStyle: 'dashed',
   },
   timelineItemCompact: { flexDirection: 'column', gap: 26 },
-  timelineMeta: { width: 190 },
-  timelineNumber: { color: palette.cherry, fontFamily: 'SpaceMono', fontSize: 13 },
-  timelinePeriod: { color: palette.muted, fontFamily: 'DMSans', fontSize: 13, marginTop: 14 },
-  timelineBody: { flex: 1, maxWidth: 820 },
-  timelineRole: { color: palette.ink, fontFamily: 'CooperHewittBold', fontSize: 30 },
-  timelineCompany: { color: palette.cherry, fontFamily: 'DMSansSemiBold', fontSize: 15, marginTop: 7 },
-  bulletList: { gap: 12, marginTop: 24 },
-  bulletRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
-  bullet: { width: 5, height: 5, borderRadius: 3, backgroundColor: palette.coral, marginTop: 9 },
-  timelineDescription: {
-    flex: 1,
+  timelineMeta: { width: 150, alignItems: 'flex-start' },
+  timelineNumber: {
+    color: palette.cherry,
+    fontFamily: 'SpaceMono',
+    fontSize: 11,
+    letterSpacing: 1,
+    textTransform: 'uppercase',
+  },
+  timelineDoodle: {
+    width: 46,
+    height: 46,
+    marginTop: 22,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: '#D99BB0',
+    borderRadius: 23,
+    alignItems: 'center',
+    justifyContent: 'center',
+    transform: [{ rotate: '-8deg' }],
+  },
+  timelineBody: { flex: 1, maxWidth: 880 },
+  timelineCompany: {
+    color: palette.ink,
+    fontFamily: 'CooperHewittBold',
+    fontSize: 31,
+    lineHeight: 38,
+  },
+  timelineRole: {
+    marginTop: 8,
+    color: palette.cherry,
+    fontFamily: 'DMSansSemiBold',
+    fontSize: 14,
+  },
+  reflectionTitleWrap: {
+    alignSelf: 'flex-start',
+    marginTop: 30,
+    paddingHorizontal: 13,
+    paddingVertical: 8,
+    borderRadius: 3,
+    backgroundColor: '#FFF0A8',
+    transform: [{ rotate: '-0.7deg' }],
+  },
+  reflectionTitle: {
+    color: palette.ink,
+    fontFamily: 'DMSansItalic',
+    fontSize: 21,
+    lineHeight: 28,
+  },
+  reflectionParagraphs: { gap: 18, marginTop: 28 },
+  reflectionParagraph: {
     color: palette.muted,
     fontFamily: 'DMSans',
-    fontSize: 15,
-    lineHeight: 24,
+    fontSize: 16,
+    lineHeight: 27,
   },
   caseStudyLink: {
     alignSelf: 'flex-start',

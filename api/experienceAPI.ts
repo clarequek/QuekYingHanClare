@@ -1,34 +1,51 @@
 const experienceData = [
-    {
-        "id": 1,
-        "jobTitle": "Product Management Intern",
-        "company": "Monee · ShopeePay Wallet Services",
-        "period": "Aug 2026 - Dec 2026",
-        "jobDesc": "• Managed nearly 20 product tickets across six markets within two months, coordinating execution across four cross-functional teams.\n• Authored product requirements and conducted eight UATs, driving UI/UX enhancements while aligning requirements and resolving issues with stakeholders.\n• Used SQL to monitor transaction data during live testing, validate product behaviour, and identify issues supporting release decisions.\n• Conducted product analysis using MAU, transaction volume, new-user reach, and mention data to identify regional priorities.",
-        "skills": ["Product Strategy", "SQL", "UAT", "Cross-Functional Collaboration"],
-        "caseStudyLabel": null,
-        "caseStudyUrl": null,
-    },
-    {
-        "id": 2,
-        "jobTitle": "Product Management Intern",
-        "company": "Under Armour",
-        "period": "Jan 2026 - Jun 2026",
-        "jobDesc": "• Led end-to-end development of a machine learning-powered internal tool forecasting campaign revenue and margin, from business discovery and requirements gathering through MVP delivery.\n• Worked with commercial and retail stakeholders to translate campaign planning pain points into product requirements and define product scope, backlog, and MVP priorities.\n• Integrated retail and dotcom data into a unified view, enabling teams to analyse campaign performance across channels and make more data-informed planning decisions.",
-        "skills": ["Machine Learning", "Product Discovery", "Roadmapping", "Data Integration"],
-        "caseStudyLabel": null,
-        "caseStudyUrl": null,
-    },
-    {
-        "id": 3,
-        "jobTitle": "Product Management Intern",
-        "company": "Coffee Meets Bagel",
-        "period": "Feb 2025 - Dec 2025",
-        "jobDesc": "• Led user discovery and product research across SQL analysis, behavioural data, and user interviews, identifying key engagement and retention pain points.\n• Identified chat engagement and ghosting as key pain points through analysis of conversation data and qualitative research, contributing to feature prioritisation and a 15% increase in chat engagement following launch.\n• Owned the global localisation strategy across Thailand, Taiwan, and Hong Kong, using user and market insights to adapt product experiences and increase prompt engagement by 25%.\n• Designed CRM experiments across engagement and monetisation initiatives, contributing to an estimated $700K revenue uplift from personalised campaigns.",
-        "skills": ["User Research", "Experimentation", "Localisation", "CRM Strategy"],
-        "caseStudyLabel": "View the multi-language help centre article",
-        "caseStudyUrl": "https://help.ww.coffeemeetsbagel.com/hc/en-us/articles/51421126097427-Multi-language-Support",
-    },
-]
+  {
+    id: 1,
+    jobTitle: 'Product Management Intern',
+    company: 'Monee · ShopeePay Wallet Services',
+    period: 'Aug – Dec 2026',
+    reflectionTitle: 'Learning how a big company really runs.',
+    reflections: [
+      'Monee was my first time inside a large MNC, and the fastest-paced of all my internships. I learned how many teams it takes to ship one feature, and how clearly each team owns its part.',
+      "The biggest lesson was structure. Every launch followed the same path: clarify requirements, write the PRD, review it, build, UAT, live testing, rollout. Clear SOPs meant I always knew what came next. My PRD writing and stakeholder management with engineers and designers improved a lot, and that's my biggest takeaway from the internship.",
+      "Clarifying requirements with local teams didn't come naturally to me, and I'm still working on it. I also got to co-own a product set to roll out early next year (details are confidential), and I tracked the data after features went live to see whether they worked.",
+    ],
+    caseStudyLabel: null,
+    caseStudyUrl: null,
+  },
+  {
+    id: 2,
+    jobTitle: 'Product Management Intern',
+    company: 'Under Armour',
+    period: 'Jan – Jun 2026',
+    reflectionTitle: 'Learning the business side of product.',
+    reflections: [
+      'At Under Armour I moved closer to the business. I spoke with commercial and retail stakeholders, collected their planning pain points, and turned them into requirements for a machine learning forecasting tool for campaign planners.',
+      'This is where I wrote my first PRDs. Writing for engineers taught me to present information more clearly and in a more structured way. It also taught me to think through edge cases instead of only the happy flow, because real users rarely follow the happy flow.',
+    ],
+    caseStudyLabel: null,
+    caseStudyUrl: null,
+  },
+  {
+    id: 3,
+    jobTitle: 'Product Management Intern',
+    company: 'Coffee Meets Bagel',
+    period: 'Feb – Dec 2025',
+    reflectionTitle: 'Where I learned how to be a product person.',
+    reflections: [
+      'CMB was my longest internship, and where I grew the most. The first thing it taught me was to use data with purpose. I started out pulling numbers without really asking what I was trying to learn, until I realised the value is in the question you ask before you query. Asking better questions led me to ghosting as a core engagement problem, and chat engagement rose 15% after we launched a fix. Talking to users taught me the same lesson. How you phrase a question decides what you learn, so I got deliberate about my wording, and the insights got much richer.',
+      "When simple linear regression wasn't giving me results I was happy with, I taught myself machine learning to push further. It was also my first time building AI features, including writing golden prompts, and later I used LLMs to build an internal tool that boosted productivity for CRM campaigns.",
+      'Not everything went smoothly. I took on localisation across Thailand, Taiwan and Hong Kong, and it was my first time running project management in the real world, so I stumbled. Prompt engagement did rise 25%, but the lasting value was the framework I built from getting it wrong, which I’ve applied to my school projects and every internship since. Writing my first OKRs gave me a clear standard to hold myself accountable to.',
+      'My mentor made a big difference throughout. They guided my work and also taught me how to think about shaping a career in product, which I took home with me.',
+    ],
+    caseStudyLabel: 'View the multi-language help centre article',
+    caseStudyUrl:
+      'https://help.ww.coffeemeetsbagel.com/hc/en-us/articles/51421126097427-Multi-language-Support',
+  },
+].map((experience) => ({
+  ...experience,
+  jobDesc: [experience.reflectionTitle, ...experience.reflections].join('\n\n'),
+  skills: [],
+}));
 
 export default experienceData;
