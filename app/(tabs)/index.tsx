@@ -33,7 +33,7 @@ const palette = {
 
 const navigation = [
   ['Work', 'projects'],
-  ['Ideas', 'flowers'],
+  ['Thinking', 'flowers'],
   ['Experience', 'experience'],
   ['About', 'about'],
   ['Contact', 'contact'],
@@ -244,6 +244,139 @@ export default function PortfolioScreen() {
             ))}
           </View>
 
+          <View
+            onLayout={recordSection('about')}
+            style={[styles.section, styles.journeyAboutSection]}
+          >
+            <SectionHeading
+              eyebrow="About me"
+              title="Ideas first. Ego second."
+              introduction="A few wrong turns taught me more about product than getting everything right ever could."
+            />
+
+            <View style={[styles.journeyAboutLayout, isMedium && styles.journeyAboutLayoutCompact]}>
+              <View style={[styles.journeyAboutAside, isCompact && styles.journeyAboutAsideCompact]}>
+                <Text style={styles.journeyAboutAsideLabel}>What I’m learning</Text>
+                <Text style={styles.journeyAboutAsideQuote}>
+                  “I now love it when users prove me wrong.”
+                </Text>
+                <View style={styles.journeyAboutFlower}>
+                  <Ionicons name="flower-outline" size={44} color={palette.paper} />
+                </View>
+              </View>
+
+              <View style={[styles.journeyAboutStory, isCompact && styles.journeyAboutStoryCompact]}>
+                <View style={styles.journeyAboutTape} />
+                <Text style={styles.journeyAboutParagraph}>
+                  I've always been full of ideas. Give me one and I'll want to build a prototype by
+                  the weekend. One of mine was a dating app that matched people by MBTI, and I was
+                  very proud of it, until I learned that making something cool and making something
+                  people want are two different things.
+                </Text>
+                <Text style={styles.journeyAboutParagraph}>
+                  I've been humbled a lot since then. I once pitched Instagram-style Stories for a
+                  dating app, and users politely told me they'd never share that with strangers. I
+                  stayed up several nights fixing bugs on a team project because I thought it'd be
+                  faster to do it alone, and my teammates told me, fairly, that it felt like I
+                  didn't trust them. I tested whether MBTI could predict good matches, and the data
+                  said no.
+                </Text>
+                <Text style={styles.journeyAboutParagraph}>
+                  Every one of those moments made me better at this. I now love it when users prove
+                  me wrong, because it's the fastest way to find out what people need. I've learned
+                  to trust my team and fix the process instead of just working harder. And I've
+                  learned to keep digging when the obvious answer isn't good enough, which is how I
+                  ended up teaching myself machine learning.
+                </Text>
+                <Text style={[styles.journeyAboutParagraph, styles.journeyAboutLastParagraph]}>
+                  That's what this corner of the internet is: my ideas, my projects, the internships
+                  where I figured things out (sometimes the hard way), and the occasional flower
+                  arrangement. Take a look around.
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          <View style={styles.section}>
+            <View style={styles.skillsHeader}>
+              <Text style={styles.skillsTitle}>Tools, methods & strengths</Text>
+              <Text style={styles.skillsCount}>{skillsData.length.toString().padStart(2, '0')}</Text>
+            </View>
+            <View style={styles.skillsGrid}>
+              {skillsData.map((group) => (
+                <View
+                  key={group.id}
+                  style={[styles.skillGroup, { width: isMedium ? '100%' : '48.5%' }]}
+                >
+                  <Text style={styles.skillGroupTitle}>{group.id}</Text>
+                  <View style={styles.pillRow}>
+                    {group.skills.map((skill) => (
+                      <Pill key={skill}>{skill}</Pill>
+                    ))}
+                  </View>
+                </View>
+              ))}
+            </View>
+          </View>
+
+          <View
+            onLayout={recordSection('experience')}
+            style={[styles.section, styles.darkSection]}
+          >
+            <SectionHeading
+              eyebrow="Experience"
+              title="Learning by doing."
+              introduction={`I'm a huge believer in "if you never try, you'll never know", so I put myself through multiple product management internships. Here's what each one taught me.`}
+            />
+
+            <View style={styles.spiralRow}>
+              {Array.from({ length: isCompact ? 7 : 15 }).map((_, index) => (
+                <View key={index} style={styles.spiralLoop} />
+              ))}
+            </View>
+            <View style={styles.timeline}>
+              {experienceData.map((experience, index) => (
+                <View
+                  key={experience.id}
+                  style={[styles.timelineItem, isCompact && styles.timelineItemCompact]}
+                >
+                  <View style={styles.timelineMeta}>
+                    <Text style={styles.timelineNumber}>Chapter 0{index + 1}</Text>
+                    <View style={styles.timelineDoodle}>
+                      <Ionicons name="flower-outline" size={25} color={palette.cherry} />
+                    </View>
+                  </View>
+                  <View style={styles.timelineBody}>
+                    <Text style={styles.timelineCompany}>{experience.company}</Text>
+                    <Text style={styles.timelineRole}>
+                      {experience.jobTitle} · {experience.period}
+                    </Text>
+                    <View style={styles.reflectionTitleWrap}>
+                      <Text style={styles.reflectionTitle}>{experience.reflectionTitle}</Text>
+                    </View>
+                    <View style={styles.reflectionParagraphs}>
+                      {experience.reflections.map((reflection, reflectionIndex) => (
+                        <Text key={reflectionIndex} style={styles.reflectionParagraph}>
+                          {reflection}
+                        </Text>
+                      ))}
+                    </View>
+                    {experience.caseStudyUrl && experience.caseStudyLabel ? (
+                      <Pressable
+                        onPress={() => openLink(experience.caseStudyUrl)}
+                        style={styles.caseStudyLink}
+                      >
+                        <Ionicons name="book-outline" size={17} color={palette.cherry} />
+                        <Text style={styles.caseStudyLinkText}>{experience.caseStudyLabel}</Text>
+                        <Ionicons name="arrow-up-outline" size={16} color={palette.cherry} />
+                      </Pressable>
+                    ) : null}
+                  </View>
+                </View>
+              ))}
+            </View>
+          </View>
+
           <View onLayout={recordSection('projects')} style={styles.section}>
             <SectionHeading
               eyebrow="Selected work"
@@ -415,139 +548,6 @@ export default function PortfolioScreen() {
                 ending—that users will remember. Measure whether it earns retention or shares, and
                 retire it when it stops blooming.
               </Text>
-            </View>
-          </View>
-
-          <View
-            onLayout={recordSection('experience')}
-            style={[styles.section, styles.darkSection]}
-          >
-            <SectionHeading
-              eyebrow="Experience"
-              title="Learning by doing."
-              introduction={`I'm a huge believer in "if you never try, you'll never know", so I put myself through multiple product management internships. Here's what each one taught me.`}
-            />
-
-            <View style={styles.spiralRow}>
-              {Array.from({ length: isCompact ? 7 : 15 }).map((_, index) => (
-                <View key={index} style={styles.spiralLoop} />
-              ))}
-            </View>
-            <View style={styles.timeline}>
-              {experienceData.map((experience, index) => (
-                <View
-                  key={experience.id}
-                  style={[styles.timelineItem, isCompact && styles.timelineItemCompact]}
-                >
-                  <View style={styles.timelineMeta}>
-                    <Text style={styles.timelineNumber}>Chapter 0{index + 1}</Text>
-                    <View style={styles.timelineDoodle}>
-                      <Ionicons name="flower-outline" size={25} color={palette.cherry} />
-                    </View>
-                  </View>
-                  <View style={styles.timelineBody}>
-                    <Text style={styles.timelineCompany}>{experience.company}</Text>
-                    <Text style={styles.timelineRole}>
-                      {experience.jobTitle} · {experience.period}
-                    </Text>
-                    <View style={styles.reflectionTitleWrap}>
-                      <Text style={styles.reflectionTitle}>{experience.reflectionTitle}</Text>
-                    </View>
-                    <View style={styles.reflectionParagraphs}>
-                      {experience.reflections.map((reflection, reflectionIndex) => (
-                        <Text key={reflectionIndex} style={styles.reflectionParagraph}>
-                          {reflection}
-                        </Text>
-                      ))}
-                    </View>
-                    {experience.caseStudyUrl && experience.caseStudyLabel ? (
-                      <Pressable
-                        onPress={() => openLink(experience.caseStudyUrl)}
-                        style={styles.caseStudyLink}
-                      >
-                        <Ionicons name="book-outline" size={17} color={palette.cherry} />
-                        <Text style={styles.caseStudyLinkText}>{experience.caseStudyLabel}</Text>
-                        <Ionicons name="arrow-up-outline" size={16} color={palette.cherry} />
-                      </Pressable>
-                    ) : null}
-                  </View>
-                </View>
-              ))}
-            </View>
-          </View>
-
-          <View
-            onLayout={recordSection('about')}
-            style={[styles.section, styles.journeyAboutSection]}
-          >
-            <SectionHeading
-              eyebrow="About me"
-              title="Ideas first. Ego second."
-              introduction="A few wrong turns taught me more about product than getting everything right ever could."
-            />
-
-            <View style={[styles.journeyAboutLayout, isMedium && styles.journeyAboutLayoutCompact]}>
-              <View style={[styles.journeyAboutAside, isCompact && styles.journeyAboutAsideCompact]}>
-                <Text style={styles.journeyAboutAsideLabel}>What I’m learning</Text>
-                <Text style={styles.journeyAboutAsideQuote}>
-                  “I now love it when users prove me wrong.”
-                </Text>
-                <View style={styles.journeyAboutFlower}>
-                  <Ionicons name="flower-outline" size={44} color={palette.paper} />
-                </View>
-              </View>
-
-              <View style={[styles.journeyAboutStory, isCompact && styles.journeyAboutStoryCompact]}>
-                <View style={styles.journeyAboutTape} />
-                <Text style={styles.journeyAboutParagraph}>
-                  I've always been full of ideas. Give me one and I'll want to build a prototype by
-                  the weekend. One of mine was a dating app that matched people by MBTI, and I was
-                  very proud of it, until I learned that making something cool and making something
-                  people want are two different things.
-                </Text>
-                <Text style={styles.journeyAboutParagraph}>
-                  I've been humbled a lot since then. I once pitched Instagram-style Stories for a
-                  dating app, and users politely told me they'd never share that with strangers. I
-                  stayed up several nights fixing bugs on a team project because I thought it'd be
-                  faster to do it alone, and my teammates told me, fairly, that it felt like I
-                  didn't trust them. I tested whether MBTI could predict good matches, and the data
-                  said no.
-                </Text>
-                <Text style={styles.journeyAboutParagraph}>
-                  Every one of those moments made me better at this. I now love it when users prove
-                  me wrong, because it's the fastest way to find out what people need. I've learned
-                  to trust my team and fix the process instead of just working harder. And I've
-                  learned to keep digging when the obvious answer isn't good enough, which is how I
-                  ended up teaching myself machine learning.
-                </Text>
-                <Text style={[styles.journeyAboutParagraph, styles.journeyAboutLastParagraph]}>
-                  That's what this corner of the internet is: my ideas, my projects, the internships
-                  where I figured things out (sometimes the hard way), and the occasional flower
-                  arrangement. Take a look around.
-                </Text>
-              </View>
-            </View>
-          </View>
-
-          <View style={styles.section}>
-            <View style={styles.skillsHeader}>
-              <Text style={styles.skillsTitle}>Tools, methods & strengths</Text>
-              <Text style={styles.skillsCount}>{skillsData.length.toString().padStart(2, '0')}</Text>
-            </View>
-            <View style={styles.skillsGrid}>
-              {skillsData.map((group) => (
-                <View
-                  key={group.id}
-                  style={[styles.skillGroup, { width: isMedium ? '100%' : '48.5%' }]}
-                >
-                  <Text style={styles.skillGroupTitle}>{group.id}</Text>
-                  <View style={styles.pillRow}>
-                    {group.skills.map((skill) => (
-                      <Pill key={skill}>{skill}</Pill>
-                    ))}
-                  </View>
-                </View>
-              ))}
             </View>
           </View>
 
