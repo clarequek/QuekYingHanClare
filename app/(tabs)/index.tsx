@@ -41,8 +41,8 @@ const palette = {
 const navigation = [
   ['About', 'about'],
   ['Experience', 'experience'],
-  ['Work', 'projects'],
-  ['Delighters', 'flowers'],
+  ['Projects', 'projects'],
+  ['Thoughts', 'flowers'],
   ['Skills', 'skills'],
   ['Contact', 'contact'],
 ] as const;
