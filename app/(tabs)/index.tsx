@@ -921,7 +921,7 @@ const styles = StyleSheet.create({
   walker: { alignItems: 'center' },
   walkerShadow: {
     position: 'absolute',
-    bottom: -2,
+    bottom: 3,
     height: 6,
     borderRadius: 10,
     backgroundColor: 'rgba(58,36,33,0.13)',

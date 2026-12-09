@@ -3,15 +3,18 @@ import { Animated, View } from 'react-native';
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 
 /**
- * A little hand-drawn Clare: long auburn hair, black dress, big smile and a
- * kraft-paper bouquet. Limbs live on separate layers so they can swing.
+ * A little hand-drawn Clare: dark side braid, cream lace crop top, cream midi
+ * skirt and a lavender bouquet. Limbs live on separate layers so they can swing.
  */
 const VIEW_W = 80;
 const VIEW_H = 124;
 const ink = '#3A2421';
 const skin = '#F6CFB2';
-const hair = '#7B3F24';
-const hairLight = '#9A5532';
+const hair = '#2E1F1C';
+const hairLight = '#4E3A35';
+const cream = '#FBF6EE';
+const skirt = '#EFE6D6';
+const shoe = '#8A6A55';
 const line = { stroke: ink, strokeWidth: 1.7, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
 
 type Rotation = Animated.AnimatedInterpolation<string>;
@@ -60,14 +63,10 @@ function MiniClare({
 
   return (
     <View style={{ width: size, height }}>
-      {/* Hair behind the body */}
+      {/* Hair behind the head (gathered back into the braid) */}
       <View style={fill}>
         <Layer>
-          <Path
-            d="M 21 30 Q 18 56 14 80 Q 26 86 40 84 Q 54 86 66 80 Q 62 56 59 30 Z"
-            fill={hair}
-            {...line}
-          />
+          <Path d="M 21 32 Q 20 46 27 50 L 53 50 Q 60 46 59 32 Z" fill={hair} {...line} />
         </Layer>
       </View>
 
@@ -83,76 +82,101 @@ function MiniClare({
       <Animated.View style={[fill, { transform: pivot(size, 35, 88, legDeg) }]}>
         <Layer>
           <Rect x={32} y={86} width={6.5} height={25} rx={3} fill={skin} {...line} />
-          <Path d="M 29 110 Q 29 106 35 106 L 39 106 Q 42 106 42 110 L 42 113 L 29 113 Z" fill="#2B2630" {...line} />
+          <Path d="M 29 110 Q 29 106 35 106 L 39 106 Q 42 106 42 110 L 42 113 L 29 113 Z" fill={shoe} {...line} />
         </Layer>
       </Animated.View>
       <Animated.View style={[fill, { transform: pivot(size, 45, 88, otherLegDeg) }]}>
         <Layer>
           <Rect x={41.5} y={86} width={6.5} height={25} rx={3} fill={skin} {...line} />
-          <Path d="M 38 110 Q 38 106 41 106 L 45 106 Q 51 106 51 110 L 51 113 L 38 113 Z" fill="#2B2630" {...line} />
+          <Path d="M 38 110 Q 38 106 41 106 L 45 106 Q 51 106 51 110 L 51 113 L 38 113 Z" fill={shoe} {...line} />
         </Layer>
       </Animated.View>
 
-      {/* Body, head, face, front hair, bouquet arm */}
+      {/* Body, head, face, braid, bouquet arm */}
       <View style={fill}>
         <Layer>
-          {/* Neck + dress */}
-          <Rect x={36.5} y={46} width={7} height={8} fill={skin} />
+          {/* Neck, cream lace crop top, a peek of midriff, cream midi skirt */}
+          <Rect x={36.5} y={46} width={7} height={9} fill={skin} />
+          <Path d="M 31 55 L 32 50 M 49 55 L 48 50" stroke={cream} strokeWidth={2.6} strokeLinecap="round" />
+          <Path d="M 31 55 L 32 50 M 49 55 L 48 50" stroke={ink} strokeWidth={0.8} opacity={0.5} />
+          <Rect x={30} y={70} width={20} height={6} fill={skin} {...line} />
+          <Path d="M 30 55 Q 40 60 50 55 L 51 71 Q 40 73 29 71 Z" fill={cream} {...line} />
           <Path
-            d="M 30 55 Q 40 51 50 55 L 52 66 Q 57 80 59 92 Q 40 97 21 92 Q 23 80 28 66 Z"
-            fill="#2E2833"
+            d="M 31 56.5 q 1.5 2 3 0 q 1.5 2 3 0 q 1.5 2 3 0 q 1.5 2 3 0 q 1.5 2 3 0 q 1.5 2 3 0"
+            stroke="#D9CBB8"
+            strokeWidth={1}
+            fill="none"
+          />
+          <Path
+            d="M 29.5 75 Q 40 77 50.5 75 Q 54 89 57 103 Q 40 106 23 103 Q 26 89 29.5 75 Z"
+            fill={skirt}
             {...line}
           />
-          <Path d="M 31 55 L 33 50 M 49 55 L 47 50" stroke="#2E2833" strokeWidth={2} />
-          <Path d="M 25 84 Q 40 88 55 84" stroke="#4A4252" strokeWidth={1.2} fill="none" />
+          <Path d="M 35 80 Q 34 92 32 102 M 46 80 Q 47 92 49 102" stroke="#DCCFBB" strokeWidth={1} fill="none" />
 
-          {/* Head */}
-          <Circle cx={40} cy={31} r={18.5} fill={skin} {...line} />
+          {/* Head, tilted a little like in the photo */}
+          <G transform="rotate(-7 40 40)">
+            <Circle cx={40} cy={31} r={18.5} fill={skin} {...line} />
 
-          {/* Happy squinty eyes, big smile, blush */}
-          <Path d="M 30 33 Q 33.5 29.5 37 33" stroke={ink} strokeWidth={1.9} fill="none" strokeLinecap="round" />
-          <Path d="M 43 33 Q 46.5 29.5 50 33" stroke={ink} strokeWidth={1.9} fill="none" strokeLinecap="round" />
-          <Path d="M 34.5 38.5 Q 40 46 45.5 38.5 Z" fill="#FFFDF8" {...line} strokeWidth={1.5} />
-          <Path d="M 36.5 42 Q 40 44.5 43.5 42" stroke="#E0747C" strokeWidth={1.4} fill="none" />
-          <Ellipse cx={29} cy={38} rx={3.4} ry={2} fill="#F39AA3" opacity={0.8} />
-          <Ellipse cx={51} cy={38} rx={3.4} ry={2} fill="#F39AA3" opacity={0.8} />
+            {/* Soft eyes, gentle smile, blush */}
+            <Ellipse cx={33.5} cy={33} rx={1.9} ry={2.4} fill={ink} />
+            <Ellipse cx={46.5} cy={33} rx={1.9} ry={2.4} fill={ink} />
+            <Circle cx={34.1} cy={32.2} r={0.6} fill="#FFFFFF" />
+            <Circle cx={47.1} cy={32.2} r={0.6} fill="#FFFFFF" />
+            <Path d="M 36.5 40 Q 40 42.5 43.5 40" stroke="#C95F6B" strokeWidth={1.6} fill="none" strokeLinecap="round" />
+            <Ellipse cx={29} cy={38} rx={3.4} ry={2} fill="#F39AA3" opacity={0.75} />
+            <Ellipse cx={51} cy={38} rx={3.4} ry={2} fill="#F39AA3" opacity={0.75} />
 
-          {/* Front hair: side part with long side-swept fringe */}
-          <Path
-            d="M 47 13 Q 30 11 23 22 Q 20 28 21 34 Q 26 25 34 23 Q 42 20 47 13 Z"
-            fill={hair}
-            {...line}
-          />
-          <Path
-            d="M 47 13 Q 56 15 59 26 Q 60 31 59 34 Q 55 24 47 13 Z"
-            fill={hair}
-            {...line}
-          />
-          <Path
-            d="M 21.5 27 Q 18 46 21 62 Q 24 66 27 62 Q 24 48 26 30 Z"
-            fill={hair}
-            {...line}
-          />
-          <Path
-            d="M 58.5 27 Q 62 46 59 62 Q 56 66 53 62 Q 56 48 54 30 Z"
-            fill={hair}
-            {...line}
-          />
-          <Path d="M 30 18 Q 36 16 42 15" stroke={hairLight} strokeWidth={1.6} fill="none" strokeLinecap="round" />
+            {/* Hair: centre-ish part, soft face-framing strands */}
+            <Path
+              d="M 42 13 Q 27 11 22 24 Q 20 30 21.5 36 Q 25 26 31 22 Q 37 18 42 13 Z"
+              fill={hair}
+              {...line}
+            />
+            <Path
+              d="M 42 13 Q 55 13 58.5 25 Q 60 31 58.5 36 Q 55 25 48 20 Q 44 17 42 13 Z"
+              fill={hair}
+              {...line}
+            />
+            <Path d="M 22.5 30 Q 21 38 23.5 45" stroke={hair} strokeWidth={1.6} fill="none" strokeLinecap="round" />
+            <Path d="M 57.5 30 Q 59 38 56.5 45" stroke={hair} strokeWidth={1.6} fill="none" strokeLinecap="round" />
+            <Path d="M 29 18 Q 34 15.5 39 15" stroke={hairLight} strokeWidth={1.5} fill="none" strokeLinecap="round" />
+          </G>
+
+          {/* Side braid over her right shoulder */}
+          <G>
+            {[
+              [24.5, 47],
+              [23.2, 53],
+              [22.6, 59],
+              [22.8, 65],
+            ].map(([x, y], i) => (
+              <G key={i}>
+                <Ellipse cx={x - 1.6} cy={y} rx={3.4} ry={3.6} fill={hair} {...line} strokeWidth={1.3} transform={`rotate(-25 ${x - 1.6} ${y})`} />
+                <Ellipse cx={x + 1.6} cy={y + 2.6} rx={3.4} ry={3.6} fill={hair} {...line} strokeWidth={1.3} transform={`rotate(25 ${x + 1.6} ${y + 2.6})`} />
+              </G>
+            ))}
+            <Rect x={20.6} y={70} width={5} height={2.6} rx={1.2} fill="#B9A3DE" {...line} strokeWidth={1} />
+            <Path d="M 21 72.5 Q 19.5 77 21.5 79 Q 23 76.5 23.2 72.5 Q 24.5 77 26 78.5 Q 26.5 75 25 72.5 Z" fill={hair} {...line} strokeWidth={1.2} />
+          </G>
 
           {/* Front arm hugging the bouquet */}
           <Path d="M 51 57 Q 55 66 47 73" stroke={ink} strokeWidth={6.4} strokeLinecap="round" fill="none" />
           <Path d="M 51 57 Q 55 66 47 73" stroke={skin} strokeWidth={3.6} strokeLinecap="round" fill="none" />
 
-          {/* Bouquet */}
+          {/* Lavender bouquet with white paper and a gold ribbon */}
           <G>
-            <Path d="M 34 60 L 56 58 L 47 84 Z" fill="#D9B48B" {...line} />
-            <Circle cx={39} cy={58} r={4.2} fill="#D9384A" {...line} strokeWidth={1.3} />
-            <Circle cx={46} cy={55} r={4.4} fill="#FFF6E6" {...line} strokeWidth={1.3} />
-            <Circle cx={52} cy={58.5} r={4} fill="#D9384A" {...line} strokeWidth={1.3} />
-            <Path d="M 55 55 q 4 -6 6 -8 M 35 55 q -3 -5 -5 -6" stroke="#5E7D53" strokeWidth={1.8} strokeLinecap="round" />
-            <Path d="M 41 69 L 48 68" stroke={ink} strokeWidth={1} />
-            <Circle cx={45} cy={73} r={2.6} fill={skin} {...line} strokeWidth={1.2} />
+            <Path d="M 31 59 L 58 55 L 47 86 Z" fill="#FFFDF9" {...line} />
+            <Path d="M 34 61 L 55 58 L 47 84 Z" fill="#CDB8E8" {...line} strokeWidth={1.3} />
+            <Path d="M 33 55 q -2 -5 -4 -6 M 57 53 q 3 -5 5 -7 M 45 51 q 0 -5 1 -7" stroke="#7E9C7A" strokeWidth={1.8} strokeLinecap="round" />
+            <Circle cx={38} cy={57} r={4} fill="#7B5BB5" {...line} strokeWidth={1.2} />
+            <Circle cx={45} cy={54.5} r={4.2} fill="#D9CCF0" {...line} strokeWidth={1.2} />
+            <Circle cx={51.5} cy={57.5} r={3.8} fill="#7B5BB5" {...line} strokeWidth={1.2} />
+            <Circle cx={44} cy={60} r={3.2} fill="#B9A3DE" {...line} strokeWidth={1.2} />
+            <Circle cx={36} cy={53.5} r={1.1} fill="#FFFFFF" />
+            <Circle cx={53} cy={53} r={1.1} fill="#FFFFFF" />
+            <Path d="M 42.5 75 L 50 74 M 46 74.5 L 43 82 M 46 74.5 L 49.5 81" stroke="#D8B25A" strokeWidth={1.8} strokeLinecap="round" />
+            <Circle cx={45} cy={71} r={2.6} fill={skin} {...line} strokeWidth={1.2} />
           </G>
         </Layer>
       </View>
