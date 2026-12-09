@@ -297,28 +297,6 @@ export default function PortfolioScreen() {
             </View>
           </View>
 
-          <View style={styles.section}>
-            <View style={styles.skillsHeader}>
-              <Text style={styles.skillsTitle}>Tools, methods & strengths</Text>
-              <Text style={styles.skillsCount}>{skillsData.length.toString().padStart(2, '0')}</Text>
-            </View>
-            <View style={styles.skillsGrid}>
-              {skillsData.map((group) => (
-                <View
-                  key={group.id}
-                  style={[styles.skillGroup, { width: isMedium ? '100%' : '48.5%' }]}
-                >
-                  <Text style={styles.skillGroupTitle}>{group.id}</Text>
-                  <View style={styles.pillRow}>
-                    {group.skills.map((skill) => (
-                      <Pill key={skill}>{skill}</Pill>
-                    ))}
-                  </View>
-                </View>
-              ))}
-            </View>
-          </View>
-
           <View
             onLayout={recordSection('experience')}
             style={[styles.section, styles.darkSection]}
@@ -548,6 +526,28 @@ export default function PortfolioScreen() {
                 ending—that users will remember. Measure whether it earns retention or shares, and
                 retire it when it stops blooming.
               </Text>
+            </View>
+          </View>
+
+          <View style={styles.section}>
+            <View style={styles.skillsHeader}>
+              <Text style={styles.skillsTitle}>Tools, methods & strengths</Text>
+              <Text style={styles.skillsCount}>{skillsData.length.toString().padStart(2, '0')}</Text>
+            </View>
+            <View style={styles.skillsGrid}>
+              {skillsData.map((group) => (
+                <View
+                  key={group.id}
+                  style={[styles.skillGroup, { width: isMedium ? '100%' : '48.5%' }]}
+                >
+                  <Text style={styles.skillGroupTitle}>{group.id}</Text>
+                  <View style={styles.pillRow}>
+                    {group.skills.map((skill) => (
+                      <Pill key={skill}>{skill}</Pill>
+                    ))}
+                  </View>
+                </View>
+              ))}
             </View>
           </View>
 
