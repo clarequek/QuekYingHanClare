@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+exec ./node_modules/.bin/expo start --web --port "$PORT"
