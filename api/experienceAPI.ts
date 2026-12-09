@@ -16,7 +16,7 @@ const experienceData = [
     caseStudyLabel: null,
     caseStudyUrl: null,
     instagramHandle: 'monee',
-    logo: undefined as ImageSourcePropType | undefined,
+    logo: require('@/assets/images/experience/logo-monee.png') as ImageSourcePropType,
     photos: [
       {
         source: require('@/assets/images/experience/monee-office.jpg'),
@@ -45,7 +45,7 @@ const experienceData = [
     caseStudyLabel: null,
     caseStudyUrl: null,
     instagramHandle: 'underarmour',
-    logo: undefined as ImageSourcePropType | undefined,
+    logo: require('@/assets/images/experience/logo-underarmour.png') as ImageSourcePropType,
     // Solo photo first, then the team photos.
     photos: [
       {
@@ -86,7 +86,7 @@ const experienceData = [
     caseStudyUrl:
       'https://help.ww.coffeemeetsbagel.com/hc/en-us/articles/51421126097427-Multi-language-Support',
     instagramHandle: 'coffeemeetsbagel',
-    logo: undefined as ImageSourcePropType | undefined,
+    logo: require('@/assets/images/experience/logo-cmb.png') as ImageSourcePropType,
     photos: [
       {
         source: require('@/assets/images/experience/cmb-team.jpg'),
