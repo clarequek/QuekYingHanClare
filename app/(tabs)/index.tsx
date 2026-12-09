@@ -325,6 +325,16 @@ export default function PortfolioScreen() {
                         </Pill>
                       ))}
                     </View>
+                    {experience.caseStudyUrl && experience.caseStudyLabel ? (
+                      <Pressable
+                        onPress={() => openLink(experience.caseStudyUrl)}
+                        style={styles.caseStudyLink}
+                      >
+                        <Ionicons name="book-outline" size={17} color={palette.cherry} />
+                        <Text style={styles.caseStudyLinkText}>{experience.caseStudyLabel}</Text>
+                        <Ionicons name="arrow-up-outline" size={16} color={palette.cherry} />
+                      </Pressable>
+                    ) : null}
                   </View>
                 </View>
               ))}
@@ -877,6 +887,27 @@ const styles = StyleSheet.create({
     fontFamily: 'DMSans',
     fontSize: 15,
     lineHeight: 24,
+  },
+  caseStudyLink: {
+    alignSelf: 'flex-start',
+    marginTop: 22,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    borderRadius: 5,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: '#D99BB0',
+    backgroundColor: '#FFF0F5',
+    transform: [{ rotate: '-0.5deg' }],
+  },
+  caseStudyLinkText: {
+    color: palette.cherry,
+    fontFamily: 'SpaceMono',
+    fontSize: 11,
+    textDecorationLine: 'underline',
   },
   aboutGrid: { flexDirection: 'row', gap: '8%', marginBottom: 90 },
   aboutGridCompact: { flexDirection: 'column', gap: 60 },
