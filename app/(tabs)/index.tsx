@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Image,
   LayoutChangeEvent,
@@ -74,6 +74,16 @@ const socialLinks = {
   flowerShop: 'https://florals-by-clare.netlify.app/',
 };
 
+function getTimeGreeting() {
+  const hour = new Date().getHours();
+
+  if (hour < 5) return "You're up very late — welcome in.";
+  if (hour < 12) return 'Good morning, early bird.';
+  if (hour < 17) return "Good afternoon, I'm glad you're here.";
+  if (hour < 22) return 'Good evening, welcome to my little corner.';
+  return "Good evening, you're up late.";
+}
+
 function SectionHeading({
   eyebrow,
   title,
@@ -112,6 +122,12 @@ export default function PortfolioScreen() {
   const isMedium = width < 1080;
   const scrollRef = useRef<ScrollView>(null);
   const [sectionPositions, setSectionPositions] = useState<Record<string, number>>({});
+  const [timeGreeting, setTimeGreeting] = useState(getTimeGreeting);
+
+  useEffect(() => {
+    const timer = setInterval(() => setTimeGreeting(getTimeGreeting()), 60_000);
+    return () => clearInterval(timer);
+  }, []);
 
   const recordSection = (name: string) => (event: LayoutChangeEvent) => {
     setSectionPositions((current) => ({
@@ -176,7 +192,7 @@ export default function PortfolioScreen() {
               </View>
               <View style={styles.availability}>
                 <View style={styles.availabilityDot} />
-                <Text style={styles.availabilityText}>Currently collecting good ideas</Text>
+                <Text style={styles.availabilityText}>{timeGreeting}</Text>
               </View>
 
               <Text style={[styles.heroTitle, isCompact && styles.heroTitleCompact]}>
