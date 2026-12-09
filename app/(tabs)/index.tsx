@@ -12,7 +12,6 @@ import {
   View,
 } from 'react-native';
 
-import educationData from '../../api/educationAPI';
 import experienceData from '../../api/experienceAPI';
 import projectsData from '../../api/projectsAPI';
 import skillsData from '../../api/skillsAPI';
@@ -36,7 +35,7 @@ const navigation = [
   ['Work', 'projects'],
   ['Ideas', 'flowers'],
   ['Experience', 'experience'],
-  ['About', 'education'],
+  ['About', 'about'],
   ['Contact', 'contact'],
 ] as const;
 
@@ -185,8 +184,8 @@ export default function PortfolioScreen() {
               </Text>
 
               <Text style={styles.heroBody}>
-                I’m Clare, a Business Analytics undergraduate in Singapore who enjoys turning
-                complex problems into useful, thoughtful digital experiences.
+                Hi, I'm Clare. I'm a Business Analytics student in Singapore with way too many
+                ideas, and I'm slowly learning which ones people actually want.
               </Text>
 
               <View style={styles.heroActions}>
@@ -477,39 +476,60 @@ export default function PortfolioScreen() {
             </View>
           </View>
 
-          <View onLayout={recordSection('education')} style={styles.section}>
+          <View
+            onLayout={recordSection('about')}
+            style={[styles.section, styles.journeyAboutSection]}
+          >
             <SectionHeading
-              eyebrow="A little more"
-              title="Where analysis meets creativity."
-              introduction="My education gives me the analytical foundation; community, product work, and design keep the human perspective front and centre."
+              eyebrow="About me"
+              title="Ideas first. Ego second."
+              introduction="A few wrong turns taught me more about product than getting everything right ever could."
             />
 
-            <View style={[styles.aboutGrid, isMedium && styles.aboutGridCompact]}>
-              <View style={styles.aboutStatement}>
-                <Text style={styles.aboutQuote}>
-                  “The best solutions feel simple—not because the problem was, but because someone
-                  cared enough to understand it.”
+            <View style={[styles.journeyAboutLayout, isMedium && styles.journeyAboutLayoutCompact]}>
+              <View style={[styles.journeyAboutAside, isCompact && styles.journeyAboutAsideCompact]}>
+                <Text style={styles.journeyAboutAsideLabel}>What I’m learning</Text>
+                <Text style={styles.journeyAboutAsideQuote}>
+                  “I now love it when users prove me wrong.”
                 </Text>
-                <View style={styles.aboutRule} />
-                <Text style={styles.aboutSmall}>
-                  Currently studying Business Analytics at the National University of Singapore.
-                </Text>
+                <View style={styles.journeyAboutFlower}>
+                  <Ionicons name="flower-outline" size={44} color={palette.paper} />
+                </View>
               </View>
 
-              <View style={styles.educationList}>
-                {educationData.map((education) => (
-                  <View key={education.id} style={styles.educationItem}>
-                    <Text style={styles.educationPeriod}>{education.period}</Text>
-                    <Text style={styles.educationDegree}>{education.degree}</Text>
-                    <Text style={styles.educationSchool}>{education.institute}</Text>
-                    <Text style={styles.educationDetail}>
-                      {education.activities.slice(0, 2).join(' · ')}
-                    </Text>
-                  </View>
-                ))}
+              <View style={[styles.journeyAboutStory, isCompact && styles.journeyAboutStoryCompact]}>
+                <View style={styles.journeyAboutTape} />
+                <Text style={styles.journeyAboutParagraph}>
+                  I've always been full of ideas. Give me one and I'll want to build a prototype by
+                  the weekend. One of mine was a dating app that matched people by MBTI, and I was
+                  very proud of it, until I learned that making something cool and making something
+                  people want are two different things.
+                </Text>
+                <Text style={styles.journeyAboutParagraph}>
+                  I've been humbled a lot since then. I once pitched Instagram-style Stories for a
+                  dating app, and users politely told me they'd never share that with strangers. I
+                  stayed up several nights fixing bugs on a team project because I thought it'd be
+                  faster to do it alone, and my teammates told me, fairly, that it felt like I
+                  didn't trust them. I tested whether MBTI could predict good matches, and the data
+                  said no.
+                </Text>
+                <Text style={styles.journeyAboutParagraph}>
+                  Every one of those moments made me better at this. I now love it when users prove
+                  me wrong, because it's the fastest way to find out what people need. I've learned
+                  to trust my team and fix the process instead of just working harder. And I've
+                  learned to keep digging when the obvious answer isn't good enough, which is how I
+                  ended up teaching myself machine learning.
+                </Text>
+                <Text style={[styles.journeyAboutParagraph, styles.journeyAboutLastParagraph]}>
+                  That's what this corner of the internet is: my ideas, my projects, the internships
+                  where I figured things out (sometimes the hard way), and the occasional flower
+                  arrangement. Take a look around.
+                </Text>
               </View>
             </View>
+          </View>
 
+          <View style={styles.section}>
             <View style={styles.skillsHeader}>
               <Text style={styles.skillsTitle}>Tools, methods & strengths</Text>
               <Text style={styles.skillsCount}>{skillsData.length.toString().padStart(2, '0')}</Text>
@@ -1328,6 +1348,86 @@ const styles = StyleSheet.create({
     fontFamily: 'SpaceMono',
     fontSize: 11,
     textDecorationLine: 'underline',
+  },
+  journeyAboutSection: {
+    backgroundColor: '#E4EEF5',
+    borderBottomWidth: 2,
+    borderBottomColor: '#B7CCD9',
+    borderStyle: 'dashed',
+  },
+  journeyAboutLayout: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: '6%',
+  },
+  journeyAboutLayoutCompact: { flexDirection: 'column', gap: 42 },
+  journeyAboutAside: {
+    width: 280,
+    padding: 28,
+    borderRadius: 5,
+    backgroundColor: palette.cherry,
+    borderWidth: 3,
+    borderColor: palette.paper,
+    transform: [{ rotate: '-1.5deg' }],
+  },
+  journeyAboutAsideCompact: { width: '100%' },
+  journeyAboutAsideLabel: {
+    color: '#FFD8E2',
+    fontFamily: 'SpaceMono',
+    fontSize: 10,
+    letterSpacing: 1.4,
+    textTransform: 'uppercase',
+  },
+  journeyAboutAsideQuote: {
+    marginTop: 22,
+    color: palette.paper,
+    fontFamily: 'DMSansItalic',
+    fontSize: 27,
+    lineHeight: 38,
+  },
+  journeyAboutFlower: {
+    width: 68,
+    height: 68,
+    marginTop: 30,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: '#FFD8E2',
+    borderRadius: 34,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  journeyAboutStory: {
+    flex: 1,
+    maxWidth: 850,
+    paddingHorizontal: 46,
+    paddingTop: 52,
+    paddingBottom: 42,
+    borderRadius: 4,
+    backgroundColor: palette.paper,
+    borderWidth: 1.5,
+    borderColor: '#C7D4DA',
+  },
+  journeyAboutStoryCompact: { paddingHorizontal: 24, paddingTop: 44, paddingBottom: 30 },
+  journeyAboutTape: {
+    position: 'absolute',
+    top: -11,
+    left: '38%',
+    width: 120,
+    height: 30,
+    backgroundColor: 'rgba(248,217,123,0.88)',
+    transform: [{ rotate: '2deg' }],
+  },
+  journeyAboutParagraph: {
+    marginBottom: 22,
+    color: palette.muted,
+    fontFamily: 'DMSans',
+    fontSize: 16,
+    lineHeight: 28,
+  },
+  journeyAboutLastParagraph: {
+    marginBottom: 0,
+    color: palette.ink,
+    fontFamily: 'DMSansSemiBold',
   },
   aboutGrid: { flexDirection: 'row', gap: '8%', marginBottom: 90 },
   aboutGridCompact: { flexDirection: 'column', gap: 60 },
