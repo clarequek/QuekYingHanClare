@@ -426,7 +426,7 @@ export default function PortfolioScreen() {
             <SectionHeading
               eyebrow="Experience"
               title="Learning by doing."
-              introduction="Three internships, three different chapters in how I learned to think, build, and grow as a product person."
+              introduction={`I'm a huge believer in "if you never try, you'll never know", so I put myself through multiple product management internships. Here's what each one taught me.`}
             />
 
             <View style={styles.spiralRow}>
