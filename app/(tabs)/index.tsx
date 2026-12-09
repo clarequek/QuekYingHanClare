@@ -1,68 +1,388 @@
+import { Ionicons } from '@expo/vector-icons';
 import React, { useRef, useState } from 'react';
-import { View, Image, StyleSheet, ScrollView, Dimensions, LayoutChangeEvent } from 'react-native';
-import TabBar from '../(tabs)/TabBar';
-import LedgerButton from '../(tabs)/LedgerButton';
-import HomeSection from '../(tabs)/HomeSection';
-import ExperienceSection from '../(tabs)/ExperienceSection';
-import ProjectsSection from '../(tabs)/ProjectsSection';
-import EducationSection from '../(tabs)/EducationSection';
-import SkillsSection from '../(tabs)/SkillsSection';
+import {
+  Image,
+  LayoutChangeEvent,
+  Linking,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 
-export default function MainScreen() {
-  const { width } = Dimensions.get('window');
+import educationData from '../../api/educationAPI';
+import experienceData from '../../api/experienceAPI';
+import projectsData from '../../api/projectsAPI';
+import skillsData from '../../api/skillsAPI';
 
-  const scrollViewRef = useRef<ScrollView>(null);
+const palette = {
+  ink: '#18211B',
+  forest: '#24483D',
+  sage: '#A9BEA9',
+  cream: '#F5F1E8',
+  paper: '#FFFCF6',
+  coral: '#E9785D',
+  muted: '#6D756F',
+  line: '#D9DDD4',
+};
+
+const navigation = [
+  ['Work', 'projects'],
+  ['Experience', 'experience'],
+  ['About', 'education'],
+  ['Contact', 'contact'],
+] as const;
+
+const socialLinks = {
+  email: 'mailto:clarequek@hotmail.com?subject=Hello%20Clare',
+  linkedin: 'https://www.linkedin.com/in/clare-quek-904165277/',
+  github: 'https://github.com/clarequek',
+};
+
+function SectionHeading({
+  eyebrow,
+  title,
+  introduction,
+  dark = false,
+}: {
+  eyebrow: string;
+  title: string;
+  introduction?: string;
+  dark?: boolean;
+}) {
+  return (
+    <View style={styles.sectionHeading}>
+      <Text style={styles.eyebrow}>{eyebrow}</Text>
+      <View style={styles.headingRow}>
+        <Text style={[styles.sectionTitle, dark && styles.sectionTitleDark]}>{title}</Text>
+        {introduction ? (
+          <Text style={[styles.sectionIntro, dark && styles.sectionIntroDark]}>{introduction}</Text>
+        ) : null}
+      </View>
+    </View>
+  );
+}
+
+function Pill({ children, light = false }: { children: string; light?: boolean }) {
+  return (
+    <View style={[styles.pill, light && styles.pillLight]}>
+      <Text style={[styles.pillText, light && styles.pillTextLight]}>{children}</Text>
+    </View>
+  );
+}
+
+export default function PortfolioScreen() {
+  const { width } = useWindowDimensions();
+  const isCompact = width < 760;
+  const isMedium = width < 1080;
+  const scrollRef = useRef<ScrollView>(null);
   const [sectionPositions, setSectionPositions] = useState<Record<string, number>>({});
 
-  const onSectionLayout = (sectionName: string) => (event:LayoutChangeEvent) => {
-    const { y } = event.nativeEvent.layout;
-    setSectionPositions((prevPositions) => ({
-      ...prevPositions,
-      [sectionName]: y,
+  const recordSection = (name: string) => (event: LayoutChangeEvent) => {
+    setSectionPositions((current) => ({
+      ...current,
+      [name]: event.nativeEvent.layout.y,
     }));
   };
 
-  const handleScrollTo = (sectionName: string) => {
-    const yOffset = sectionPositions[sectionName] || 0;
-    scrollViewRef.current?.scrollTo({ y: yOffset, animated: true });
+  const scrollTo = (name: string) => {
+    scrollRef.current?.scrollTo({
+      y: Math.max((sectionPositions[name] ?? 0) - 24, 0),
+      animated: true,
+    });
+  };
+
+  const openLink = (url: string) => {
+    Linking.openURL(url).catch(() => undefined);
   };
 
   return (
-    <View style={styles.container}>
-      {/* Conditional rendering based on width */} 
-      {width < 1000 ? ( 
-        <LedgerButton handleScrollTo={handleScrollTo} /> 
-      ) : ( 
-      <TabBar handleScrollTo={handleScrollTo} />
-      )}
-
-      {/* Background Image */}
-      <Image
-        source={require('@/assets/images/IntroBackground.png')}
-        style={styles.background}
-      />
-
-      {/* Scrollable Content */}
+    <View style={styles.page}>
       <ScrollView
-        ref={scrollViewRef}
-        contentContainerStyle={styles.scrollViewContainer}
-        scrollEventThrottle={16}
+        ref={scrollRef}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
       >
-        <View>
-          <View style={styles.Section} onLayout={onSectionLayout('home')} key="home">
-            <HomeSection />
+        <View style={styles.nav}>
+          <Pressable onPress={() => scrollTo('home')} style={styles.brand}>
+            <View style={styles.brandMark}>
+              <Text style={styles.brandInitials}>CQ</Text>
+            </View>
+            {!isCompact ? <Text style={styles.brandName}>Clare Quek</Text> : null}
+          </Pressable>
+
+          <View style={styles.navLinks}>
+            {!isCompact
+              ? navigation.map(([label, section]) => (
+                  <Pressable key={section} onPress={() => scrollTo(section)} style={styles.navLink}>
+                    <Text style={styles.navLinkText}>{label}</Text>
+                  </Pressable>
+                ))
+              : null}
+            <Pressable onPress={() => openLink(socialLinks.email)} style={styles.navCta}>
+              <Text style={styles.navCtaText}>{isCompact ? 'Say hi' : 'Let’s talk'}</Text>
+              <Ionicons name="arrow-forward" size={16} color={palette.paper} />
+            </Pressable>
           </View>
-          <View style = {styles.Section} onLayout={onSectionLayout('experience')} key="experience">
-            <ExperienceSection />
+        </View>
+
+        <View style={styles.main}>
+          <View
+            onLayout={recordSection('home')}
+            style={[styles.hero, isMedium && styles.heroCompact]}
+          >
+            <View style={[styles.heroCopy, isMedium && styles.heroCopyCompact]}>
+              <View style={styles.availability}>
+                <View style={styles.availabilityDot} />
+                <Text style={styles.availabilityText}>Open to meaningful opportunities</Text>
+              </View>
+
+              <Text style={[styles.heroTitle, isCompact && styles.heroTitleCompact]}>
+                Product thinker,{'\n'}
+                <Text style={styles.heroTitleAccent}>data explorer</Text>
+                {' &\n'}experience maker.
+              </Text>
+
+              <Text style={styles.heroBody}>
+                I’m Clare, a Business Analytics undergraduate in Singapore who enjoys turning
+                complex problems into useful, thoughtful digital experiences.
+              </Text>
+
+              <View style={styles.heroActions}>
+                <Pressable onPress={() => scrollTo('projects')} style={styles.primaryButton}>
+                  <Text style={styles.primaryButtonText}>Explore my work</Text>
+                  <Ionicons name="arrow-down" size={17} color={palette.paper} />
+                </Pressable>
+                <Pressable onPress={() => openLink(socialLinks.linkedin)} style={styles.textButton}>
+                  <Text style={styles.textButtonText}>LinkedIn</Text>
+                  <Ionicons name="arrow-up-outline" size={17} color={palette.ink} />
+                </Pressable>
+              </View>
+            </View>
+
+            <View style={[styles.heroVisual, isMedium && styles.heroVisualCompact]}>
+              <View style={styles.portraitFrame}>
+                <Image
+                  source={require('../../assets/images/IntroPic.png')}
+                  style={styles.portrait}
+                  resizeMode="cover"
+                />
+                <View style={styles.imageCaption}>
+                  <Ionicons name="location-outline" size={17} color={palette.paper} />
+                  <Text style={styles.imageCaptionText}>Singapore</Text>
+                </View>
+              </View>
+              <View style={[styles.heroNote, isCompact && styles.heroNoteCompact]}>
+                <Text style={styles.heroNoteNumber}>01</Text>
+                <Text style={styles.heroNoteText}>
+                  Curious by nature.{'\n'}Intentional by design.
+                </Text>
+              </View>
+              <View style={styles.decorativeAsterisk}>
+                <Text style={styles.asterisk}>✦</Text>
+              </View>
+            </View>
           </View>
-          <View style={[styles.Section, {marginTop: 150}]} onLayout={onSectionLayout('projects')} key="projects">
-            <ProjectsSection />
+
+          <View style={styles.marquee}>
+            {['PRODUCT', 'DATA', 'RESEARCH', 'DESIGN'].map((item) => (
+              <React.Fragment key={item}>
+                <Text style={styles.marqueeText}>{item}</Text>
+                <Text style={styles.marqueeStar}>✦</Text>
+              </React.Fragment>
+            ))}
           </View>
-          <View style={[styles.Section, {marginTop: 150}]} onLayout={onSectionLayout('education')} key="education">
-            <EducationSection />
+
+          <View onLayout={recordSection('projects')} style={styles.section}>
+            <SectionHeading
+              eyebrow="Selected work"
+              title="Projects with purpose."
+              introduction="A mix of product, analytics, and interface work—each shaped by curiosity and a desire to make things easier to use."
+            />
+
+            <View style={styles.projectGrid}>
+              {projectsData.map((project, index) => (
+                <View
+                  key={project.id}
+                  style={[
+                    styles.projectCard,
+                    { width: isMedium ? '100%' : '48.5%' },
+                    index % 2 === 1 && !isMedium && styles.projectCardOffset,
+                  ]}
+                >
+                  <View
+                    style={[
+                      styles.projectImageWrap,
+                      index % 3 === 0
+                        ? styles.projectImageSage
+                        : index % 3 === 1
+                          ? styles.projectImageCoral
+                          : styles.projectImageCream,
+                    ]}
+                  >
+                    <Text style={styles.projectIndex}>0{index + 1}</Text>
+                    <Image source={project.image} style={styles.projectImage} resizeMode="contain" />
+                  </View>
+                  <View style={styles.projectContent}>
+                    <View style={styles.projectTitleRow}>
+                      <Text style={styles.projectTitle}>{project.name}</Text>
+                      <Pressable
+                        accessibilityLabel={`Open ${project.name} GitHub repository`}
+                        onPress={() => openLink(project.githubRepoUrl)}
+                        style={styles.roundLink}
+                      >
+                        <Ionicons name="arrow-up-outline" size={19} color={palette.paper} />
+                      </Pressable>
+                    </View>
+                    <Text style={styles.projectDescription}>{project.description}</Text>
+                    <View style={styles.pillRow}>
+                      {project.skills.slice(0, 4).map((skill) => (
+                        <Pill key={skill}>{skill}</Pill>
+                      ))}
+                    </View>
+                    <View style={styles.projectLinks}>
+                      <Pressable onPress={() => openLink(project.videoDemoUrl)}>
+                        <Text style={styles.inlineLink}>View demo</Text>
+                      </Pressable>
+                      <Pressable onPress={() => openLink(project.githubRepoUrl)}>
+                        <Text style={styles.inlineLink}>Source code</Text>
+                      </Pressable>
+                    </View>
+                  </View>
+                </View>
+              ))}
+            </View>
           </View>
-          <View style={[styles.Section, {marginTop: 150}]} onLayout={onSectionLayout('skills')} key="skills">
-            <SkillsSection />
+
+          <View
+            onLayout={recordSection('experience')}
+            style={[styles.section, styles.darkSection]}
+          >
+            <SectionHeading
+              eyebrow="Experience"
+              title="Learning by doing."
+              introduction="I bring an analytical mindset, genuine user empathy, and a bias toward collaboration."
+              dark
+            />
+
+            <View style={styles.timeline}>
+              {experienceData.map((experience, index) => (
+                <View
+                  key={experience.id}
+                  style={[styles.timelineItem, isCompact && styles.timelineItemCompact]}
+                >
+                  <View style={styles.timelineMeta}>
+                    <Text style={styles.timelineNumber}>0{index + 1}</Text>
+                    <Text style={styles.timelinePeriod}>{experience.period}</Text>
+                  </View>
+                  <View style={styles.timelineBody}>
+                    <Text style={styles.timelineRole}>{experience.jobTitle}</Text>
+                    <Text style={styles.timelineCompany}>{experience.company}</Text>
+                    <View style={styles.bulletList}>
+                      {experience.jobDesc.split('\n').map((item, itemIndex) => (
+                        <View key={itemIndex} style={styles.bulletRow}>
+                          <View style={styles.bullet} />
+                          <Text style={styles.timelineDescription}>
+                            {item.replace(/^[•\s]+/, '')}
+                          </Text>
+                        </View>
+                      ))}
+                    </View>
+                    <View style={styles.pillRow}>
+                      {experience.skills.map((skill) => (
+                        <Pill key={skill} light>
+                          {skill}
+                        </Pill>
+                      ))}
+                    </View>
+                  </View>
+                </View>
+              ))}
+            </View>
+          </View>
+
+          <View onLayout={recordSection('education')} style={styles.section}>
+            <SectionHeading
+              eyebrow="A little more"
+              title="Where analysis meets creativity."
+              introduction="My education gives me the analytical foundation; community, product work, and design keep the human perspective front and centre."
+            />
+
+            <View style={[styles.aboutGrid, isMedium && styles.aboutGridCompact]}>
+              <View style={styles.aboutStatement}>
+                <Text style={styles.aboutQuote}>
+                  “The best solutions feel simple—not because the problem was, but because someone
+                  cared enough to understand it.”
+                </Text>
+                <View style={styles.aboutRule} />
+                <Text style={styles.aboutSmall}>
+                  Currently studying Business Analytics at the National University of Singapore.
+                </Text>
+              </View>
+
+              <View style={styles.educationList}>
+                {educationData.map((education) => (
+                  <View key={education.id} style={styles.educationItem}>
+                    <Text style={styles.educationPeriod}>{education.period}</Text>
+                    <Text style={styles.educationDegree}>{education.degree}</Text>
+                    <Text style={styles.educationSchool}>{education.institute}</Text>
+                    <Text style={styles.educationDetail}>
+                      {education.activities.slice(0, 2).join(' · ')}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            </View>
+
+            <View style={styles.skillsHeader}>
+              <Text style={styles.skillsTitle}>Tools, methods & strengths</Text>
+              <Text style={styles.skillsCount}>{skillsData.length.toString().padStart(2, '0')}</Text>
+            </View>
+            <View style={styles.skillsGrid}>
+              {skillsData.map((group) => (
+                <View
+                  key={group.id}
+                  style={[styles.skillGroup, { width: isMedium ? '100%' : '48.5%' }]}
+                >
+                  <Text style={styles.skillGroupTitle}>{group.id}</Text>
+                  <View style={styles.pillRow}>
+                    {group.skills.map((skill) => (
+                      <Pill key={skill}>{skill}</Pill>
+                    ))}
+                  </View>
+                </View>
+              ))}
+            </View>
+          </View>
+
+          <View onLayout={recordSection('contact')} style={styles.contact}>
+            <Text style={styles.contactEyebrow}>Have an idea in mind?</Text>
+            <Text style={[styles.contactTitle, isCompact && styles.contactTitleCompact]}>
+              Let’s make something{'\n'}
+              <Text style={styles.contactTitleAccent}>meaningful.</Text>
+            </Text>
+            <Pressable onPress={() => openLink(socialLinks.email)} style={styles.contactButton}>
+              <Text style={styles.contactButtonText}>Start a conversation</Text>
+              <View style={styles.contactButtonIcon}>
+                <Ionicons name="arrow-forward" size={20} color={palette.ink} />
+              </View>
+            </Pressable>
+            <View style={styles.footer}>
+              <Text style={styles.footerText}>Clare Quek · Singapore</Text>
+              <View style={styles.footerLinks}>
+                <Pressable onPress={() => openLink(socialLinks.linkedin)}>
+                  <Text style={styles.footerLink}>LinkedIn</Text>
+                </Pressable>
+                <Pressable onPress={() => openLink(socialLinks.github)}>
+                  <Text style={styles.footerLink}>GitHub</Text>
+                </Pressable>
+                <Pressable onPress={() => scrollTo('home')}>
+                  <Text style={styles.footerLink}>Back to top ↑</Text>
+                </Pressable>
+              </View>
+            </View>
           </View>
         </View>
       </ScrollView>
@@ -71,25 +391,380 @@ export default function MainScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  page: { flex: 1, backgroundColor: palette.cream },
+  scrollContent: { flexGrow: 1 },
+  nav: {
+    minHeight: 84,
+    paddingHorizontal: '5%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderBottomWidth: 1,
+    borderBottomColor: palette.line,
+    backgroundColor: palette.cream,
   },
-
-  background: {
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  brandMark: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: palette.ink,
+  },
+  brandInitials: { color: palette.paper, fontFamily: 'DMSansBold', fontSize: 13 },
+  brandName: { color: palette.ink, fontFamily: 'DMSansBold', fontSize: 16 },
+  navLinks: { flexDirection: 'row', alignItems: 'center', gap: 26 },
+  navLink: { paddingVertical: 12 },
+  navLinkText: { color: palette.ink, fontFamily: 'DMSansSemiBold', fontSize: 14 },
+  navCta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 9,
+    backgroundColor: palette.forest,
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    borderRadius: 24,
+  },
+  navCtaText: { color: palette.paper, fontFamily: 'DMSansBold', fontSize: 14 },
+  main: { width: '100%' },
+  hero: {
+    minHeight: 720,
+    paddingHorizontal: '6%',
+    paddingVertical: 76,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: '6%',
+  },
+  heroCompact: { flexDirection: 'column', gap: 56, paddingTop: 58 },
+  heroCopy: { width: '51%' },
+  heroCopyCompact: { width: '100%', maxWidth: 760, alignSelf: 'center' },
+  availability: { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 30 },
+  availabilityDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: palette.coral },
+  availabilityText: {
+    color: palette.muted,
+    fontFamily: 'DMSansSemiBold',
+    fontSize: 12,
+    letterSpacing: 1.1,
+    textTransform: 'uppercase',
+  },
+  heroTitle: {
+    color: palette.ink,
+    fontFamily: 'DMSansBlack',
+    fontSize: 70,
+    lineHeight: 74,
+    letterSpacing: -3,
+  },
+  heroTitleCompact: { fontSize: 46, lineHeight: 50, letterSpacing: -2 },
+  heroTitleAccent: { color: palette.coral, fontFamily: 'DMSansItalic' },
+  heroBody: {
+    maxWidth: 590,
+    marginTop: 28,
+    color: palette.muted,
+    fontFamily: 'DMSans',
+    fontSize: 18,
+    lineHeight: 29,
+  },
+  heroActions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 24, marginTop: 34 },
+  primaryButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: palette.ink,
+    paddingHorizontal: 23,
+    paddingVertical: 16,
+    borderRadius: 28,
+  },
+  primaryButtonText: { color: palette.paper, fontFamily: 'DMSansBold', fontSize: 15 },
+  textButton: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 12 },
+  textButtonText: {
+    color: palette.ink,
+    fontFamily: 'DMSansBold',
+    fontSize: 15,
+    textDecorationLine: 'underline',
+  },
+  heroVisual: { width: '43%', maxWidth: 520, position: 'relative' },
+  heroVisualCompact: { width: '92%', maxWidth: 560, alignSelf: 'center' },
+  portraitFrame: {
+    height: 530,
+    borderTopLeftRadius: 180,
+    borderTopRightRadius: 180,
+    borderBottomLeftRadius: 28,
+    borderBottomRightRadius: 28,
+    overflow: 'hidden',
+    backgroundColor: palette.sage,
+  },
+  portrait: { width: '100%', height: '100%' },
+  imageCaption: {
     position: 'absolute',
-    top: 0,
-    left: 0,
+    left: 18,
+    bottom: 18,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 13,
+    paddingVertical: 9,
+    borderRadius: 20,
+    backgroundColor: 'rgba(24,33,27,0.78)',
+  },
+  imageCaptionText: { color: palette.paper, fontFamily: 'DMSansSemiBold', fontSize: 12 },
+  heroNote: {
+    position: 'absolute',
+    left: -52,
+    bottom: 42,
+    width: 175,
+    padding: 18,
+    backgroundColor: palette.paper,
+    borderWidth: 1,
+    borderColor: palette.line,
+    borderRadius: 16,
+  },
+  heroNoteNumber: { color: palette.coral, fontFamily: 'DMSansBold', fontSize: 12, marginBottom: 9 },
+  heroNoteText: { color: palette.ink, fontFamily: 'DMSansSemiBold', fontSize: 14, lineHeight: 20 },
+  heroNoteCompact: { left: 12, bottom: 24 },
+  decorativeAsterisk: {
+    position: 'absolute',
+    right: -22,
+    top: 72,
+    width: 70,
+    height: 70,
+    borderRadius: 35,
+    backgroundColor: palette.coral,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  asterisk: { color: palette.paper, fontSize: 32 },
+  marquee: {
+    minHeight: 88,
+    paddingHorizontal: '5%',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    gap: 18,
+    backgroundColor: palette.forest,
+  },
+  marqueeText: {
+    color: palette.paper,
+    fontFamily: 'DMSansBold',
+    fontSize: 13,
+    letterSpacing: 2.4,
+  },
+  marqueeStar: { color: palette.coral, fontSize: 17 },
+  section: { paddingHorizontal: '6%', paddingVertical: 110 },
+  sectionHeading: { marginBottom: 60 },
+  eyebrow: {
+    color: palette.coral,
+    fontFamily: 'DMSansBold',
+    fontSize: 12,
+    letterSpacing: 2,
+    textTransform: 'uppercase',
+    marginBottom: 20,
+  },
+  headingRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    alignItems: 'flex-end',
+    gap: 24,
+  },
+  sectionTitle: {
+    maxWidth: 680,
+    color: palette.ink,
+    fontFamily: 'DMSansBlack',
+    fontSize: 52,
+    lineHeight: 56,
+    letterSpacing: -2,
+  },
+  sectionTitleDark: { color: palette.paper },
+  sectionIntro: {
+    maxWidth: 440,
+    color: palette.muted,
+    fontFamily: 'DMSans',
+    fontSize: 16,
+    lineHeight: 25,
+  },
+  sectionIntroDark: { color: '#B9C3BB' },
+  projectGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 24 },
+  projectCard: { marginBottom: 42 },
+  projectCardOffset: { marginTop: 72 },
+  projectImageWrap: {
+    height: 410,
+    borderRadius: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  projectImageSage: { backgroundColor: '#CDD9C9' },
+  projectImageCoral: { backgroundColor: '#E9A28F' },
+  projectImageCream: { backgroundColor: '#E5DECF' },
+  projectIndex: {
+    position: 'absolute',
+    left: 22,
+    top: 19,
+    color: palette.ink,
+    fontFamily: 'DMSansBold',
+    fontSize: 12,
+    letterSpacing: 1,
+  },
+  projectImage: { width: '74%', height: '74%' },
+  projectContent: { paddingTop: 22 },
+  projectTitleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16 },
+  projectTitle: { flex: 1, color: palette.ink, fontFamily: 'DMSansBold', fontSize: 27 },
+  roundLink: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: palette.forest,
+  },
+  projectDescription: {
+    marginTop: 10,
+    color: palette.muted,
+    fontFamily: 'DMSans',
+    fontSize: 15,
+    lineHeight: 23,
+  },
+  pillRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginTop: 17 },
+  pill: {
+    paddingHorizontal: 11,
+    paddingVertical: 7,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: palette.line,
+    backgroundColor: palette.paper,
+  },
+  pillLight: { borderColor: 'rgba(255,255,255,0.2)', backgroundColor: 'rgba(255,255,255,0.08)' },
+  pillText: { color: palette.ink, fontFamily: 'DMSansSemiBold', fontSize: 11 },
+  pillTextLight: { color: palette.paper },
+  projectLinks: { flexDirection: 'row', gap: 22, marginTop: 20 },
+  inlineLink: {
+    color: palette.ink,
+    fontFamily: 'DMSansBold',
+    fontSize: 13,
+    textDecorationLine: 'underline',
+  },
+  darkSection: { backgroundColor: palette.ink },
+  timeline: { borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.18)' },
+  timelineItem: {
+    flexDirection: 'row',
+    gap: '8%',
+    paddingVertical: 48,
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(255,255,255,0.18)',
+  },
+  timelineItemCompact: { flexDirection: 'column', gap: 26 },
+  timelineMeta: { width: 190 },
+  timelineNumber: { color: palette.coral, fontFamily: 'DMSansBold', fontSize: 13 },
+  timelinePeriod: { color: palette.sage, fontFamily: 'DMSans', fontSize: 13, marginTop: 14 },
+  timelineBody: { flex: 1, maxWidth: 820 },
+  timelineRole: { color: palette.paper, fontFamily: 'DMSansBold', fontSize: 28 },
+  timelineCompany: { color: palette.sage, fontFamily: 'DMSansSemiBold', fontSize: 15, marginTop: 7 },
+  bulletList: { gap: 12, marginTop: 24 },
+  bulletRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  bullet: { width: 5, height: 5, borderRadius: 3, backgroundColor: palette.coral, marginTop: 9 },
+  timelineDescription: {
+    flex: 1,
+    color: '#D7DED8',
+    fontFamily: 'DMSans',
+    fontSize: 15,
+    lineHeight: 24,
+  },
+  aboutGrid: { flexDirection: 'row', gap: '8%', marginBottom: 90 },
+  aboutGridCompact: { flexDirection: 'column', gap: 60 },
+  aboutStatement: { flex: 1, padding: 32, borderRadius: 24, backgroundColor: palette.coral },
+  aboutQuote: {
+    color: palette.paper,
+    fontFamily: 'DMSansSemiBold',
+    fontSize: 26,
+    lineHeight: 38,
+    letterSpacing: -0.5,
+  },
+  aboutRule: { height: 1, backgroundColor: 'rgba(255,255,255,0.4)', marginVertical: 28 },
+  aboutSmall: { color: palette.paper, fontFamily: 'DMSans', fontSize: 14, lineHeight: 22 },
+  educationList: { flex: 1.2 },
+  educationItem: { paddingVertical: 24, borderBottomWidth: 1, borderBottomColor: palette.line },
+  educationPeriod: {
+    color: palette.coral,
+    fontFamily: 'DMSansBold',
+    fontSize: 11,
+    letterSpacing: 1.1,
+    textTransform: 'uppercase',
+  },
+  educationDegree: { color: palette.ink, fontFamily: 'DMSansBold', fontSize: 21, lineHeight: 28, marginTop: 8 },
+  educationSchool: { color: palette.forest, fontFamily: 'DMSansSemiBold', fontSize: 14, marginTop: 5 },
+  educationDetail: { color: palette.muted, fontFamily: 'DMSans', fontSize: 13, lineHeight: 20, marginTop: 12 },
+  skillsHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingBottom: 18,
+    borderBottomWidth: 1,
+    borderBottomColor: palette.ink,
+  },
+  skillsTitle: { color: palette.ink, fontFamily: 'DMSansBold', fontSize: 24 },
+  skillsCount: { color: palette.coral, fontFamily: 'DMSansBold', fontSize: 14 },
+  skillsGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 22, marginTop: 24 },
+  skillGroup: { paddingVertical: 18 },
+  skillGroupTitle: { color: palette.ink, fontFamily: 'DMSansBold', fontSize: 15 },
+  contact: {
+    paddingHorizontal: '6%',
+    paddingTop: 110,
+    paddingBottom: 34,
+    alignItems: 'center',
+    backgroundColor: palette.forest,
+  },
+  contactEyebrow: {
+    color: palette.sage,
+    fontFamily: 'DMSansBold',
+    fontSize: 12,
+    letterSpacing: 2,
+    textTransform: 'uppercase',
+  },
+  contactTitle: {
+    marginTop: 24,
+    color: palette.paper,
+    fontFamily: 'DMSansBlack',
+    fontSize: 68,
+    lineHeight: 73,
+    letterSpacing: -3,
+    textAlign: 'center',
+  },
+  contactTitleCompact: { fontSize: 45, lineHeight: 50, letterSpacing: -2 },
+  contactTitleAccent: { color: palette.coral, fontFamily: 'DMSansItalic' },
+  contactButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 15,
+    marginTop: 38,
+    paddingLeft: 24,
+    paddingRight: 7,
+    paddingVertical: 7,
+    borderRadius: 30,
+    backgroundColor: palette.paper,
+  },
+  contactButtonText: { color: palette.ink, fontFamily: 'DMSansBold', fontSize: 15 },
+  contactButtonIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: palette.sage,
+  },
+  footer: {
     width: '100%',
-    height: '100%',
-    resizeMode: 'cover',
+    marginTop: 110,
+    paddingTop: 24,
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(255,255,255,0.2)',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: 20,
   },
-
-  scrollViewContainer: {
-    flexGrow: 1,
-  },
-
-  Section: {
-    //justifyContent: 'center',
-    //alignItems: 'center',
-  },
+  footerText: { color: palette.sage, fontFamily: 'DMSans', fontSize: 12 },
+  footerLinks: { flexDirection: 'row', flexWrap: 'wrap', gap: 22 },
+  footerLink: { color: palette.paper, fontFamily: 'DMSansSemiBold', fontSize: 12 },
 });
