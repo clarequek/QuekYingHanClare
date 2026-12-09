@@ -31,7 +31,28 @@ const experienceData = [
     caseStudyUrl: null,
     instagramHandle: 'underarmour',
     // Solo photo first, then the team photos.
-    photos: [] as ExperiencePhoto[],
+    photos: [
+      {
+        source: require('@/assets/images/experience/ua-solo.jpg'),
+        alt: 'Clare holding her Rookie Program certificate beside the Under Armour logo',
+      },
+      {
+        source: require('@/assets/images/experience/ua-sumo.jpg'),
+        alt: 'The Under Armour team posing with two colleagues in inflatable sumo suits',
+      },
+      {
+        source: require('@/assets/images/experience/ua-trio.jpg'),
+        alt: 'Clare with two teammates in front of the Under Armour logo wall',
+      },
+      {
+        source: require('@/assets/images/experience/ua-rookies.jpg'),
+        alt: 'The Rookie Program cohort holding their 2026 certificates by the logo wall',
+      },
+      {
+        source: require('@/assets/images/experience/ua-rookies-seated.jpg'),
+        alt: 'The Rookie Program cohort seated in the office with their certificates',
+      },
+    ] as ExperiencePhoto[],
   },
   {
     id: 3,
