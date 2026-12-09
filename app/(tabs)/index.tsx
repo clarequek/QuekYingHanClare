@@ -77,11 +77,13 @@ const socialLinks = {
 function getTimeGreeting() {
   const hour = new Date().getHours();
 
-  if (hour < 5) return "You're up very late — welcome in.";
-  if (hour < 12) return 'Good morning, early bird.';
-  if (hour < 17) return "Good afternoon, I'm glad you're here.";
-  if (hour < 22) return 'Good evening, welcome to my little corner.';
-  return "Good evening, you're up late.";
+  if (hour < 5) return 'Still up? Same. Pull up a chair 🌙';
+  if (hour < 12) return "Mornings, I'm trying to wake up...";
+  if (hour < 17) return "Helloo, hope your afternoon's going nicely. Make yourself at home 🌷";
+  if (hour < 22) {
+    return 'Good evening, welcome to my little corner ✨ I might be arranging a flower order now ><';
+  }
+  return 'Still awake? Perfect, this is when I get random ideas...';
 }
 
 function SectionHeading({
@@ -902,11 +904,12 @@ const styles = StyleSheet.create({
   availability: { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 30 },
   availabilityDot: { width: 9, height: 9, borderRadius: 2, backgroundColor: palette.coral, transform: [{ rotate: '10deg' }] },
   availabilityText: {
+    flexShrink: 1,
     color: '#74384F',
     fontFamily: 'SpaceMono',
-    fontSize: 12,
-    letterSpacing: 1.1,
-    textTransform: 'uppercase',
+    fontSize: 11,
+    lineHeight: 18,
+    letterSpacing: 0.2,
   },
   heroMutedTextDark: { color: '#E7BFD0' },
   heroTitle: {
