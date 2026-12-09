@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  Animated,
   Image,
   LayoutChangeEvent,
   Linking,
@@ -129,13 +130,33 @@ function Pill({
 }
 
 export default function PortfolioScreen() {
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const isCompact = width < 760;
   const isMedium = width < 1080;
   const scrollRef = useRef<ScrollView>(null);
+  const scrollY = useRef(new Animated.Value(0)).current;
   const [sectionPositions, setSectionPositions] = useState<Record<string, number>>({});
   const [timeGreeting, setTimeGreeting] = useState(getTimeGreeting);
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [contentHeight, setContentHeight] = useState(height);
+
+  const avatarSize = isCompact ? 74 : 96;
+  const maxScroll = Math.max(contentHeight - height, 1);
+  const avatarTravel = Math.max(height - avatarSize - 170, 80);
+  const avatarProgress = scrollY.interpolate({
+    inputRange: [0, maxScroll],
+    outputRange: [0, avatarTravel],
+    extrapolate: 'clamp',
+  });
+  const walkCycle = Animated.modulo(scrollY, 40);
+  const avatarBob = walkCycle.interpolate({
+    inputRange: [0, 20, 40],
+    outputRange: [0, -5, 0],
+  });
+  const avatarTilt = walkCycle.interpolate({
+    inputRange: [0, 20, 40],
+    outputRange: ['-2deg', '2deg', '-2deg'],
+  });
 
   useEffect(() => {
     const timer = setInterval(() => setTimeGreeting(getTimeGreeting()), 60_000);
@@ -165,6 +186,11 @@ export default function PortfolioScreen() {
       <ScrollView
         ref={scrollRef}
         contentContainerStyle={styles.scrollContent}
+        onContentSizeChange={(_, measuredHeight) => setContentHeight(measuredHeight)}
+        onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
+          useNativeDriver: true,
+        })}
+        scrollEventThrottle={16}
         showsVerticalScrollIndicator={false}
       >
         <View style={[styles.nav, isDarkMode && styles.navDark]}>
@@ -741,6 +767,27 @@ export default function PortfolioScreen() {
           </View>
         </View>
       </ScrollView>
+      <View
+        pointerEvents="none"
+        style={[styles.avatarRail, isCompact && styles.avatarRailCompact]}
+      >
+        <View style={[styles.avatarTrail, isDarkMode && styles.avatarTrailDark]} />
+        <Animated.View style={{ transform: [{ translateY: avatarProgress }] }}>
+          <Animated.View
+            style={[
+              styles.avatarBuddy,
+              isDarkMode && styles.avatarBuddyDark,
+              { width: avatarSize, transform: [{ translateY: avatarBob }, { rotate: avatarTilt }] },
+            ]}
+          >
+            <Image
+              source={require('../../assets/images/scroll-buddy.png')}
+              style={styles.avatarBuddyImage}
+              resizeMode="contain"
+            />
+          </Animated.View>
+        </Animated.View>
+      </View>
     </View>
   );
 }
@@ -748,6 +795,39 @@ export default function PortfolioScreen() {
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: '#FFF9EF' },
   pageDark: { backgroundColor: '#171722' },
+  avatarRail: {
+    position: 'absolute',
+    zIndex: 30,
+    top: 104,
+    right: 10,
+    bottom: 48,
+    width: 104,
+    alignItems: 'center',
+  },
+  avatarRailCompact: { right: -8, width: 82 },
+  avatarTrail: {
+    position: 'absolute',
+    top: 10,
+    bottom: 8,
+    width: 1,
+    borderLeftWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: 'rgba(217,75,104,0.28)',
+  },
+  avatarTrailDark: { borderColor: 'rgba(248,217,123,0.3)' },
+  avatarBuddy: {
+    aspectRatio: 2 / 3,
+    shadowColor: '#4A3142',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.24,
+    shadowRadius: 5,
+  },
+  avatarBuddyDark: {
+    shadowColor: '#F8D97B',
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+  },
+  avatarBuddyImage: { width: '100%', height: '100%' },
   scrollContent: { flexGrow: 1 },
   nav: {
     minHeight: 84,
