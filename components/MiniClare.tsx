@@ -66,7 +66,12 @@ function MiniClare({
       {/* Hair behind the head (gathered back into the braid) */}
       <View style={fill}>
         <Layer>
-          <Path d="M 21 32 Q 20 46 27 50 L 53 50 Q 60 46 59 32 Z" fill={hair} {...line} />
+          <Path
+            d="M 17 31 Q 15 48 26 53 L 54 53 Q 65 48 63 31 Q 61 7 40 7 Q 19 7 17 31 Z"
+            fill={hair}
+            {...line}
+            transform="rotate(-7 40 40)"
+          />
         </Layer>
       </View>
 
@@ -127,37 +132,37 @@ function MiniClare({
             <Ellipse cx={29} cy={38} rx={3.4} ry={2} fill="#F39AA3" opacity={0.75} />
             <Ellipse cx={51} cy={38} rx={3.4} ry={2} fill="#F39AA3" opacity={0.75} />
 
-            {/* Hair: centre-ish part, soft face-framing strands */}
+            {/* Hair: centre part with curtain bangs, soft face-framing strands */}
             <Path
-              d="M 42 13 Q 27 11 22 24 Q 20 30 21.5 36 Q 25 26 31 22 Q 37 18 42 13 Z"
+              d="M 19 38 Q 15.5 12 40 9.5 Q 64.5 12 61 38 Q 57.5 30 51 27.2 Q 44.5 25 40.5 19.5 Q 36 25 29 27.2 Q 22.5 30 19 38 Z"
               fill={hair}
               {...line}
             />
-            <Path
-              d="M 42 13 Q 55 13 58.5 25 Q 60 31 58.5 36 Q 55 25 48 20 Q 44 17 42 13 Z"
-              fill={hair}
-              {...line}
-            />
-            <Path d="M 22.5 30 Q 21 38 23.5 45" stroke={hair} strokeWidth={1.6} fill="none" strokeLinecap="round" />
-            <Path d="M 57.5 30 Q 59 38 56.5 45" stroke={hair} strokeWidth={1.6} fill="none" strokeLinecap="round" />
-            <Path d="M 29 18 Q 34 15.5 39 15" stroke={hairLight} strokeWidth={1.5} fill="none" strokeLinecap="round" />
+            <Path d="M 21.5 30 Q 19.5 39 22.5 47" stroke={hair} strokeWidth={2.4} fill="none" strokeLinecap="round" />
+            <Path d="M 58.5 30 Q 60.5 39 57.5 47" stroke={hair} strokeWidth={2.4} fill="none" strokeLinecap="round" />
+            <Path d="M 38.5 16 Q 33 20 25 25" stroke={hairLight} strokeWidth={1.3} fill="none" strokeLinecap="round" />
+            <Path d="M 42.5 16 Q 48 20 55.5 25" stroke={hairLight} strokeWidth={1.3} fill="none" strokeLinecap="round" />
+
+            {/* Eyebrows */}
+            <Path d="M 30.6 28.8 Q 33.4 27 36.4 28.4" stroke={hair} strokeWidth={1.5} fill="none" strokeLinecap="round" />
+            <Path d="M 43.6 28.4 Q 46.6 27 49.4 28.8" stroke={hair} strokeWidth={1.5} fill="none" strokeLinecap="round" />
           </G>
 
           {/* Side braid over her right shoulder */}
           <G>
             {[
-              [24.5, 47],
-              [23.2, 53],
-              [22.6, 59],
-              [22.8, 65],
+              [24, 46],
+              [22.6, 52.5],
+              [21.8, 59],
+              [21.8, 65.5],
             ].map(([x, y], i) => (
               <G key={i}>
-                <Ellipse cx={x - 1.6} cy={y} rx={3.4} ry={3.6} fill={hair} {...line} strokeWidth={1.3} transform={`rotate(-25 ${x - 1.6} ${y})`} />
-                <Ellipse cx={x + 1.6} cy={y + 2.6} rx={3.4} ry={3.6} fill={hair} {...line} strokeWidth={1.3} transform={`rotate(25 ${x + 1.6} ${y + 2.6})`} />
+                <Ellipse cx={x - 2} cy={y} rx={4.3} ry={4.3} fill={hair} {...line} strokeWidth={1.3} transform={`rotate(-25 ${x - 2} ${y})`} />
+                <Ellipse cx={x + 2} cy={y + 3} rx={4.3} ry={4.3} fill={hair} {...line} strokeWidth={1.3} transform={`rotate(25 ${x + 2} ${y + 3})`} />
               </G>
             ))}
-            <Rect x={20.6} y={70} width={5} height={2.6} rx={1.2} fill="#B9A3DE" {...line} strokeWidth={1} />
-            <Path d="M 21 72.5 Q 19.5 77 21.5 79 Q 23 76.5 23.2 72.5 Q 24.5 77 26 78.5 Q 26.5 75 25 72.5 Z" fill={hair} {...line} strokeWidth={1.2} />
+            <Rect x={19.4} y={71.5} width={6} height={2.8} rx={1.2} fill="#B9A3DE" {...line} strokeWidth={1} />
+            <Path d="M 19.6 74.2 Q 17.5 79.5 20.2 82 Q 22 79 22.4 74.6 Q 24 79.5 26.2 81.5 Q 27 77.5 25.2 74.2 Z" fill={hair} {...line} strokeWidth={1.2} />
           </G>
 
           {/* Front arm hugging the bouquet */}
