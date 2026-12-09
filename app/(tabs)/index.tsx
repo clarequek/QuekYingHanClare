@@ -192,20 +192,18 @@ export default function PortfolioScreen() {
             <Pressable
               accessibilityLabel={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
               onPress={() => setIsDarkMode((current) => !current)}
-              style={[styles.themeToggle, isDarkMode && styles.themeToggleDark]}
+              style={[styles.lightSwitchPlate, isDarkMode && styles.lightSwitchPlateDark]}
             >
-              <View style={[styles.themeToggleKnob, isDarkMode && styles.themeToggleKnobDark]}>
-                <Ionicons
-                  name={isDarkMode ? 'sunny-outline' : 'moon-outline'}
-                  size={15}
-                  color={isDarkMode ? '#6A4B14' : palette.paper}
+              <View style={styles.lightSwitchScrew} />
+              <View style={styles.lightSwitchWell}>
+                <View
+                  style={[
+                    styles.lightSwitchRocker,
+                    isDarkMode ? styles.lightSwitchRockerOff : styles.lightSwitchRockerOn,
+                  ]}
                 />
               </View>
-              {!isCompact ? (
-                <Text style={[styles.themeToggleText, isDarkMode && styles.themeToggleTextDark]}>
-                  {isDarkMode ? 'Lights on' : 'Lights off'}
-                </Text>
-              ) : null}
+              <View style={styles.lightSwitchScrew} />
             </Pressable>
             <Pressable onPress={() => openLink(socialLinks.email)} style={styles.navCta}>
               <Text style={styles.navCtaText}>{isCompact ? 'Say hi' : 'Let’s talk'}</Text>
@@ -784,30 +782,55 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
   navTextDark: { color: '#F7ECF1' },
-  themeToggle: {
-    height: 38,
-    flexDirection: 'row',
+  lightSwitchPlate: {
+    width: 34,
+    height: 52,
     alignItems: 'center',
-    gap: 7,
-    paddingLeft: 4,
-    paddingRight: 10,
-    borderRadius: 20,
+    justifyContent: 'space-between',
+    paddingVertical: 4,
+    borderRadius: 5,
     borderWidth: 1.5,
-    borderColor: '#B68DA0',
-    backgroundColor: '#4A405D',
+    borderColor: '#CFC3B3',
+    backgroundColor: '#FFF9EB',
+    shadowColor: '#30293B',
+    shadowOffset: { width: 1, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 2,
   },
-  themeToggleDark: { borderColor: '#D6B85E', backgroundColor: '#332F3A' },
-  themeToggleKnob: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+  lightSwitchPlateDark: { borderColor: '#6A6171', backgroundColor: '#D8D1C5' },
+  lightSwitchScrew: {
+    width: 3,
+    height: 3,
+    borderRadius: 2,
+    backgroundColor: '#9A9184',
+  },
+  lightSwitchWell: {
+    width: 18,
+    height: 30,
+    borderRadius: 3,
+    borderWidth: 1,
+    borderColor: '#A69D90',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#7D6D9B',
+    overflow: 'hidden',
+    backgroundColor: '#4D4650',
   },
-  themeToggleKnobDark: { backgroundColor: '#F8D97B' },
-  themeToggleText: { color: palette.paper, fontFamily: 'SpaceMono', fontSize: 9 },
-  themeToggleTextDark: { color: '#F8D97B' },
+  lightSwitchRocker: {
+    width: 13,
+    height: 21,
+    borderRadius: 2,
+    borderWidth: 1,
+    borderColor: '#BDB3A4',
+    backgroundColor: '#F7F0E3',
+  },
+  lightSwitchRockerOn: {
+    transform: [{ translateY: -3 }],
+    backgroundColor: '#FFF5C8',
+  },
+  lightSwitchRockerOff: {
+    transform: [{ translateY: 3 }],
+    backgroundColor: '#BEB8AE',
+  },
   navCta: {
     flexDirection: 'row',
     alignItems: 'center',
