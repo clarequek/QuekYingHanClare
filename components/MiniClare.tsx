@@ -259,44 +259,46 @@ function MiniClare({
           {/* Side braid over her right shoulder */}
           <G>
             {[
-              [24, 46],
-              [22.6, 52.5],
-              [21.8, 59],
-              [21.8, 65.5],
+              [24.2, 46],
+              [23.2, 50.6],
+              [22.5, 55.2],
+              [22.1, 59.8],
+              [22, 64.4],
+              [22.1, 69],
             ].map(([x, y], i) => (
               <G key={i}>
                 <Ellipse
-                  cx={x - 2}
+                  cx={x - 1.4}
                   cy={y}
-                  rx={3.8}
-                  ry={3.9}
+                  rx={2.6}
+                  ry={2.8}
                   fill="url(#mc-braid)"
                   stroke="rgba(0,0,0,0.3)"
-                  strokeWidth={0.6}
-                  transform={`rotate(-25 ${x - 2} ${y})`}
+                  strokeWidth={0.5}
+                  transform={`rotate(-25 ${x - 1.4} ${y})`}
                 />
                 <Ellipse
-                  cx={x + 2}
-                  cy={y + 3}
-                  rx={3.8}
-                  ry={3.9}
+                  cx={x + 1.4}
+                  cy={y + 2.3}
+                  rx={2.6}
+                  ry={2.8}
                   fill="url(#mc-braid)"
                   stroke="rgba(0,0,0,0.3)"
-                  strokeWidth={0.6}
-                  transform={`rotate(25 ${x + 2} ${y + 3})`}
+                  strokeWidth={0.5}
+                  transform={`rotate(25 ${x + 1.4} ${y + 2.3})`}
                 />
                 <Path
-                  d={`M ${x - 3.6} ${y - 1.4} q 1.4 -1.6 3 -1.2`}
+                  d={`M ${x - 2.6} ${y - 1} q 1 -1.2 2.2 -0.9`}
                   stroke="#FFFFFF"
-                  strokeWidth={0.8}
+                  strokeWidth={0.6}
                   opacity={0.25}
                   strokeLinecap="round"
                 />
               </G>
             ))}
-            <Rect x={19.4} y={71.5} width={6} height={2.8} rx={1.3} fill="url(#mc-lilac)" />
+            <Rect x={20.3} y={72.6} width={4.4} height={2.2} rx={1} fill="url(#mc-lilac)" />
             <Path
-              d="M 19.6 74.2 Q 17.5 79.5 20.2 82 Q 22 79 22.4 74.6 Q 24 79.5 26.2 81.5 Q 27 77.5 25.2 74.2 Z"
+              d="M 20.6 74.6 Q 19 78.5 21 80.6 Q 22.2 78.3 22.5 75 Q 23.6 78.5 25.2 80 Q 25.8 77.2 24.4 74.6 Z"
               fill="url(#mc-braid)"
             />
           </G>
