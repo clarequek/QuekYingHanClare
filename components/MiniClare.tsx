@@ -96,7 +96,7 @@ function Shading() {
         <Stop offset="1" stopColor="#AD94D6" />
       </LinearGradient>
       <RadialGradient id="mc-blush" cx="50%" cy="50%" r="50%">
-        <Stop offset="0" stopColor="#F49AA2" stopOpacity="0.7" />
+        <Stop offset="0" stopColor="#F49AA2" stopOpacity="0.85" />
         <Stop offset="1" stopColor="#F49AA2" stopOpacity="0" />
       </RadialGradient>
     </Defs>
@@ -192,7 +192,7 @@ function MiniClare({
         <Layer>
           {/* Neck with a soft chin shadow */}
           <Rect x={36.2} y={45} width={7.6} height={11} rx={2} fill="url(#mc-limb)" />
-          <Ellipse cx={40} cy={49.5} rx={4.2} ry={1.6} fill="#D99C80" opacity={0.55} />
+          <Ellipse cx={40} cy={48.6} rx={4.2} ry={1.5} fill="#D99C80" opacity={0.5} />
 
           {/* Cream lace crop top, a peek of midriff, cream midi skirt */}
           <Path d="M 31 55 L 32 50 M 49 55 L 48 50" stroke="#F3EBDF" strokeWidth={2.6} strokeLinecap="round" />
@@ -222,7 +222,7 @@ function MiniClare({
 
             {/* Face */}
             <Path
-              d="M 40 12 C 52.5 12 58.5 21 58.5 31 C 58.5 41.5 50 50.5 40 50.5 C 30 50.5 21.5 41.5 21.5 31 C 21.5 21 27.5 12 40 12 Z"
+              d="M 40 12 C 53 12 59 21 59 31.5 C 59 42.5 51.5 49 40 49 C 28.5 49 21 42.5 21 31.5 C 21 21 27 12 40 12 Z"
               fill="url(#mc-skin)"
             />
 
@@ -234,15 +234,17 @@ function MiniClare({
             />
 
             {/* Toy-like face: wide-set glossy eyes, tiny nose, small mouth */}
-            <Ellipse cx={33.4} cy={34.6} rx={1.9} ry={2.4} fill="#1C1311" />
-            <Ellipse cx={46.6} cy={34.6} rx={1.9} ry={2.4} fill="#1C1311" />
-            <Circle cx={34} cy={33.6} r={0.7} fill="#FFFFFF" />
-            <Circle cx={47.2} cy={33.6} r={0.7} fill="#FFFFFF" />
-            <Ellipse cx={40.2} cy={39.4} rx={1.5} ry={1.9} fill="#E7AD91" opacity={0.7} />
-            <Ellipse cx={39.7} cy={38.7} rx={0.7} ry={0.9} fill="#FFF3EA" opacity={0.9} />
-            <Path d="M 38.4 43.6 Q 40.1 44.5 41.8 43.6" stroke="#B9676B" strokeWidth={1.2} fill="none" strokeLinecap="round" />
-            <Ellipse cx={29.6} cy={40.2} rx={3.8} ry={2.6} fill="url(#mc-blush)" />
-            <Ellipse cx={50.4} cy={40.2} rx={3.8} ry={2.6} fill="url(#mc-blush)" />
+            <Ellipse cx={33.2} cy={35.3} rx={2.25} ry={2.75} fill="#1C1311" />
+            <Ellipse cx={46.8} cy={35.3} rx={2.25} ry={2.75} fill="#1C1311" />
+            <Circle cx={33.9} cy={34.2} r={0.9} fill="#FFFFFF" />
+            <Circle cx={47.5} cy={34.2} r={0.9} fill="#FFFFFF" />
+            <Circle cx={32.6} cy={36.5} r={0.4} fill="#FFFFFF" opacity={0.8} />
+            <Circle cx={46.2} cy={36.5} r={0.4} fill="#FFFFFF" opacity={0.8} />
+            <Ellipse cx={40.1} cy={39.9} rx={1.1} ry={1.4} fill="#E7AD91" opacity={0.65} />
+            <Ellipse cx={39.8} cy={39.4} rx={0.5} ry={0.6} fill="#FFF3EA" opacity={0.9} />
+            <Path d="M 38.9 43.1 Q 40.1 43.9 41.3 43.1" stroke="#C46F74" strokeWidth={1.1} fill="none" strokeLinecap="round" />
+            <Ellipse cx={29.4} cy={40.6} rx={4.3} ry={2.9} fill="url(#mc-blush)" />
+            <Ellipse cx={50.6} cy={40.6} rx={4.3} ry={2.9} fill="url(#mc-blush)" />
 
             {/* Hair: centre part with curtain bangs */}
             <Path
