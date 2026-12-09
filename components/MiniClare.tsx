@@ -9,7 +9,7 @@ import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 const VIEW_W = 80;
 const VIEW_H = 124;
 const ink = '#3A2421';
-const skin = '#F6CFB2';
+const skin = '#F8D8C3';
 const hair = '#2E1F1C';
 const hairLight = '#4E3A35';
 const cream = '#FBF6EE';
@@ -121,16 +121,32 @@ function MiniClare({
 
           {/* Head, tilted a little like in the photo */}
           <G transform="rotate(-7 40 40)">
-            <Circle cx={40} cy={31} r={18.5} fill={skin} {...line} />
+            {/* Oval face with a soft chin */}
+            <Path
+              d="M 40 12 C 52.5 12 58.5 21 58.5 31 C 58.5 41.5 50 50.5 40 50.5 C 30 50.5 21.5 41.5 21.5 31 C 21.5 21 27.5 12 40 12 Z"
+              fill={skin}
+              {...line}
+            />
 
-            {/* Soft eyes, gentle smile, blush */}
-            <Ellipse cx={33.5} cy={33} rx={1.9} ry={2.4} fill={ink} />
-            <Ellipse cx={46.5} cy={33} rx={1.9} ry={2.4} fill={ink} />
-            <Circle cx={34.1} cy={32.2} r={0.6} fill="#FFFFFF" />
-            <Circle cx={47.1} cy={32.2} r={0.6} fill="#FFFFFF" />
-            <Path d="M 36.5 40 Q 40 42.5 43.5 40" stroke="#C95F6B" strokeWidth={1.6} fill="none" strokeLinecap="round" />
-            <Ellipse cx={29} cy={38} rx={3.4} ry={2} fill="#F39AA3" opacity={0.75} />
-            <Ellipse cx={51} cy={38} rx={3.4} ry={2} fill="#F39AA3" opacity={0.75} />
+            {/* Almond eyes with a lash line and a little outer flick */}
+            <Ellipse cx={33.9} cy={33.9} rx={1.8} ry={2} fill="#2A1C19" />
+            <Ellipse cx={46.1} cy={33.9} rx={1.8} ry={2} fill="#2A1C19" />
+            <Circle cx={34.5} cy={33.2} r={0.55} fill="#FFFFFF" />
+            <Circle cx={46.7} cy={33.2} r={0.55} fill="#FFFFFF" />
+            <Path d="M 30.6 33.6 Q 33.6 31 37.2 33" stroke={ink} strokeWidth={1.7} fill="none" strokeLinecap="round" />
+            <Path d="M 42.8 33 Q 46.4 31 49.4 33.6" stroke={ink} strokeWidth={1.7} fill="none" strokeLinecap="round" />
+            <Path d="M 30.7 33.5 L 29.6 32.6 M 49.3 33.5 L 50.4 32.6" stroke={ink} strokeWidth={1.1} strokeLinecap="round" />
+
+            {/* Small nose */}
+            <Path d="M 40.6 36.6 Q 41.6 38.4 40.1 39" stroke="#D39C84" strokeWidth={1.1} fill="none" strokeLinecap="round" />
+
+            {/* Soft closed-lip smile */}
+            <Ellipse cx={40.2} cy={43.1} rx={2.5} ry={1.15} fill="#E58C95" />
+            <Path d="M 37.3 42.6 Q 40.2 43.9 43.4 42.2" stroke="#B95564" strokeWidth={1.1} fill="none" strokeLinecap="round" />
+
+            {/* Light blush */}
+            <Ellipse cx={30.2} cy={39.2} rx={2.9} ry={1.6} fill="#F3A1A6" opacity={0.55} />
+            <Ellipse cx={49.8} cy={39.2} rx={2.9} ry={1.6} fill="#F3A1A6" opacity={0.55} />
 
             {/* Hair: centre part with curtain bangs, soft face-framing strands */}
             <Path
@@ -144,8 +160,8 @@ function MiniClare({
             <Path d="M 42.5 16 Q 48 20 55.5 25" stroke={hairLight} strokeWidth={1.3} fill="none" strokeLinecap="round" />
 
             {/* Eyebrows */}
-            <Path d="M 30.6 28.8 Q 33.4 27 36.4 28.4" stroke={hair} strokeWidth={1.5} fill="none" strokeLinecap="round" />
-            <Path d="M 43.6 28.4 Q 46.6 27 49.4 28.8" stroke={hair} strokeWidth={1.5} fill="none" strokeLinecap="round" />
+            <Path d="M 30.8 29 Q 33.6 27.9 36.6 28.4" stroke="#3A2A26" strokeWidth={1.3} fill="none" strokeLinecap="round" />
+            <Path d="M 43.4 28.4 Q 46.4 27.9 49.2 29" stroke="#3A2A26" strokeWidth={1.3} fill="none" strokeLinecap="round" />
           </G>
 
           {/* Side braid over her right shoulder */}
