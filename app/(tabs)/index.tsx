@@ -287,13 +287,13 @@ export default function PortfolioScreen() {
                   isCompact && styles.heroTitleCompact,
                 ]}
               >
-                Ideas, data{'\n'}
-                <Text style={styles.heroTitleAccent}>& a little magic.</Text>
+                Hi, I'm Clare. Welcome to <Text style={styles.heroTitleBold}>my</Text>{' '}
+                <Text style={styles.heroTitleAccent}>little corner.</Text>
               </Text>
 
               <Text style={[styles.heroBody, isDarkMode && styles.heroBodyDark]}>
-                Hi, I'm Clare. I'm a Business Analytics student in Singapore with way too many
-                ideas, and I'm slowly learning which ones people actually want.
+                I'm a Business Analytics student in Singapore with way too many ideas, and I'm
+                slowly learning which ones people actually want.
               </Text>
 
               <View style={styles.heroActions}>
@@ -1040,6 +1040,7 @@ const styles = StyleSheet.create({
   },
   heroTitleDark: { color: '#FFF4F7' },
   heroTitleCompact: { fontSize: 46, lineHeight: 50, letterSpacing: -2 },
+  heroTitleBold: { fontFamily: 'DMSansBlack' },
   heroTitleAccent: {
     color: '#A42957',
     fontFamily: 'DMSansItalic',
