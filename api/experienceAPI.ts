@@ -15,7 +15,20 @@ const experienceData = [
     caseStudyLabel: null,
     caseStudyUrl: null,
     instagramHandle: 'monee',
-    photos: [] as ExperiencePhoto[],
+    photos: [
+      {
+        source: require('@/assets/images/experience/monee-office.jpg'),
+        alt: 'The monee team posing in front of the monee logo at the office',
+      },
+      {
+        source: require('@/assets/images/experience/monee-superpark.jpg'),
+        alt: 'The monee team at Superpark, in matching purple grip socks',
+      },
+      {
+        source: require('@/assets/images/experience/monee-mrt.jpg'),
+        alt: 'A selfie of Clare and teammates by a colourful mural in an MRT station',
+      },
+    ] as ExperiencePhoto[],
   },
   {
     id: 2,
