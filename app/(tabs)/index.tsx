@@ -59,6 +59,12 @@ const flowerFeaturePatterns = [
     image: require('../../assets/images/flowers-product-talk/disappearing-features.jpg'),
     color: '#FAD4DF',
   },
+  {
+    title: 'When delight is worth building',
+    description: 'A practical hierarchy: make it work beautifully before adding the memorable peak.',
+    image: require('../../assets/images/flowers-product-talk/worth-building.jpg'),
+    color: '#DDECCB',
+  },
 ] as const;
 
 const socialLinks = {
@@ -312,8 +318,13 @@ export default function PortfolioScreen() {
               introduction="A playful presentation about why the most memorable product moments are not always the most functional ones."
             />
 
-            <View style={[styles.flowerTalkHero, isMedium && styles.flowerTalkHeroCompact]}>
-              <View style={styles.flowerTalkCopy}>
+            <View style={[styles.flowerTalkHero, isCompact && styles.flowerTalkHeroCompact]}>
+              <View
+                style={[
+                  styles.flowerTalkCopy,
+                  { width: isMedium ? '100%' : '43%' },
+                ]}
+              >
                 <View style={styles.flowerTalkLabel}>
                   <Ionicons name="flower-outline" size={16} color="#F13B0A" />
                   <Text style={styles.flowerTalkLabelText}>Independent product talk</Text>
@@ -339,37 +350,37 @@ export default function PortfolioScreen() {
                 </View>
               </View>
 
-              <View style={styles.flowerTalkCoverFrame}>
+              <View
+                style={[
+                  styles.flowerTalkCoverFrame,
+                  { width: isMedium ? '100%' : '50%' },
+                ]}
+              >
                 <View style={styles.flowerTalkTape} />
-                <Image
-                  source={require('../../assets/images/flowers-product-talk/cover.jpg')}
-                  style={styles.flowerTalkCover}
-                  resizeMode="cover"
-                />
+                <View style={styles.flowerTalkCoverViewport}>
+                  <Image
+                    source={require('../../assets/images/flowers-product-talk/cover.jpg')}
+                    style={styles.flowerTalkCover}
+                    resizeMode="contain"
+                  />
+                </View>
                 <Text style={styles.flowerTalkCaption}>A presentation in 19 slides</Text>
               </View>
             </View>
 
-            <View style={[styles.flowerThesis, isMedium && styles.flowerThesisCompact]}>
-              <View style={styles.flowerThesisCopy}>
-                <Text style={styles.flowerThesisEyebrow}>The central idea</Text>
-                <Text style={styles.flowerThesisQuote}>
-                  “A flower feature isn’t useful in a practical sense, but people love it.”
-                </Text>
-                <Text style={styles.flowerThesisBody}>
-                  Like a bouquet, a thoughtful feature can create emotion beyond utility. These
-                  moments are unexpected, deeply human, and disproportionately memorable.
-                </Text>
-              </View>
-              <Image
-                source={require('../../assets/images/flowers-product-talk/thesis.jpg')}
-                style={[styles.flowerThesisImage, isMedium && styles.flowerThesisImageCompact]}
-                resizeMode="cover"
-              />
+            <View style={styles.flowerThesis}>
+              <Text style={styles.flowerThesisEyebrow}>The central idea</Text>
+              <Text style={styles.flowerThesisQuote}>
+                “A flower feature isn’t useful in a practical sense, but people love it.”
+              </Text>
+              <Text style={styles.flowerThesisBody}>
+                Like a bouquet, a thoughtful feature can create emotion beyond utility. These
+                moments are unexpected, deeply human, and disproportionately memorable.
+              </Text>
             </View>
 
             <View style={styles.flowerPatternsHeader}>
-              <Text style={styles.flowerPatternsTitle}>Three kinds of “flower features”</Text>
+              <Text style={styles.flowerPatternsTitle}>Inside the presentation</Text>
               <Text style={styles.flowerPatternsNote}>Selected pages from the deck</Text>
             </View>
             <View style={styles.flowerPatterns}>
@@ -378,15 +389,14 @@ export default function PortfolioScreen() {
                   key={pattern.title}
                   style={[
                     styles.flowerPatternCard,
-                    { backgroundColor: pattern.color, width: isMedium ? '100%' : '31.5%' },
-                    !isMedium && (index === 1 ? styles.flowerPatternLift : styles.tiltLeft),
+                    { backgroundColor: pattern.color, width: isMedium ? '100%' : '48.5%' },
                   ]}
                 >
                   <View style={styles.flowerPatternImageFrame}>
                     <Image
                       source={pattern.image}
                       style={styles.flowerPatternImage}
-                      resizeMode="cover"
+                      resizeMode="contain"
                     />
                   </View>
                   <Text style={styles.flowerPatternNumber}>0{index + 1}</Text>
@@ -396,23 +406,16 @@ export default function PortfolioScreen() {
               ))}
             </View>
 
-            <View style={[styles.flowerTakeaway, isMedium && styles.flowerTakeawayCompact]}>
-              <Image
-                source={require('../../assets/images/flowers-product-talk/worth-building.jpg')}
-                style={styles.flowerTakeawayImage}
-                resizeMode="cover"
-              />
-              <View style={styles.flowerTakeawayCopy}>
-                <Text style={styles.flowerTakeawayEyebrow}>My takeaway</Text>
-                <Text style={styles.flowerTakeawayTitle}>
-                  Delight should be a milestone, not the foundation.
-                </Text>
-                <Text style={styles.flowerTakeawayBody}>
-                  First make it functional, reliable, usable, and pleasurable. Then add a peak—or
-                  an ending—that users will remember. Measure whether it earns retention or shares,
-                  and retire it when it stops blooming.
-                </Text>
-              </View>
+            <View style={styles.flowerTakeaway}>
+              <Text style={styles.flowerTakeawayEyebrow}>My takeaway</Text>
+              <Text style={styles.flowerTakeawayTitle}>
+                Delight should be a milestone, not the foundation.
+              </Text>
+              <Text style={styles.flowerTakeawayBody}>
+                First make it functional, reliable, usable, and pleasurable. Then add a peak—or an
+                ending—that users will remember. Measure whether it earns retention or shares, and
+                retire it when it stops blooming.
+              </Text>
             </View>
           </View>
 
@@ -976,15 +979,16 @@ const styles = StyleSheet.create({
   },
   flowerTalkHero: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
-    gap: '7%',
-    padding: 44,
-    borderRadius: 7,
+    justifyContent: 'space-between',
+    gap: 42,
+    padding: 40,
+    borderRadius: 6,
     backgroundColor: '#174FBA',
-    overflow: 'hidden',
   },
-  flowerTalkHeroCompact: { flexDirection: 'column', alignItems: 'stretch', gap: 54, padding: 26 },
-  flowerTalkCopy: { flex: 1.05 },
+  flowerTalkHeroCompact: { padding: 22 },
+  flowerTalkCopy: { minWidth: 0 },
   flowerTalkLabel: {
     alignSelf: 'flex-start',
     flexDirection: 'row',
@@ -1007,8 +1011,8 @@ const styles = StyleSheet.create({
     marginTop: 28,
     color: '#FFFEF8',
     fontFamily: 'ArchivoBlack',
-    fontSize: 54,
-    lineHeight: 58,
+    fontSize: 46,
+    lineHeight: 50,
     letterSpacing: -2,
     textTransform: 'uppercase',
   },
@@ -1031,14 +1035,31 @@ const styles = StyleSheet.create({
   },
   flowerTalkPillText: { color: '#FFFEF8', fontFamily: 'DMSansSemiBold', fontSize: 11 },
   flowerTalkCoverFrame: {
-    flex: 0.95,
     padding: 12,
     paddingBottom: 42,
     borderRadius: 3,
     backgroundColor: '#FFFEF8',
     transform: [{ rotate: '2deg' }],
+    overflow: 'visible',
   },
-  flowerTalkCover: { width: '100%', aspectRatio: 16 / 9, borderRadius: 2 },
+  flowerTalkCoverViewport: {
+    width: '100%',
+    aspectRatio: 16 / 9,
+    position: 'relative',
+    overflow: 'hidden',
+    backgroundColor: '#FFFEF8',
+  },
+  flowerTalkCover: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+    borderRadius: 2,
+    backgroundColor: '#FFFEF8',
+  },
   flowerTalkTape: {
     position: 'absolute',
     zIndex: 2,
@@ -1058,19 +1079,18 @@ const styles = StyleSheet.create({
     fontSize: 10,
   },
   flowerThesis: {
-    marginTop: 72,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: '6%',
-    padding: 28,
+    marginTop: 64,
+    maxWidth: 920,
+    width: '100%',
+    alignSelf: 'center',
+    paddingHorizontal: 42,
+    paddingVertical: 38,
     borderWidth: 2,
     borderStyle: 'dashed',
     borderColor: '#174FBA',
     borderRadius: 5,
     backgroundColor: '#FFFEF8',
   },
-  flowerThesisCompact: { flexDirection: 'column', alignItems: 'stretch' },
-  flowerThesisCopy: { flex: 0.9, padding: 20 },
   flowerThesisEyebrow: {
     color: '#F13B0A',
     fontFamily: 'SpaceMono',
@@ -1082,8 +1102,8 @@ const styles = StyleSheet.create({
     marginTop: 18,
     color: palette.ink,
     fontFamily: 'CooperHewittBold',
-    fontSize: 32,
-    lineHeight: 40,
+    fontSize: 30,
+    lineHeight: 38,
   },
   flowerThesisBody: {
     marginTop: 18,
@@ -1092,10 +1112,8 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 24,
   },
-  flowerThesisImage: { flex: 1.1, aspectRatio: 16 / 9, borderRadius: 3 },
-  flowerThesisImageCompact: { flex: 0, width: '100%' },
   flowerPatternsHeader: {
-    marginTop: 90,
+    marginTop: 72,
     marginBottom: 28,
     paddingBottom: 18,
     flexDirection: 'row',
@@ -1113,21 +1131,38 @@ const styles = StyleSheet.create({
     fontSize: 28,
   },
   flowerPatternsNote: { color: palette.muted, fontFamily: 'SpaceMono', fontSize: 10 },
-  flowerPatterns: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 24 },
+  flowerPatterns: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    gap: 24,
+  },
   flowerPatternCard: {
-    padding: 13,
-    paddingBottom: 24,
-    borderWidth: 2,
-    borderColor: palette.ink,
+    minWidth: 0,
+    padding: 14,
+    paddingBottom: 26,
+    borderWidth: 1.5,
+    borderColor: '#B9AF9F',
     borderRadius: 5,
   },
-  flowerPatternLift: { transform: [{ rotate: '1.2deg' }], marginTop: 28 },
   flowerPatternImageFrame: {
-    padding: 7,
+    width: '100%',
+    aspectRatio: 16 / 9,
+    position: 'relative',
     backgroundColor: '#FFFEF8',
     borderRadius: 2,
+    overflow: 'hidden',
   },
-  flowerPatternImage: { width: '100%', aspectRatio: 16 / 9, borderRadius: 1 },
+  flowerPatternImage: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    bottom: 8,
+    left: 8,
+    borderRadius: 1,
+    backgroundColor: '#FFFEF8',
+  },
   flowerPatternNumber: {
     marginTop: 20,
     color: '#F13B0A',
@@ -1148,24 +1183,16 @@ const styles = StyleSheet.create({
     lineHeight: 21,
   },
   flowerTakeaway: {
-    marginTop: 90,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: '6%',
-    padding: 36,
+    marginTop: 72,
+    maxWidth: 920,
+    width: '100%',
+    alignSelf: 'center',
+    paddingHorizontal: 42,
+    paddingVertical: 38,
     borderRadius: 6,
     backgroundColor: '#FFF0A8',
     transform: [{ rotate: '-0.4deg' }],
   },
-  flowerTakeawayCompact: { flexDirection: 'column', alignItems: 'stretch', gap: 34, padding: 22 },
-  flowerTakeawayImage: {
-    flex: 1,
-    aspectRatio: 16 / 9,
-    borderWidth: 8,
-    borderColor: '#FFFEF8',
-    borderRadius: 2,
-  },
-  flowerTakeawayCopy: { flex: 0.9 },
   flowerTakeawayEyebrow: {
     color: '#174FBA',
     fontFamily: 'SpaceMono',
