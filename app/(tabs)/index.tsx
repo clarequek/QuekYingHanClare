@@ -154,6 +154,7 @@ export default function PortfolioScreen() {
   const [sectionPositions, setSectionPositions] = useState<Record<string, number>>({});
   const [timeGreeting, setTimeGreeting] = useState(getTimeGreeting);
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [contentHeight, setContentHeight] = useState(height);
 
   const [walkingLeft, setWalkingLeft] = useState(false);
@@ -346,8 +347,16 @@ export default function PortfolioScreen() {
         })}
         scrollEventThrottle={16}
         showsVerticalScrollIndicator={false}
+        // On phones the header stays pinned so the menu is always one tap away.
+        stickyHeaderIndices={isCompact ? [0] : undefined}
       >
-        <View style={[styles.nav, isDarkMode && styles.navDark]}>
+        <View
+          style={[
+            styles.nav,
+            isCompact && styles.navCompact,
+            isDarkMode && styles.navDark,
+          ]}
+        >
           <Pressable onPress={() => scrollTo('home')} style={styles.brand}>
             <View style={styles.brandMark}>
               <Text style={styles.brandInitials}>CQ</Text>
@@ -388,9 +397,51 @@ export default function PortfolioScreen() {
             </Pressable>
             <Pressable onPress={() => openLink(socialLinks.email)} style={styles.navCta}>
               <Text style={styles.navCtaText}>{isCompact ? 'Say hi' : 'Let’s talk'}</Text>
-              <Ionicons name="arrow-forward" size={16} color={palette.paper} />
+              {!isCompact ? (
+                <Ionicons name="arrow-forward" size={16} color={palette.paper} />
+              ) : null}
             </Pressable>
+            {isCompact ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={menuOpen ? 'Close menu' : 'Open menu'}
+                accessibilityState={{ expanded: menuOpen }}
+                onPress={() => setMenuOpen((open) => !open)}
+                style={[styles.menuButton, isDarkMode && styles.menuButtonDark]}
+              >
+                <Ionicons
+                  name={menuOpen ? 'close' : 'menu'}
+                  size={22}
+                  color={isDarkMode ? '#F7ECF1' : palette.ink}
+                />
+              </Pressable>
+            ) : null}
           </View>
+
+          {isCompact && menuOpen ? (
+            <View style={[styles.mobileMenu, isDarkMode && styles.mobileMenuDark]}>
+              {navigation.map(([label, section], index) => (
+                <Pressable
+                  key={section}
+                  onPress={() => {
+                    setMenuOpen(false);
+                    scrollTo(section);
+                  }}
+                  style={[
+                    styles.mobileMenuItem,
+                    index > 0 && styles.mobileMenuItemDivider,
+                    isDarkMode && styles.mobileMenuItemDark,
+                  ]}
+                >
+                  <Text style={styles.mobileMenuIndex}>{String(index + 1).padStart(2, '0')}</Text>
+                  <Text style={[styles.mobileMenuText, isDarkMode && styles.navTextDark]}>
+                    {label}
+                  </Text>
+                  <Ionicons name="arrow-forward" size={18} color={palette.coral} />
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
         </View>
 
         <View style={styles.main}>
@@ -1013,6 +1064,44 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF9EF',
   },
   navDark: { backgroundColor: '#171722', borderBottomColor: '#4A4858' },
+  navCompact: { minHeight: 68, paddingHorizontal: 16, zIndex: 20 },
+  menuButton: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1.5,
+    borderColor: palette.line,
+    backgroundColor: '#FFFFFF',
+  },
+  menuButtonDark: { backgroundColor: '#24232F', borderColor: '#4A4858' },
+  mobileMenu: {
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    right: 0,
+    paddingHorizontal: 16,
+    paddingBottom: 12,
+    backgroundColor: '#FFF9EF',
+    borderBottomWidth: 2,
+    borderBottomColor: palette.line,
+    shadowColor: '#3A2421',
+    shadowOpacity: 0.12,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 10 },
+  },
+  mobileMenuDark: { backgroundColor: '#171722', borderBottomColor: '#4A4858' },
+  mobileMenuItem: {
+    minHeight: 54,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+  },
+  mobileMenuItemDivider: { borderTopWidth: 1, borderTopColor: palette.line },
+  mobileMenuItemDark: { borderTopColor: '#34323F' },
+  mobileMenuIndex: { color: palette.coral, fontFamily: 'SpaceMono', fontSize: 12 },
+  mobileMenuText: { flex: 1, color: palette.ink, fontFamily: 'DMSansBold', fontSize: 18 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   brandMark: {
     width: 42,
