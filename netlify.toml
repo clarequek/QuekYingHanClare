@@ -1,6 +1,6 @@
 # Build the Expo web app and publish the exported static site.
 [build]
-  command = "npx expo export --platform web"
+  command = "npx expo export --platform web && node scripts/font-display-swap.js"
   publish = "dist"
 
 [build.environment]

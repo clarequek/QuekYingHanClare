@@ -5,6 +5,7 @@ import {
   Image,
   LayoutChangeEvent,
   Linking,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -13,6 +14,7 @@ import {
   View,
 } from 'react-native';
 import Svg, { Circle, Defs, Pattern, Rect } from 'react-native-svg';
+import { Asset } from 'expo-asset';
 
 import experienceData from '../../api/experienceAPI';
 import CozyRoomScene, { ROOM, ROOM_WALL } from '../../components/CozyRoomScene';
@@ -71,6 +73,10 @@ const flowerFeaturePatterns = [
     color: '#DDECCB',
   },
 ] as const;
+
+const portraitSource = require('../../assets/images/clare-portrait.jpg');
+const portraitUri = Asset.fromModule(portraitSource).uri;
+const portraitAlt = 'Clare smiling with a bouquet of red and white roses';
 
 const socialLinks = {
   email: 'mailto:clarequek@hotmail.com?subject=Hello%20Clare',
@@ -300,15 +306,31 @@ export default function PortfolioScreen() {
   const renderPolaroid = () => (
     <View style={styles.polaroid}>
       <View style={styles.polaroidTape} />
-      <Image
-        source={require('../../assets/images/clare-portrait.jpg')}
-        style={[
-          styles.polaroidImage,
-          { height: ((polaroidWidth - 25) * 960) / 679 },
-        ]}
-        resizeMode="cover"
-        accessibilityLabel="Clare smiling with a bouquet of red and white roses"
-      />
+      {Platform.OS === 'web' ? (
+        // A plain <img> is in the pre-rendered HTML, so the browser fetches
+        // the hero photo right away instead of waiting for the JavaScript.
+        React.createElement('img', {
+          src: portraitUri,
+          alt: portraitAlt,
+          fetchpriority: 'high',
+          width: 679,
+          height: 960,
+          style: {
+            display: 'block',
+            width: '100%',
+            height: ((polaroidWidth - 25) * 960) / 679,
+            objectFit: 'cover',
+            backgroundColor: '#F6D8C1',
+          },
+        })
+      ) : (
+        <Image
+          source={portraitSource}
+          style={[styles.polaroidImage, { height: ((polaroidWidth - 25) * 960) / 679 }]}
+          resizeMode="cover"
+          accessibilityLabel={portraitAlt}
+        />
+      )}
       <Text style={styles.polaroidCaption}>me + my flowers ✿</Text>
     </View>
   );
@@ -348,6 +370,7 @@ export default function PortfolioScreen() {
                 ))
               : null}
             <Pressable
+              accessibilityRole="button"
               accessibilityLabel={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
               onPress={() => setIsDarkMode((current) => !current)}
               style={[styles.lightSwitchPlate, isDarkMode && styles.lightSwitchPlateDark]}
