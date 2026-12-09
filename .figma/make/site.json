@@ -1,0 +1,10 @@
+{
+  "description": "Bootstraps imported projects for live preview and deployment, helping teams verify setup and prepare apps for release.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
