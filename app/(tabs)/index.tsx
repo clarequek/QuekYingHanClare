@@ -353,7 +353,7 @@ export default function PortfolioScreen() {
           >
             <SectionHeading
               eyebrow="About me"
-              title="Ideas first. Ego second."
+              title="Still figuring it out (happily)..."
               introduction="A few wrong turns taught me more about product than getting everything right ever could."
               dark={isDarkMode}
             />
@@ -510,7 +510,7 @@ export default function PortfolioScreen() {
           >
             <SectionHeading
               eyebrow="Selected work"
-              title="Projects with purpose."
+              title="Projects..."
               introduction="Here's a mix of school and personal projects I've worked on!"
               dark={isDarkMode}
             />
@@ -594,7 +594,7 @@ export default function PortfolioScreen() {
             <SectionHeading
               eyebrow="Product delighters"
               title="What can products learn from flowers?"
-              introduction="A playful presentation about why the most memorable product moments are not always the most functional ones."
+              introduction={`I came across an Instagram post asking why people keep buying flowers when they're, well, useless. It got me thinking about product management. The nice-to-haves, the features that aren't functional, are always the first to be deprioritised. But what if they matter more than we think? Could the little things that don't "do" anything still have a big impact on how users feel?`}
               dark={isDarkMode}
             />
 
