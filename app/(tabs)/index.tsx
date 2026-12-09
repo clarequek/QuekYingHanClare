@@ -32,10 +32,11 @@ const palette = {
 };
 
 const navigation = [
-  ['Work', 'projects'],
-  ['Thinking', 'flowers'],
-  ['Experience', 'experience'],
   ['About', 'about'],
+  ['Experience', 'experience'],
+  ['Work', 'projects'],
+  ['Delighters', 'flowers'],
+  ['Skills', 'skills'],
   ['Contact', 'contact'],
 ] as const;
 
@@ -423,7 +424,7 @@ export default function PortfolioScreen() {
             style={[styles.section, styles.flowerTalkSection]}
           >
             <SectionHeading
-              eyebrow="Product point of view"
+              eyebrow="Product delighters"
               title="What can products learn from flowers?"
               introduction="A playful presentation about why the most memorable product moments are not always the most functional ones."
             />
@@ -529,7 +530,7 @@ export default function PortfolioScreen() {
             </View>
           </View>
 
-          <View style={styles.section}>
+          <View onLayout={recordSection('skills')} style={styles.section}>
             <View style={styles.skillsHeader}>
               <Text style={styles.skillsTitle}>Tools, methods & strengths</Text>
               <Text style={styles.skillsCount}>{skillsData.length.toString().padStart(2, '0')}</Text>
