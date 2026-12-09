@@ -67,7 +67,7 @@ function MiniClare({
       <View style={fill}>
         <Layer>
           <Path
-            d="M 17 31 Q 15 48 26 53 L 54 53 Q 65 48 63 31 Q 61 7 40 7 Q 19 7 17 31 Z"
+            d="M 19.5 31 Q 18 47 27 52 L 53 52 Q 62 47 60.5 31 Q 59 10 40 10 Q 21 10 19.5 31 Z"
             fill={hair}
             {...line}
             transform="rotate(-7 40 40)"
@@ -134,12 +134,12 @@ function MiniClare({
 
             {/* Hair: centre part with curtain bangs, soft face-framing strands */}
             <Path
-              d="M 19 38 Q 15.5 12 40 9.5 Q 64.5 12 61 38 Q 57.5 30 51 27.2 Q 44.5 25 40.5 19.5 Q 36 25 29 27.2 Q 22.5 30 19 38 Z"
+              d="M 20.5 37 Q 18 13.5 40 11.5 Q 62 13.5 59.5 37 Q 56.5 30 51 27.2 Q 44.5 25 40.5 19.5 Q 36 25 29 27.2 Q 23.5 30 20.5 37 Z"
               fill={hair}
               {...line}
             />
-            <Path d="M 21.5 30 Q 19.5 39 22.5 47" stroke={hair} strokeWidth={2.4} fill="none" strokeLinecap="round" />
-            <Path d="M 58.5 30 Q 60.5 39 57.5 47" stroke={hair} strokeWidth={2.4} fill="none" strokeLinecap="round" />
+            <Path d="M 21.5 30 Q 19.5 39 22.5 47" stroke={hair} strokeWidth={1.9} fill="none" strokeLinecap="round" />
+            <Path d="M 58.5 30 Q 60.5 39 57.5 47" stroke={hair} strokeWidth={1.9} fill="none" strokeLinecap="round" />
             <Path d="M 38.5 16 Q 33 20 25 25" stroke={hairLight} strokeWidth={1.3} fill="none" strokeLinecap="round" />
             <Path d="M 42.5 16 Q 48 20 55.5 25" stroke={hairLight} strokeWidth={1.3} fill="none" strokeLinecap="round" />
 
@@ -157,8 +157,8 @@ function MiniClare({
               [21.8, 65.5],
             ].map(([x, y], i) => (
               <G key={i}>
-                <Ellipse cx={x - 2} cy={y} rx={4.3} ry={4.3} fill={hair} {...line} strokeWidth={1.3} transform={`rotate(-25 ${x - 2} ${y})`} />
-                <Ellipse cx={x + 2} cy={y + 3} rx={4.3} ry={4.3} fill={hair} {...line} strokeWidth={1.3} transform={`rotate(25 ${x + 2} ${y + 3})`} />
+                <Ellipse cx={x - 2} cy={y} rx={3.8} ry={3.9} fill={hair} {...line} strokeWidth={1.3} transform={`rotate(-25 ${x - 2} ${y})`} />
+                <Ellipse cx={x + 2} cy={y + 3} rx={3.8} ry={3.9} fill={hair} {...line} strokeWidth={1.3} transform={`rotate(25 ${x + 2} ${y + 3})`} />
               </G>
             ))}
             <Rect x={19.4} y={71.5} width={6} height={2.8} rx={1.2} fill="#B9A3DE" {...line} strokeWidth={1} />
