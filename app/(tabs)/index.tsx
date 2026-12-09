@@ -14,6 +14,8 @@ import {
 } from 'react-native';
 
 import experienceData from '../../api/experienceAPI';
+import CozyRoomScene, { ROOM, ROOM_WALL } from '../../components/CozyRoomScene';
+import MiniClare, { MINI_CLARE_RATIO } from '../../components/MiniClare';
 import projectsData from '../../api/projectsAPI';
 import skillsData from '../../api/skillsAPI';
 
@@ -130,7 +132,13 @@ function Pill({
 }
 
 export default function PortfolioScreen() {
-  const { width, height } = useWindowDimensions();
+  const windowSize = useWindowDimensions();
+  // The site is pre-rendered without a window (size 0). Use that same size for
+  // the first client render so hydration matches, then switch to the real one.
+  const [hasMounted, setHasMounted] = useState(false);
+  useEffect(() => setHasMounted(true), []);
+  const width = hasMounted ? windowSize.width : 0;
+  const height = hasMounted ? windowSize.height : 0;
   const isCompact = width < 760;
   const isMedium = width < 1080;
   const scrollRef = useRef<ScrollView>(null);
@@ -140,37 +148,62 @@ export default function PortfolioScreen() {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [contentHeight, setContentHeight] = useState(height);
 
-  const avatarSize = isCompact ? 56 : 72;
-  const avatarHeight = avatarSize * 2.25;
+  const [walkingLeft, setWalkingLeft] = useState(false);
+  const lastScrollY = useRef(0);
+
+  // Little Clare walks along the bottom of the screen as you scroll.
+  const walkerSize = isCompact ? 38 : 48;
+  const walkerHeight = walkerSize * MINI_CLARE_RATIO;
+  const walkerInset = isCompact ? 12 : 28;
   const maxScroll = Math.max(contentHeight - height, 1);
-  const avatarTravel = Math.max(height - avatarHeight - 170, 80);
-  const avatarProgress = scrollY.interpolate({
+  const walkerX = scrollY.interpolate({
     inputRange: [0, maxScroll],
-    outputRange: [0, avatarTravel],
+    outputRange: [0, Math.max(width - walkerInset * 2 - walkerSize, 0)],
     extrapolate: 'clamp',
   });
-  const walkCycle = Animated.modulo(scrollY, 96);
-  const avatarFrameOffset = walkCycle.interpolate({
-    inputRange: [0, 23, 24, 47, 48, 71, 72, 95],
-    outputRange: [
-      0,
-      0,
-      -avatarSize,
-      -avatarSize,
-      -avatarSize * 2,
-      -avatarSize * 2,
-      -avatarSize * 3,
-      -avatarSize * 3,
-    ],
-  });
-  const avatarBob = walkCycle.interpolate({
-    inputRange: [0, 12, 24, 36, 48, 60, 72, 84, 96],
-    outputRange: [0, -3, 0, -3, 0, -3, 0, -3, 0],
-  });
-  const avatarTilt = walkCycle.interpolate({
+  const stride = Animated.modulo(scrollY, 96);
+  const legSwing = stride.interpolate({
     inputRange: [0, 24, 48, 72, 96],
-    outputRange: ['-1deg', '1deg', '-1deg', '1deg', '-1deg'],
+    outputRange: [0, 26, 0, -26, 0],
   });
+  const armSwing = stride.interpolate({
+    inputRange: [0, 24, 48, 72, 96],
+    outputRange: [0, -20, 0, 20, 0],
+  });
+  const walkerBob = stride.interpolate({
+    inputRange: [0, 24, 48, 72, 96],
+    outputRange: [0, -3, 0, -3, 0],
+  });
+  const walkerHintOpacity = scrollY.interpolate({
+    inputRange: [0, 140],
+    outputRange: [1, 0],
+    extrapolate: 'clamp',
+  });
+
+  // Hero room geometry: the illustration covers the hero, overlays follow it.
+  const isRoomWide = width >= 1180;
+  const roomHeight = Math.round(
+    Math.max(720, Math.min(height - 84, (width * ROOM.height) / ROOM.width)),
+  );
+  const roomScale = Math.max(width / ROOM.width, roomHeight / ROOM.height);
+  const roomOffsetX = (width - ROOM.width * roomScale) / 2;
+  const roomOffsetY = (roomHeight - ROOM.height * roomScale) / 2;
+  const roomX = (x: number) => roomOffsetX + x * roomScale;
+  const roomY = (y: number) => roomOffsetY + y * roomScale;
+  const noteScale = isRoomWide ? Math.min(Math.max(roomScale, 0.8), 1.1) : isCompact ? 0.84 : 1;
+  const polaroidWidth = isRoomWide ? ROOM.photo.width * roomScale : isCompact ? 168 : 210;
+  const compactBedHeight = Math.min((width * 420) / 860, 340);
+
+  useEffect(() => {
+    const id = scrollY.addListener(({ value }) => {
+      const delta = value - lastScrollY.current;
+      if (Math.abs(delta) < 3) return;
+      lastScrollY.current = value;
+      const left = delta < 0;
+      setWalkingLeft((current) => (current === left ? current : left));
+    });
+    return () => scrollY.removeListener(id);
+  }, [scrollY]);
 
   useEffect(() => {
     const timer = setInterval(() => setTimeGreeting(getTimeGreeting()), 60_000);
@@ -195,6 +228,89 @@ export default function PortfolioScreen() {
     Linking.openURL(url).catch(() => undefined);
   };
 
+  const renderHeroNote = () => (
+    <View
+      style={[
+        styles.roomNote,
+        isDarkMode && styles.roomNoteDark,
+        { paddingHorizontal: 30 * noteScale, paddingTop: 30 * noteScale, paddingBottom: 26 * noteScale },
+      ]}
+    >
+      <View style={styles.roomNoteTape} />
+      <View style={[styles.availability, { marginBottom: 14 * noteScale }]}>
+        <View style={styles.availabilityDot} />
+        <Text
+          style={[
+            styles.availabilityText,
+            isDarkMode && styles.heroMutedTextDark,
+            { fontSize: Math.max(10, 11 * noteScale) },
+          ]}
+        >
+          {timeGreeting}
+        </Text>
+      </View>
+      <Text
+        accessibilityRole="header"
+        style={[
+          styles.heroTitle,
+          isDarkMode && styles.heroTitleDark,
+          { fontSize: 46 * noteScale, lineHeight: 50 * noteScale },
+        ]}
+      >
+        Hi, I'm Clare. Welcome to <Text style={styles.heroTitleBold}>my</Text>{' '}
+        <Text style={[styles.heroTitleAccent, isDarkMode && styles.heroTitleAccentDark]}>
+          little corner.
+        </Text>
+      </Text>
+      <Text
+        style={[
+          styles.heroBody,
+          isDarkMode && styles.heroBodyDark,
+          {
+            marginTop: 14 * noteScale,
+            fontSize: Math.max(14.5, 16 * noteScale),
+            lineHeight: Math.max(22, 25 * noteScale),
+          },
+        ]}
+      >
+        I'm a Business Analytics student in Singapore with way too many ideas, and I'm slowly
+        learning which ones people actually want.
+      </Text>
+      <View style={[styles.heroActions, { marginTop: 20 * noteScale }]}>
+        <Pressable onPress={() => scrollTo('projects')} style={styles.primaryButton}>
+          <Text style={styles.primaryButtonText}>Explore my work</Text>
+          <Ionicons name="arrow-down" size={17} color={palette.paper} />
+        </Pressable>
+        <Pressable onPress={() => openLink(socialLinks.linkedin)} style={styles.textButton}>
+          <Text style={[styles.textButtonText, isDarkMode && styles.textButtonTextDark]}>
+            LinkedIn
+          </Text>
+          <Ionicons name="arrow-up-outline" size={17} color={isDarkMode ? '#F7ECF1' : palette.ink} />
+        </Pressable>
+        <Pressable onPress={() => openLink(socialLinks.flowerShop)} style={styles.flowerButton}>
+          <Ionicons name="flower-outline" size={18} color="#74384F" />
+          <Text style={styles.flowerButtonText}>My flower shop</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+
+  const renderPolaroid = () => (
+    <View style={styles.polaroid}>
+      <View style={styles.polaroidTape} />
+      <Image
+        source={require('../../assets/images/clare-portrait.jpg')}
+        style={[
+          styles.polaroidImage,
+          { height: ((polaroidWidth - 25) * 960) / 679 },
+        ]}
+        resizeMode="cover"
+        accessibilityLabel="Clare smiling with a bouquet of red and white roses"
+      />
+      <Text style={styles.polaroidCaption}>me + my flowers ✿</Text>
+    </View>
+  );
+
   return (
     <View style={[styles.page, isDarkMode && styles.pageDark]}>
       <ScrollView
@@ -212,7 +328,7 @@ export default function PortfolioScreen() {
             <View style={styles.brandMark}>
               <Text style={styles.brandInitials}>CQ</Text>
             </View>
-            {!isCompact ? (
+            {!isMedium ? (
               <Text style={[styles.brandName, isDarkMode && styles.navTextDark]}>
                 Clare’s little corner
               </Text>
@@ -255,103 +371,66 @@ export default function PortfolioScreen() {
         <View style={styles.main}>
           <View
             onLayout={recordSection('home')}
-            style={[styles.hero, isDarkMode && styles.heroDark, isMedium && styles.heroCompact]}
+            style={[
+              styles.roomHero,
+              { backgroundColor: isDarkMode ? ROOM_WALL.night : ROOM_WALL.day },
+              isRoomWide && { height: roomHeight },
+            ]}
           >
-            <View pointerEvents="none" style={styles.heroSkyGlow} />
-            <View pointerEvents="none" style={styles.heroCloudOne}>
-              <Ionicons name="flower-outline" size={42} color="#75548A" />
-            </View>
-            <View pointerEvents="none" style={styles.heroCloudTwo}>
-              <Ionicons name="heart-outline" size={44} color="#557359" />
-            </View>
-            <View
-              pointerEvents="none"
-              style={[styles.heroMeadow, isDarkMode && styles.heroFloorDark]}
-            />
-            <View
-              pointerEvents="none"
-              style={[styles.heroRug, isDarkMode && styles.heroRugDark]}
-            />
-            <View
-              style={[
-                styles.heroCopy,
-                isDarkMode && styles.heroCopyDark,
-                isMedium && styles.heroCopyCompact,
-              ]}
-            >
-              <View style={[styles.folderTab, isDarkMode && styles.folderTabDark]}>
-                <Text style={[styles.folderTabText, isDarkMode && styles.heroMutedTextDark]}>
-                  CLARE’S IDEA ARCHIVE
-                </Text>
-              </View>
-              <View style={styles.availability}>
-                <View style={styles.availabilityDot} />
-                <Text style={[styles.availabilityText, isDarkMode && styles.heroMutedTextDark]}>
-                  {timeGreeting}
-                </Text>
-              </View>
-
-              <Text
-                style={[
-                  styles.heroTitle,
-                  isDarkMode && styles.heroTitleDark,
-                  isCompact && styles.heroTitleCompact,
-                ]}
-              >
-                Hi, I'm Clare. Welcome to <Text style={styles.heroTitleBold}>my</Text>{' '}
-                <Text style={styles.heroTitleAccent}>little corner.</Text>
-              </Text>
-
-              <Text style={[styles.heroBody, isDarkMode && styles.heroBodyDark]}>
-                I'm a Business Analytics student in Singapore with way too many ideas, and I'm
-                slowly learning which ones people actually want.
-              </Text>
-
-              <View style={styles.heroActions}>
-                <Pressable onPress={() => scrollTo('projects')} style={styles.primaryButton}>
-                  <Text style={styles.primaryButtonText}>Explore my work</Text>
-                  <Ionicons name="arrow-down" size={17} color={palette.paper} />
-                </Pressable>
-                <Pressable onPress={() => openLink(socialLinks.linkedin)} style={styles.textButton}>
-                  <Text style={[styles.textButtonText, isDarkMode && styles.textButtonTextDark]}>
-                    LinkedIn
-                  </Text>
-                  <Ionicons
-                    name="arrow-up-outline"
-                    size={17}
-                    color={isDarkMode ? '#F7ECF1' : palette.ink}
-                  />
-                </Pressable>
-                <Pressable
-                  onPress={() => openLink(socialLinks.flowerShop)}
-                  style={styles.flowerButton}
-                >
-                  <Ionicons name="flower-outline" size={18} color="#74384F" />
-                  <Text style={styles.flowerButtonText}>My flower shop</Text>
-                </Pressable>
-              </View>
-            </View>
-
-            <View style={[styles.heroVisual, isMedium && styles.heroVisualCompact]}>
-              <View style={styles.portraitFrame}>
-                <Image
-                  source={require('../../assets/images/IntroPic.png')}
-                  style={styles.portrait}
-                  resizeMode="cover"
-                />
-                <View style={styles.photoTape} />
-                <View style={styles.imageCaption}>
-                  <Ionicons name="location-outline" size={17} color={palette.paper} />
-                  <Text style={styles.imageCaptionText}>Singapore</Text>
+            {isRoomWide ? (
+              <>
+                <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+                  <CozyRoomScene isNight={isDarkMode} preserveAspectRatio="xMidYMid slice" />
                 </View>
-              </View>
-              <View style={styles.decorativeAsterisk}>
-                <Text style={styles.asterisk}>hi!</Text>
-              </View>
-              <View style={styles.heartSticker}>
-                <Ionicons name="heart" size={27} color={palette.paper} />
-              </View>
-            </View>
+                <View
+                  style={[
+                    styles.roomNoteSlot,
+                    {
+                      left: roomX(ROOM.note.x),
+                      top: roomY(ROOM.note.y),
+                      width: ROOM.note.width * roomScale,
+                    },
+                  ]}
+                >
+                  {renderHeroNote()}
+                </View>
+                <View
+                  style={[
+                    styles.roomPhotoSlot,
+                    {
+                      left: roomX(ROOM.photo.x),
+                      top: roomY(ROOM.photo.y),
+                      width: polaroidWidth,
+                    },
+                  ]}
+                >
+                  {renderPolaroid()}
+                </View>
+              </>
+            ) : (
+              <>
+                <View pointerEvents="none" style={styles.roomCompactCeiling}>
+                  <CozyRoomScene
+                    isNight={isDarkMode}
+                    viewBox="250 96 940 150"
+                    preserveAspectRatio="xMidYMin slice"
+                  />
+                </View>
+                <View style={styles.roomCompactContent}>
+                  {renderHeroNote()}
+                  <View style={[styles.roomCompactPhoto, { width: polaroidWidth }]}>
+                    {renderPolaroid()}
+                  </View>
+                </View>
+                <View pointerEvents="none" style={[styles.roomCompactBed, { height: compactBedHeight }]}>
+                  <CozyRoomScene
+                    isNight={isDarkMode}
+                    viewBox="290 440 860 420"
+                    preserveAspectRatio="xMidYMax slice"
+                  />
+                </View>
+              </>
+            )}
           </View>
 
           <View
@@ -804,35 +883,25 @@ export default function PortfolioScreen() {
       </ScrollView>
       <View
         pointerEvents="none"
-        style={[styles.avatarRail, isCompact && styles.avatarRailCompact]}
+        style={[styles.walkerRail, { left: walkerInset, right: walkerInset, height: walkerHeight + 44 }]}
       >
-        <View style={[styles.avatarTrail, isDarkMode && styles.avatarTrailDark]} />
-        <Animated.View style={{ transform: [{ translateY: avatarProgress }] }}>
+        <Animated.View style={[styles.walker, { width: walkerSize, transform: [{ translateX: walkerX }] }]}>
           <Animated.View
             style={[
-              styles.avatarBuddy,
-              isDarkMode && styles.avatarBuddyDark,
-              {
-                width: avatarSize,
-                height: avatarHeight,
-                transform: [{ translateY: avatarBob }, { rotate: avatarTilt }],
-              },
+              styles.walkerHint,
+              isDarkMode && styles.walkerHintDark,
+              { opacity: walkerHintOpacity },
             ]}
           >
-            <View style={styles.avatarSpriteViewport}>
-              <Animated.Image
-                source={require('../../assets/images/scroll-buddy-walk.png')}
-                style={[
-                  styles.avatarSprite,
-                  {
-                    width: avatarSize * 4,
-                    height: avatarHeight,
-                    transform: [{ translateX: avatarFrameOffset }],
-                  },
-                ]}
-                resizeMode="stretch"
-              />
-            </View>
+            <Text style={[styles.walkerHintText, isDarkMode && styles.walkerHintTextDark]}>
+              scroll, I'll show you around!
+            </Text>
+          </Animated.View>
+          <View style={[styles.walkerShadow, { width: walkerSize * 0.62 }]} />
+          <Animated.View
+            style={{ transform: [{ translateY: walkerBob }, { scaleX: walkingLeft ? -1 : 1 }] }}
+          >
+            <MiniClare size={walkerSize} legSwing={legSwing} armSwing={armSwing} />
           </Animated.View>
         </Animated.View>
       </View>
@@ -843,43 +912,37 @@ export default function PortfolioScreen() {
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: '#FFF9EF' },
   pageDark: { backgroundColor: '#171722' },
-  avatarRail: {
+  walkerRail: {
     position: 'absolute',
     zIndex: 30,
-    top: 104,
-    right: 10,
-    bottom: 48,
-    width: 104,
-    alignItems: 'center',
-  },
-  avatarRailCompact: { right: -8, width: 82 },
-  avatarTrail: {
-    position: 'absolute',
-    top: 10,
     bottom: 8,
-    width: 1,
-    borderLeftWidth: 1,
-    borderStyle: 'dashed',
-    borderColor: 'rgba(217,75,104,0.28)',
+    justifyContent: 'flex-end',
   },
-  avatarTrailDark: { borderColor: 'rgba(248,217,123,0.3)' },
-  avatarBuddy: {
-    shadowColor: '#4A3142',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.24,
-    shadowRadius: 5,
+  walker: { alignItems: 'center' },
+  walkerShadow: {
+    position: 'absolute',
+    bottom: -2,
+    height: 6,
+    borderRadius: 10,
+    backgroundColor: 'rgba(58,36,33,0.13)',
   },
-  avatarBuddyDark: {
-    shadowColor: '#F8D97B',
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
+  walkerHint: {
+    position: 'absolute',
+    bottom: '100%',
+    left: 0,
+    width: 132,
+    marginBottom: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    borderRadius: 10,
+    borderBottomLeftRadius: 2,
+    borderWidth: 1.5,
+    borderColor: '#3A2421',
+    backgroundColor: '#FFF7E8',
   },
-  avatarSpriteViewport: {
-    width: '100%',
-    height: '100%',
-    overflow: 'hidden',
-  },
-  avatarSprite: { position: 'absolute', top: 0, left: 0 },
+  walkerHintDark: { backgroundColor: '#2F2433', borderColor: '#E7BFD0' },
+  walkerHintText: { color: '#3A2421', fontFamily: 'SpaceMono', fontSize: 9.5, lineHeight: 13 },
+  walkerHintTextDark: { color: '#F7ECF1' },
   scrollContent: { flexGrow: 1 },
   nav: {
     minHeight: 84,
@@ -974,110 +1037,71 @@ const styles = StyleSheet.create({
   },
   navCtaText: { color: palette.paper, fontFamily: 'DMSansBold', fontSize: 14 },
   main: { width: '100%' },
-  hero: {
-    minHeight: 780,
-    paddingHorizontal: '6%',
-    paddingVertical: 76,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: '6%',
-    overflow: 'hidden',
-    backgroundColor: '#EBCFC2',
+  roomHero: { position: 'relative', overflow: 'hidden' },
+  roomNoteSlot: { position: 'absolute', zIndex: 2 },
+  roomPhotoSlot: { position: 'absolute', zIndex: 2 },
+  roomNote: {
+    borderRadius: 3,
+    backgroundColor: '#FFF6E6',
+    borderWidth: 2.5,
+    borderColor: '#3A2421',
+    transform: [{ rotate: '-1.2deg' }],
+    shadowColor: '#3A2421',
+    shadowOffset: { width: 5, height: 6 },
+    shadowOpacity: 0.22,
+    shadowRadius: 0,
   },
-  heroDark: { backgroundColor: '#242132' },
-  heroCompact: { flexDirection: 'column', gap: 56, paddingTop: 58 },
-  heroSkyGlow: {
+  roomNoteDark: { backgroundColor: '#2F2433', borderColor: '#E7BFD0' },
+  roomNoteTape: {
     position: 'absolute',
-    top: -140,
-    left: '20%',
-    width: 680,
-    height: 390,
-    borderRadius: 340,
-    backgroundColor: 'rgba(255,225,165,0.48)',
-    transform: [{ rotate: '-8deg' }],
-  },
-  heroCloudOne: {
-    position: 'absolute',
-    top: 86,
-    left: '4%',
-    width: 150,
-    height: 108,
-    borderRadius: 5,
-    borderWidth: 9,
-    borderColor: 'rgba(255,254,248,0.82)',
-    backgroundColor: '#D8C7ED',
-    alignItems: 'center',
-    justifyContent: 'center',
-    transform: [{ rotate: '-5deg' }],
-  },
-  heroCloudTwo: {
-    position: 'absolute',
-    top: 112,
-    right: '5%',
-    width: 174,
-    height: 124,
-    borderRadius: 5,
-    borderWidth: 9,
-    borderColor: 'rgba(255,254,248,0.78)',
-    backgroundColor: '#BFD7C1',
-    alignItems: 'center',
-    justifyContent: 'center',
-    transform: [{ rotate: '4deg' }],
-  },
-  heroMeadow: {
-    position: 'absolute',
-    left: '-8%',
-    right: '-8%',
-    bottom: 0,
-    height: 210,
-    borderTopWidth: 8,
-    borderTopColor: '#966A4D',
-    backgroundColor: '#C89468',
-  },
-  heroFloorDark: { backgroundColor: '#6B4B3E', borderTopColor: '#49342E' },
-  heroRug: {
-    position: 'absolute',
-    zIndex: 1,
-    right: '2%',
-    bottom: 22,
-    width: '48%',
-    height: 105,
-    borderRadius: 55,
-    backgroundColor: 'rgba(216,199,237,0.75)',
+    top: -14,
+    left: '42%',
+    width: 110,
+    height: 28,
+    backgroundColor: 'rgba(143,198,199,0.85)',
     transform: [{ rotate: '-3deg' }],
   },
-  heroRugDark: { backgroundColor: 'rgba(99,82,119,0.72)' },
-  heroCopy: {
-    zIndex: 2,
-    width: '51%',
-    paddingHorizontal: 42,
-    paddingTop: 58,
-    paddingBottom: 46,
-    borderRadius: 8,
-    backgroundColor: '#F5AFC8',
-    borderWidth: 2,
-    borderColor: 'rgba(126,56,85,0.18)',
-    transform: [{ rotate: '-1deg' }],
+  polaroid: {
+    padding: 10,
+    paddingBottom: 0,
+    backgroundColor: '#FFFDF8',
+    borderWidth: 2.5,
+    borderColor: '#3A2421',
+    transform: [{ rotate: '3deg' }],
+    shadowColor: '#3A2421',
+    shadowOffset: { width: 4, height: 5 },
+    shadowOpacity: 0.22,
+    shadowRadius: 0,
   },
-  heroCopyDark: { backgroundColor: '#3A2A3D', borderColor: '#6B4B60' },
-  heroCopyCompact: { width: '100%', maxWidth: 760, alignSelf: 'center', paddingHorizontal: 26 },
-  folderTab: {
+  polaroidTape: {
     position: 'absolute',
-    top: -31,
-    left: 30,
-    paddingHorizontal: 22,
+    zIndex: 2,
+    top: -12,
+    left: '30%',
+    width: '42%',
+    height: 24,
+    backgroundColor: 'rgba(242,142,134,0.8)',
+    transform: [{ rotate: '4deg' }],
+  },
+  polaroidImage: { width: '100%', backgroundColor: '#F6D8C1' },
+  polaroidCaption: {
     paddingVertical: 10,
-    borderTopLeftRadius: 13,
-    borderTopRightRadius: 13,
-    backgroundColor: '#E887AA',
-  },
-  folderTabDark: { backgroundColor: '#5B3C52' },
-  folderTabText: {
-    color: '#74384F',
+    color: '#3A2421',
     fontFamily: 'SpaceMono',
-    fontSize: 10,
-    letterSpacing: 1,
+    fontSize: 11,
+    textAlign: 'center',
   },
+  roomCompactCeiling: { height: 96, width: '100%' },
+  roomCompactContent: {
+    zIndex: 2,
+    width: '100%',
+    maxWidth: 640,
+    alignSelf: 'center',
+    paddingHorizontal: 20,
+    marginTop: -14,
+  },
+  roomCompactPhoto: { alignSelf: 'flex-end', marginTop: -10, marginRight: 14 },
+  roomCompactBed: { width: '100%', marginTop: -90 },
   availability: { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 30 },
   availabilityDot: { width: 9, height: 9, borderRadius: 2, backgroundColor: palette.coral, transform: [{ rotate: '10deg' }] },
   availabilityText: {
@@ -1097,13 +1121,13 @@ const styles = StyleSheet.create({
     letterSpacing: -3,
   },
   heroTitleDark: { color: '#FFF4F7' },
-  heroTitleCompact: { fontSize: 46, lineHeight: 50, letterSpacing: -2 },
   heroTitleBold: { fontFamily: 'DMSansBlack' },
   heroTitleAccent: {
     color: '#A42957',
     fontFamily: 'DMSansItalic',
-    backgroundColor: 'rgba(255,255,255,0.42)',
+    backgroundColor: 'rgba(248,217,123,0.45)',
   },
+  heroTitleAccentDark: { color: '#F6A9C2', backgroundColor: 'rgba(248,217,123,0.16)' },
   heroBody: {
     maxWidth: 590,
     marginTop: 28,
@@ -1149,69 +1173,6 @@ const styles = StyleSheet.create({
     color: '#74384F',
     fontFamily: 'SpaceMono',
     fontSize: 11,
-  },
-  heroVisual: { zIndex: 3, width: '43%', maxWidth: 520, position: 'relative' },
-  heroVisualCompact: { width: '92%', maxWidth: 560, alignSelf: 'center' },
-  portraitFrame: {
-    height: 530,
-    borderRadius: 3,
-    overflow: 'hidden',
-    backgroundColor: palette.paper,
-    borderWidth: 12,
-    borderBottomWidth: 48,
-    borderColor: palette.paper,
-    transform: [{ rotate: '3deg' }],
-  },
-  portrait: { width: '100%', height: '100%' },
-  photoTape: {
-    position: 'absolute',
-    zIndex: 4,
-    top: -7,
-    left: '35%',
-    width: 125,
-    height: 34,
-    backgroundColor: 'rgba(216,199,237,0.86)',
-    transform: [{ rotate: '-4deg' }],
-  },
-  imageCaption: {
-    position: 'absolute',
-    left: 18,
-    bottom: 18,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 13,
-    paddingVertical: 9,
-    borderRadius: 4,
-    backgroundColor: 'rgba(49,48,74,0.82)',
-  },
-  imageCaptionText: { color: palette.paper, fontFamily: 'DMSansSemiBold', fontSize: 12 },
-  decorativeAsterisk: {
-    position: 'absolute',
-    right: -22,
-    top: 72,
-    width: 70,
-    height: 70,
-    borderRadius: 12,
-    backgroundColor: '#F8D97B',
-    alignItems: 'center',
-    justifyContent: 'center',
-    transform: [{ rotate: '9deg' }],
-  },
-  asterisk: { color: palette.ink, fontFamily: 'DMSansBlack', fontSize: 20 },
-  heartSticker: {
-    position: 'absolute',
-    right: -8,
-    bottom: 62,
-    width: 55,
-    height: 55,
-    borderRadius: 18,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#D94B68',
-    borderWidth: 4,
-    borderColor: '#F5AFC8',
-    transform: [{ rotate: '-10deg' }],
   },
   section: { paddingHorizontal: '6%', paddingVertical: 110, backgroundColor: '#FFF9EF' },
   sectionDark: { backgroundColor: '#1B1B27' },
@@ -1861,38 +1822,6 @@ const styles = StyleSheet.create({
     color: palette.ink,
     fontFamily: 'DMSansSemiBold',
   },
-  aboutGrid: { flexDirection: 'row', gap: '8%', marginBottom: 90 },
-  aboutGridCompact: { flexDirection: 'column', gap: 60 },
-  aboutStatement: {
-    flex: 1,
-    padding: 32,
-    borderRadius: 6,
-    backgroundColor: palette.cherry,
-    transform: [{ rotate: '-1.5deg' }],
-    borderWidth: 3,
-    borderColor: palette.paper,
-  },
-  aboutQuote: {
-    color: palette.paper,
-    fontFamily: 'DMSansItalic',
-    fontSize: 26,
-    lineHeight: 38,
-    letterSpacing: -0.5,
-  },
-  aboutRule: { height: 1, backgroundColor: 'rgba(255,255,255,0.4)', marginVertical: 28 },
-  aboutSmall: { color: palette.paper, fontFamily: 'DMSans', fontSize: 14, lineHeight: 22 },
-  educationList: { flex: 1.2 },
-  educationItem: { paddingVertical: 24, borderBottomWidth: 1, borderBottomColor: palette.line },
-  educationPeriod: {
-    color: palette.coral,
-    fontFamily: 'DMSansBold',
-    fontSize: 11,
-    letterSpacing: 1.1,
-    textTransform: 'uppercase',
-  },
-  educationDegree: { color: palette.ink, fontFamily: 'DMSansBold', fontSize: 21, lineHeight: 28, marginTop: 8 },
-  educationSchool: { color: palette.forest, fontFamily: 'DMSansSemiBold', fontSize: 14, marginTop: 5 },
-  educationDetail: { color: palette.muted, fontFamily: 'DMSans', fontSize: 13, lineHeight: 20, marginTop: 12 },
   skillsHeader: {
     flexDirection: 'row',
     alignItems: 'center',
