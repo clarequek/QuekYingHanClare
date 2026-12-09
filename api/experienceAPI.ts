@@ -26,7 +26,7 @@ const experienceData = [
         "period": "Feb 2025 - Dec 2025",
         "jobDesc": "• Led user discovery and product research across SQL analysis, behavioural data, and user interviews, identifying key engagement and retention pain points.\n• Identified chat engagement and ghosting as key pain points through analysis of conversation data and qualitative research, contributing to feature prioritisation and a 15% increase in chat engagement following launch.\n• Owned the global localisation strategy across Thailand, Taiwan, and Hong Kong, using user and market insights to adapt product experiences and increase prompt engagement by 25%.\n• Designed CRM experiments across engagement and monetisation initiatives, contributing to an estimated $700K revenue uplift from personalised campaigns.",
         "skills": ["User Research", "Experimentation", "Localisation", "CRM Strategy"],
-        "caseStudyLabel": "Read the localisation strategy",
+        "caseStudyLabel": "View the multi-language help centre article",
         "caseStudyUrl": "https://help.ww.coffeemeetsbagel.com/hc/en-us/articles/51421126097427-Multi-language-Support",
     },
 ]
