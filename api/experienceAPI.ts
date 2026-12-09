@@ -1,3 +1,6 @@
+import type { ImageSourcePropType } from 'react-native';
+import type { ExperiencePhoto } from '../components/PhotoCarousel';
+
 const experienceData = [
   {
     id: 1,
@@ -12,6 +15,22 @@ const experienceData = [
     ],
     caseStudyLabel: null,
     caseStudyUrl: null,
+    instagramHandle: 'monee',
+    logo: require('@/assets/images/experience/logo-monee.png') as ImageSourcePropType,
+    photos: [
+      {
+        source: require('@/assets/images/experience/monee-office.jpg'),
+        alt: 'The monee team posing in front of the monee logo at the office',
+      },
+      {
+        source: require('@/assets/images/experience/monee-superpark.jpg'),
+        alt: 'The monee team at Superpark, in matching purple grip socks',
+      },
+      {
+        source: require('@/assets/images/experience/monee-mrt.jpg'),
+        alt: 'A selfie of Clare and teammates by a colourful mural in an MRT station',
+      },
+    ] as ExperiencePhoto[],
   },
   {
     id: 2,
@@ -25,6 +44,31 @@ const experienceData = [
     ],
     caseStudyLabel: null,
     caseStudyUrl: null,
+    instagramHandle: 'underarmour',
+    logo: require('@/assets/images/experience/logo-underarmour.png') as ImageSourcePropType,
+    // Solo photo first, then the team photos.
+    photos: [
+      {
+        source: require('@/assets/images/experience/ua-solo.jpg'),
+        alt: 'Clare holding her Rookie Program certificate beside the Under Armour logo',
+      },
+      {
+        source: require('@/assets/images/experience/ua-sumo.jpg'),
+        alt: 'The Under Armour team posing with two colleagues in inflatable sumo suits',
+      },
+      {
+        source: require('@/assets/images/experience/ua-trio.jpg'),
+        alt: 'Clare with two teammates in front of the Under Armour logo wall',
+      },
+      {
+        source: require('@/assets/images/experience/ua-rookies.jpg'),
+        alt: 'The Rookie Program cohort holding their 2026 certificates by the logo wall',
+      },
+      {
+        source: require('@/assets/images/experience/ua-rookies-seated.jpg'),
+        alt: 'The Rookie Program cohort seated in the office with their certificates',
+      },
+    ] as ExperiencePhoto[],
   },
   {
     id: 3,
@@ -41,6 +85,14 @@ const experienceData = [
     caseStudyLabel: 'View the multi-language help centre article',
     caseStudyUrl:
       'https://help.ww.coffeemeetsbagel.com/hc/en-us/articles/51421126097427-Multi-language-Support',
+    instagramHandle: 'coffeemeetsbagel',
+    logo: require('@/assets/images/experience/logo-cmb.png') as ImageSourcePropType,
+    photos: [
+      {
+        source: require('@/assets/images/experience/cmb-team.jpg'),
+        alt: 'Clare with the Coffee Meets Bagel team in the office, making heart and peace signs',
+      },
+    ] as ExperiencePhoto[],
   },
 ].map((experience) => ({
   ...experience,

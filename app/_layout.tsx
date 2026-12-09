@@ -4,8 +4,11 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { Platform } from 'react-native';
 
 import { useColorScheme } from '@/hooks/useColorScheme';
+
+export const SITE_TITLE = 'Clare Quek · Product, data and flowers';
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
@@ -15,7 +18,6 @@ export default function RootLayout() {
   const [loaded] = useFonts({
     SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
     DMSans: require('../assets/fonts/DMSans-Regular.ttf'),
-    DMSansLight: require('../assets/fonts/DMSans-Light.ttf'),
     DMSansItalic: require('../assets/fonts/DMSans-Italic.ttf'),
     DMSansSemiBold: require('../assets/fonts/DMSans-SemiBold.ttf'),
     DMSansBold: require('../assets/fonts/DMSans-Bold.ttf'),
@@ -30,14 +32,16 @@ export default function RootLayout() {
     }
   }, [loaded]);
 
-  if (!loaded) {
+  // On web the fonts are already in the pre-rendered page (preloaded
+  // @font-face), so render straight away instead of blanking the page.
+  if (!loaded && Platform.OS !== 'web') {
     return null;
   }
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false, title: SITE_TITLE }} />
         <Stack.Screen name="+not-found" />
       </Stack>
       <StatusBar style="auto" />

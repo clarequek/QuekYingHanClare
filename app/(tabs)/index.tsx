@@ -5,6 +5,7 @@ import {
   Image,
   LayoutChangeEvent,
   Linking,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -12,10 +13,13 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import Svg, { Circle, Defs, Pattern, Rect } from 'react-native-svg';
+import { Asset } from 'expo-asset';
 
 import experienceData from '../../api/experienceAPI';
 import CozyRoomScene, { ROOM, ROOM_WALL } from '../../components/CozyRoomScene';
 import MiniClare, { MINI_CLARE_RATIO } from '../../components/MiniClare';
+import PhotoCarousel from '../../components/PhotoCarousel';
 import projectsData from '../../api/projectsAPI';
 import skillsData from '../../api/skillsAPI';
 
@@ -37,8 +41,8 @@ const palette = {
 const navigation = [
   ['About', 'about'],
   ['Experience', 'experience'],
-  ['Work', 'projects'],
-  ['Delighters', 'flowers'],
+  ['Projects', 'projects'],
+  ['Thoughts', 'flowers'],
   ['Skills', 'skills'],
   ['Contact', 'contact'],
 ] as const;
@@ -69,6 +73,10 @@ const flowerFeaturePatterns = [
     color: '#DDECCB',
   },
 ] as const;
+
+const portraitSource = require('../../assets/images/clare-portrait.jpg');
+const portraitUri = Asset.fromModule(portraitSource).uri;
+const portraitAlt = 'Clare smiling with a bouquet of red and white roses';
 
 const socialLinks = {
   email: 'mailto:clarequek@hotmail.com?subject=Hello%20Clare',
@@ -146,6 +154,7 @@ export default function PortfolioScreen() {
   const [sectionPositions, setSectionPositions] = useState<Record<string, number>>({});
   const [timeGreeting, setTimeGreeting] = useState(getTimeGreeting);
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [contentHeight, setContentHeight] = useState(height);
 
   const [walkingLeft, setWalkingLeft] = useState(false);
@@ -277,7 +286,7 @@ export default function PortfolioScreen() {
         learning which ones people actually want.
       </Text>
       <View style={[styles.heroActions, { marginTop: 20 * noteScale }]}>
-        <Pressable onPress={() => scrollTo('projects')} style={styles.primaryButton}>
+        <Pressable onPress={() => scrollTo('experience')} style={styles.primaryButton}>
           <Text style={styles.primaryButtonText}>Explore my work</Text>
           <Ionicons name="arrow-down" size={17} color={palette.paper} />
         </Pressable>
@@ -298,15 +307,31 @@ export default function PortfolioScreen() {
   const renderPolaroid = () => (
     <View style={styles.polaroid}>
       <View style={styles.polaroidTape} />
-      <Image
-        source={require('../../assets/images/clare-portrait.jpg')}
-        style={[
-          styles.polaroidImage,
-          { height: ((polaroidWidth - 25) * 960) / 679 },
-        ]}
-        resizeMode="cover"
-        accessibilityLabel="Clare smiling with a bouquet of red and white roses"
-      />
+      {Platform.OS === 'web' ? (
+        // A plain <img> is in the pre-rendered HTML, so the browser fetches
+        // the hero photo right away instead of waiting for the JavaScript.
+        React.createElement('img', {
+          src: portraitUri,
+          alt: portraitAlt,
+          fetchpriority: 'high',
+          width: 679,
+          height: 960,
+          style: {
+            display: 'block',
+            width: '100%',
+            height: ((polaroidWidth - 25) * 960) / 679,
+            objectFit: 'cover',
+            backgroundColor: '#F6D8C1',
+          },
+        })
+      ) : (
+        <Image
+          source={portraitSource}
+          style={[styles.polaroidImage, { height: ((polaroidWidth - 25) * 960) / 679 }]}
+          resizeMode="cover"
+          accessibilityLabel={portraitAlt}
+        />
+      )}
       <Text style={styles.polaroidCaption}>me + my flowers ✿</Text>
     </View>
   );
@@ -322,8 +347,16 @@ export default function PortfolioScreen() {
         })}
         scrollEventThrottle={16}
         showsVerticalScrollIndicator={false}
+        // On phones the header stays pinned so the menu is always one tap away.
+        stickyHeaderIndices={isCompact ? [0] : undefined}
       >
-        <View style={[styles.nav, isDarkMode && styles.navDark]}>
+        <View
+          style={[
+            styles.nav,
+            isCompact && styles.navCompact,
+            isDarkMode && styles.navDark,
+          ]}
+        >
           <Pressable onPress={() => scrollTo('home')} style={styles.brand}>
             <View style={styles.brandMark}>
               <Text style={styles.brandInitials}>CQ</Text>
@@ -346,6 +379,7 @@ export default function PortfolioScreen() {
                 ))
               : null}
             <Pressable
+              accessibilityRole="button"
               accessibilityLabel={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
               onPress={() => setIsDarkMode((current) => !current)}
               style={[styles.lightSwitchPlate, isDarkMode && styles.lightSwitchPlateDark]}
@@ -363,9 +397,51 @@ export default function PortfolioScreen() {
             </Pressable>
             <Pressable onPress={() => openLink(socialLinks.email)} style={styles.navCta}>
               <Text style={styles.navCtaText}>{isCompact ? 'Say hi' : 'Let’s talk'}</Text>
-              <Ionicons name="arrow-forward" size={16} color={palette.paper} />
+              {!isCompact ? (
+                <Ionicons name="arrow-forward" size={16} color={palette.paper} />
+              ) : null}
             </Pressable>
+            {isCompact ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={menuOpen ? 'Close menu' : 'Open menu'}
+                accessibilityState={{ expanded: menuOpen }}
+                onPress={() => setMenuOpen((open) => !open)}
+                style={[styles.menuButton, isDarkMode && styles.menuButtonDark]}
+              >
+                <Ionicons
+                  name={menuOpen ? 'close' : 'menu'}
+                  size={22}
+                  color={isDarkMode ? '#F7ECF1' : palette.ink}
+                />
+              </Pressable>
+            ) : null}
           </View>
+
+          {isCompact && menuOpen ? (
+            <View style={[styles.mobileMenu, isDarkMode && styles.mobileMenuDark]}>
+              {navigation.map(([label, section], index) => (
+                <Pressable
+                  key={section}
+                  onPress={() => {
+                    setMenuOpen(false);
+                    scrollTo(section);
+                  }}
+                  style={[
+                    styles.mobileMenuItem,
+                    index > 0 && styles.mobileMenuItemDivider,
+                    isDarkMode && styles.mobileMenuItemDark,
+                  ]}
+                >
+                  <Text style={styles.mobileMenuIndex}>{String(index + 1).padStart(2, '0')}</Text>
+                  <Text style={[styles.mobileMenuText, isDarkMode && styles.navTextDark]}>
+                    {label}
+                  </Text>
+                  <Ionicons name="arrow-forward" size={18} color={palette.coral} />
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
         </View>
 
         <View style={styles.main}>
@@ -562,32 +638,56 @@ export default function PortfolioScreen() {
                     <Text style={styles.timelineRole}>
                       {experience.jobTitle} · {experience.period}
                     </Text>
-                    <View style={styles.reflectionTitleWrap}>
-                      <Text style={styles.reflectionTitle}>{experience.reflectionTitle}</Text>
+                    <View style={[styles.timelineContent, !isMedium && styles.timelineContentWide]}>
+                      {experience.photos.length > 0 && isMedium ? (
+                        <View style={styles.timelinePostCompact}>
+                          <PhotoCarousel
+                            photos={experience.photos}
+                            account={experience.instagramHandle}
+                            logo={experience.logo}
+                            dark={isDarkMode}
+                          />
+                        </View>
+                      ) : null}
+                      <View style={styles.timelineText}>
+                        <View style={styles.reflectionTitleWrap}>
+                          <Text style={styles.reflectionTitle}>{experience.reflectionTitle}</Text>
+                        </View>
+                        <View style={styles.reflectionParagraphs}>
+                          {experience.reflections.map((reflection, reflectionIndex) => (
+                            <Text
+                              key={reflectionIndex}
+                              style={[
+                                styles.reflectionParagraph,
+                                isDarkMode && styles.bodyTextDark,
+                              ]}
+                            >
+                              {reflection}
+                            </Text>
+                          ))}
+                        </View>
+                        {experience.caseStudyUrl && experience.caseStudyLabel ? (
+                          <Pressable
+                            onPress={() => openLink(experience.caseStudyUrl)}
+                            style={styles.caseStudyLink}
+                          >
+                            <Ionicons name="book-outline" size={17} color={palette.cherry} />
+                            <Text style={styles.caseStudyLinkText}>{experience.caseStudyLabel}</Text>
+                            <Ionicons name="arrow-up-outline" size={16} color={palette.cherry} />
+                          </Pressable>
+                        ) : null}
+                      </View>
+                      {experience.photos.length > 0 && !isMedium ? (
+                        <View style={styles.timelinePost}>
+                          <PhotoCarousel
+                            photos={experience.photos}
+                            account={experience.instagramHandle}
+                            logo={experience.logo}
+                            dark={isDarkMode}
+                          />
+                        </View>
+                      ) : null}
                     </View>
-                    <View style={styles.reflectionParagraphs}>
-                      {experience.reflections.map((reflection, reflectionIndex) => (
-                        <Text
-                          key={reflectionIndex}
-                          style={[
-                            styles.reflectionParagraph,
-                            isDarkMode && styles.bodyTextDark,
-                          ]}
-                        >
-                          {reflection}
-                        </Text>
-                      ))}
-                    </View>
-                    {experience.caseStudyUrl && experience.caseStudyLabel ? (
-                      <Pressable
-                        onPress={() => openLink(experience.caseStudyUrl)}
-                        style={styles.caseStudyLink}
-                      >
-                        <Ionicons name="book-outline" size={17} color={palette.cherry} />
-                        <Text style={styles.caseStudyLinkText}>{experience.caseStudyLabel}</Text>
-                        <Ionicons name="arrow-up-outline" size={16} color={palette.cherry} />
-                      </Pressable>
-                    ) : null}
                   </View>
                 </View>
               ))}
@@ -613,11 +713,19 @@ export default function PortfolioScreen() {
               ]}
             >
               <View pointerEvents="none" style={styles.pegboardHoles}>
-                {Array.from({ length: 108 }).map((_, index) => (
-                  <View key={index} style={styles.pegboardHoleCell}>
-                    <View style={[styles.pegboardHole, isDarkMode && styles.pegboardHoleDark]} />
-                  </View>
-                ))}
+                <Svg width="100%" height="100%">
+                  <Defs>
+                    <Pattern id="pegboard-holes" width={34} height={34} patternUnits="userSpaceOnUse">
+                      <Circle
+                        cx={17}
+                        cy={17}
+                        r={2.6}
+                        fill={isDarkMode ? 'rgba(38,24,21,0.62)' : 'rgba(91,55,35,0.48)'}
+                      />
+                    </Pattern>
+                  </Defs>
+                  <Rect width="100%" height="100%" fill="url(#pegboard-holes)" />
+                </Svg>
               </View>
               <View style={styles.pegboardLabel}>
                 <Ionicons name="push-outline" size={15} color="#70472F" />
@@ -956,6 +1064,44 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF9EF',
   },
   navDark: { backgroundColor: '#171722', borderBottomColor: '#4A4858' },
+  navCompact: { minHeight: 68, paddingHorizontal: 16, zIndex: 20 },
+  menuButton: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1.5,
+    borderColor: palette.line,
+    backgroundColor: '#FFFFFF',
+  },
+  menuButtonDark: { backgroundColor: '#24232F', borderColor: '#4A4858' },
+  mobileMenu: {
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    right: 0,
+    paddingHorizontal: 16,
+    paddingBottom: 12,
+    backgroundColor: '#FFF9EF',
+    borderBottomWidth: 2,
+    borderBottomColor: palette.line,
+    shadowColor: '#3A2421',
+    shadowOpacity: 0.12,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 10 },
+  },
+  mobileMenuDark: { backgroundColor: '#171722', borderBottomColor: '#4A4858' },
+  mobileMenuItem: {
+    minHeight: 54,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+  },
+  mobileMenuItemDivider: { borderTopWidth: 1, borderTopColor: palette.line },
+  mobileMenuItemDark: { borderTopColor: '#34323F' },
+  mobileMenuIndex: { color: palette.coral, fontFamily: 'SpaceMono', fontSize: 12 },
+  mobileMenuText: { flex: 1, color: palette.ink, fontFamily: 'DMSansBold', fontSize: 18 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   brandMark: {
     width: 42,
@@ -1237,19 +1383,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
   },
-  pegboardHoleCell: {
-    width: '8.333%',
-    height: '11.111%',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  pegboardHole: {
-    width: 5,
-    height: 5,
-    borderRadius: 3,
-    backgroundColor: 'rgba(91,55,35,0.48)',
-  },
-  pegboardHoleDark: { backgroundColor: 'rgba(38,24,21,0.62)' },
   pegboardLabel: {
     position: 'absolute',
     zIndex: 3,
@@ -1684,7 +1817,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     transform: [{ rotate: '-8deg' }],
   },
-  timelineBody: { flex: 1, maxWidth: 880 },
+  timelineBody: { flex: 1, maxWidth: 1200 },
+  timelineContent: {},
+  timelineContentWide: { flexDirection: 'row', alignItems: 'flex-start', gap: 44 },
+  timelineText: { flex: 1, maxWidth: 820 },
+  timelinePost: { width: 340, marginTop: 26, transform: [{ rotate: '1.2deg' }] },
+  timelinePostCompact: { width: '100%', maxWidth: 420, marginTop: 22 },
   timelineCompany: {
     color: palette.ink,
     fontFamily: 'CooperHewittBold',

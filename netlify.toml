@@ -1,6 +1,6 @@
 # Build the Expo web app and publish the exported static site.
 [build]
-  command = "npx expo export --platform web"
+  command = "npx expo export --platform web && node scripts/font-display-swap.js"
   publish = "dist"
 
 [build.environment]
@@ -11,3 +11,15 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+# Built JS and assets have content hashes in their names, so browsers can
+# keep them for a year; a new deploy produces new names.
+[[headers]]
+  for = "/_expo/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
