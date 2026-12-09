@@ -438,7 +438,7 @@ export default function PortfolioScreen() {
           >
             <SectionHeading
               eyebrow="Experience"
-              title="Learning by doing."
+              title="Something beyond my resume..."
               introduction={`I'm a huge believer in "if you never try, you'll never know", so I put myself through multiple product management internships. Here's what each one taught me.`}
               dark={isDarkMode}
             />
