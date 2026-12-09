@@ -43,6 +43,7 @@ const socialLinks = {
   email: 'mailto:clarequek@hotmail.com?subject=Hello%20Clare',
   linkedin: 'https://www.linkedin.com/in/clare-quek-904165277/',
   github: 'https://github.com/clarequek',
+  flowerShop: 'https://florals-by-clare.netlify.app/',
 };
 
 function SectionHeading({
@@ -168,6 +169,13 @@ export default function PortfolioScreen() {
                 <Pressable onPress={() => openLink(socialLinks.linkedin)} style={styles.textButton}>
                   <Text style={styles.textButtonText}>LinkedIn</Text>
                   <Ionicons name="arrow-up-outline" size={17} color={palette.ink} />
+                </Pressable>
+                <Pressable
+                  onPress={() => openLink(socialLinks.flowerShop)}
+                  style={styles.flowerButton}
+                >
+                  <Ionicons name="flower-outline" size={18} color="#74384F" />
+                  <Text style={styles.flowerButtonText}>My flower shop</Text>
                 </Pressable>
               </View>
             </View>
@@ -398,6 +406,9 @@ export default function PortfolioScreen() {
                 <Pressable onPress={() => openLink(socialLinks.github)}>
                   <Text style={styles.footerLink}>GitHub</Text>
                 </Pressable>
+                <Pressable onPress={() => openLink(socialLinks.flowerShop)}>
+                  <Text style={styles.footerLink}>Flower shop</Text>
+                </Pressable>
                 <Pressable onPress={() => scrollTo('home')}>
                   <Text style={styles.footerLink}>Back to top ↑</Text>
                 </Pressable>
@@ -581,6 +592,24 @@ const styles = StyleSheet.create({
     fontFamily: 'DMSansBold',
     fontSize: 15,
     textDecorationLine: 'underline',
+  },
+  flowerButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 6,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: '#A94F70',
+    backgroundColor: '#FFF4C9',
+    transform: [{ rotate: '1deg' }],
+  },
+  flowerButtonText: {
+    color: '#74384F',
+    fontFamily: 'SpaceMono',
+    fontSize: 11,
   },
   heroVisual: { zIndex: 3, width: '43%', maxWidth: 520, position: 'relative' },
   heroVisualCompact: { width: '92%', maxWidth: 560, alignSelf: 'center' },
