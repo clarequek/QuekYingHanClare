@@ -334,12 +334,6 @@ export default function PortfolioScreen() {
                   <Text style={styles.imageCaptionText}>Singapore</Text>
                 </View>
               </View>
-              <View style={[styles.heroNote, isCompact && styles.heroNoteCompact]}>
-                <Text style={styles.heroNoteNumber}>01</Text>
-                <Text style={styles.heroNoteText}>
-                  Curious by nature.{'\n'}Intentional by design.
-                </Text>
-              </View>
               <View style={styles.decorativeAsterisk}>
                 <Text style={styles.asterisk}>hi!</Text>
               </View>
@@ -347,15 +341,6 @@ export default function PortfolioScreen() {
                 <Ionicons name="heart" size={27} color={palette.paper} />
               </View>
             </View>
-          </View>
-
-          <View style={[styles.marquee, isDarkMode && styles.marqueeDark]}>
-            {['PRODUCT', 'DATA', 'RESEARCH', 'DESIGN'].map((item) => (
-              <React.Fragment key={item}>
-                <Text style={[styles.marqueeText, isDarkMode && styles.navTextDark]}>{item}</Text>
-                <Text style={styles.marqueeStar}>✦</Text>
-              </React.Fragment>
-            ))}
           </View>
 
           <View
@@ -1142,22 +1127,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(49,48,74,0.82)',
   },
   imageCaptionText: { color: palette.paper, fontFamily: 'DMSansSemiBold', fontSize: 12 },
-  heroNote: {
-    position: 'absolute',
-    left: -52,
-    bottom: 42,
-    width: 175,
-    padding: 18,
-    backgroundColor: '#CDE7F2',
-    borderWidth: 2,
-    borderStyle: 'dashed',
-    borderColor: palette.ink,
-    borderRadius: 5,
-    transform: [{ rotate: '-4deg' }],
-  },
-  heroNoteNumber: { color: palette.coral, fontFamily: 'DMSansBold', fontSize: 12, marginBottom: 9 },
-  heroNoteText: { color: palette.ink, fontFamily: 'DMSansSemiBold', fontSize: 14, lineHeight: 20 },
-  heroNoteCompact: { left: 12, bottom: 24 },
   decorativeAsterisk: {
     position: 'absolute',
     right: -22,
@@ -1185,28 +1154,6 @@ const styles = StyleSheet.create({
     borderColor: '#F5AFC8',
     transform: [{ rotate: '-10deg' }],
   },
-  marquee: {
-    minHeight: 88,
-    paddingHorizontal: '5%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'space-around',
-    gap: 18,
-    backgroundColor: '#FFF1A8',
-    borderTopWidth: 2,
-    borderBottomWidth: 2,
-    borderStyle: 'dashed',
-    borderColor: palette.ink,
-  },
-  marqueeDark: { backgroundColor: '#302C3D', borderColor: '#6A6475' },
-  marqueeText: {
-    color: palette.ink,
-    fontFamily: 'SpaceMono',
-    fontSize: 13,
-    letterSpacing: 2.4,
-  },
-  marqueeStar: { color: palette.coral, fontSize: 20 },
   section: { paddingHorizontal: '6%', paddingVertical: 110, backgroundColor: '#FFF9EF' },
   sectionDark: { backgroundColor: '#1B1B27' },
   bodyTextDark: { color: '#C9C5D2' },
