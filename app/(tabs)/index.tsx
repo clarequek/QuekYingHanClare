@@ -285,7 +285,7 @@ export default function PortfolioScreen() {
         learning which ones people actually want.
       </Text>
       <View style={[styles.heroActions, { marginTop: 20 * noteScale }]}>
-        <Pressable onPress={() => scrollTo('projects')} style={styles.primaryButton}>
+        <Pressable onPress={() => scrollTo('experience')} style={styles.primaryButton}>
           <Text style={styles.primaryButtonText}>Explore my work</Text>
           <Ionicons name="arrow-down" size={17} color={palette.paper} />
         </Pressable>
