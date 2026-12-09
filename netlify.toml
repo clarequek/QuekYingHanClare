@@ -1,0 +1,13 @@
+# Build the Expo web app and publish the exported static site.
+[build]
+  command = "npx expo export --platform web"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Serve the app for any path that has no file of its own.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
