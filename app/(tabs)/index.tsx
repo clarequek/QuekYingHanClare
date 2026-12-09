@@ -18,14 +18,18 @@ import projectsData from '../../api/projectsAPI';
 import skillsData from '../../api/skillsAPI';
 
 const palette = {
-  ink: '#18211B',
-  forest: '#24483D',
-  sage: '#A9BEA9',
-  cream: '#F5F1E8',
-  paper: '#FFFCF6',
-  coral: '#E9785D',
-  muted: '#6D756F',
-  line: '#D9DDD4',
+  ink: '#31304A',
+  forest: '#5D63A8',
+  sage: '#B9DCE3',
+  cream: '#FFF7E8',
+  paper: '#FFFEF8',
+  coral: '#F06C8A',
+  muted: '#69667A',
+  line: '#DDD4C8',
+  butter: '#F8D97B',
+  mint: '#BFE3C0',
+  lavender: '#D8C7ED',
+  cherry: '#D94B68',
 };
 
 const navigation = [
@@ -110,7 +114,7 @@ export default function PortfolioScreen() {
             <View style={styles.brandMark}>
               <Text style={styles.brandInitials}>CQ</Text>
             </View>
-            {!isCompact ? <Text style={styles.brandName}>Clare Quek</Text> : null}
+            {!isCompact ? <Text style={styles.brandName}>Clare’s little corner</Text> : null}
           </Pressable>
 
           <View style={styles.navLinks}>
@@ -136,13 +140,13 @@ export default function PortfolioScreen() {
             <View style={[styles.heroCopy, isMedium && styles.heroCopyCompact]}>
               <View style={styles.availability}>
                 <View style={styles.availabilityDot} />
-                <Text style={styles.availabilityText}>Open to meaningful opportunities</Text>
+                <Text style={styles.availabilityText}>Currently collecting good ideas</Text>
               </View>
 
               <Text style={[styles.heroTitle, isCompact && styles.heroTitleCompact]}>
-                Product thinker,{'\n'}
-                <Text style={styles.heroTitleAccent}>data explorer</Text>
-                {' &\n'}experience maker.
+                A curious mind{'\n'}
+                <Text style={styles.heroTitleAccent}>with a scrapbook</Text>
+                {'\n'}full of ideas.
               </Text>
 
               <Text style={styles.heroBody}>
@@ -169,6 +173,7 @@ export default function PortfolioScreen() {
                   style={styles.portrait}
                   resizeMode="cover"
                 />
+                <View style={styles.photoTape} />
                 <View style={styles.imageCaption}>
                   <Ionicons name="location-outline" size={17} color={palette.paper} />
                   <Text style={styles.imageCaptionText}>Singapore</Text>
@@ -181,7 +186,7 @@ export default function PortfolioScreen() {
                 </Text>
               </View>
               <View style={styles.decorativeAsterisk}>
-                <Text style={styles.asterisk}>✦</Text>
+                <Text style={styles.asterisk}>hi!</Text>
               </View>
             </View>
           </View>
@@ -210,6 +215,7 @@ export default function PortfolioScreen() {
                     styles.projectCard,
                     { width: isMedium ? '100%' : '48.5%' },
                     index % 2 === 1 && !isMedium && styles.projectCardOffset,
+                    !isMedium && (index % 2 === 0 ? styles.tiltLeft : styles.tiltRight),
                   ]}
                 >
                   <View
@@ -222,6 +228,7 @@ export default function PortfolioScreen() {
                           : styles.projectImageCream,
                     ]}
                   >
+                    <View style={[styles.cardTape, index % 2 === 1 && styles.cardTapeAlt]} />
                     <Text style={styles.projectIndex}>0{index + 1}</Text>
                     <Image source={project.image} style={styles.projectImage} resizeMode="contain" />
                   </View>
@@ -399,7 +406,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderBottomWidth: 1,
+    borderBottomWidth: 2,
+    borderStyle: 'dashed',
     borderBottomColor: palette.line,
     backgroundColor: palette.cream,
   },
@@ -407,21 +415,27 @@ const styles = StyleSheet.create({
   brandMark: {
     width: 42,
     height: 42,
-    borderRadius: 21,
+    borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: palette.ink,
+    backgroundColor: palette.coral,
+    transform: [{ rotate: '-4deg' }],
   },
-  brandInitials: { color: palette.paper, fontFamily: 'DMSansBold', fontSize: 13 },
-  brandName: { color: palette.ink, fontFamily: 'DMSansBold', fontSize: 16 },
+  brandInitials: { color: palette.paper, fontFamily: 'SpaceMono', fontSize: 13 },
+  brandName: { color: palette.ink, fontFamily: 'SpaceMono', fontSize: 14 },
   navLinks: { flexDirection: 'row', alignItems: 'center', gap: 26 },
   navLink: { paddingVertical: 12 },
-  navLinkText: { color: palette.ink, fontFamily: 'DMSansSemiBold', fontSize: 14 },
+  navLinkText: {
+    color: palette.ink,
+    fontFamily: 'SpaceMono',
+    fontSize: 12,
+    textDecorationLine: 'underline',
+  },
   navCta: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 9,
-    backgroundColor: palette.forest,
+    backgroundColor: palette.coral,
     paddingHorizontal: 20,
     paddingVertical: 12,
     borderRadius: 24,
@@ -440,23 +454,27 @@ const styles = StyleSheet.create({
   heroCopy: { width: '51%' },
   heroCopyCompact: { width: '100%', maxWidth: 760, alignSelf: 'center' },
   availability: { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 30 },
-  availabilityDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: palette.coral },
+  availabilityDot: { width: 9, height: 9, borderRadius: 2, backgroundColor: palette.coral, transform: [{ rotate: '10deg' }] },
   availabilityText: {
     color: palette.muted,
-    fontFamily: 'DMSansSemiBold',
+    fontFamily: 'SpaceMono',
     fontSize: 12,
     letterSpacing: 1.1,
     textTransform: 'uppercase',
   },
   heroTitle: {
     color: palette.ink,
-    fontFamily: 'DMSansBlack',
+    fontFamily: 'CooperHewittBold',
     fontSize: 70,
     lineHeight: 74,
     letterSpacing: -3,
   },
   heroTitleCompact: { fontSize: 46, lineHeight: 50, letterSpacing: -2 },
-  heroTitleAccent: { color: palette.coral, fontFamily: 'DMSansItalic' },
+  heroTitleAccent: {
+    color: palette.coral,
+    fontFamily: 'DMSansItalic',
+    backgroundColor: '#FFE09A',
+  },
   heroBody: {
     maxWidth: 590,
     marginTop: 28,
@@ -470,7 +488,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: palette.ink,
+    backgroundColor: palette.coral,
     paddingHorizontal: 23,
     paddingVertical: 16,
     borderRadius: 28,
@@ -487,14 +505,25 @@ const styles = StyleSheet.create({
   heroVisualCompact: { width: '92%', maxWidth: 560, alignSelf: 'center' },
   portraitFrame: {
     height: 530,
-    borderTopLeftRadius: 180,
-    borderTopRightRadius: 180,
-    borderBottomLeftRadius: 28,
-    borderBottomRightRadius: 28,
+    borderRadius: 4,
     overflow: 'hidden',
-    backgroundColor: palette.sage,
+    backgroundColor: palette.paper,
+    borderWidth: 12,
+    borderBottomWidth: 48,
+    borderColor: palette.paper,
+    transform: [{ rotate: '2.5deg' }],
   },
   portrait: { width: '100%', height: '100%' },
+  photoTape: {
+    position: 'absolute',
+    zIndex: 4,
+    top: -7,
+    left: '35%',
+    width: 125,
+    height: 34,
+    backgroundColor: 'rgba(248,217,123,0.82)',
+    transform: [{ rotate: '-4deg' }],
+  },
   imageCaption: {
     position: 'absolute',
     left: 18,
@@ -504,8 +533,8 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingHorizontal: 13,
     paddingVertical: 9,
-    borderRadius: 20,
-    backgroundColor: 'rgba(24,33,27,0.78)',
+    borderRadius: 4,
+    backgroundColor: 'rgba(49,48,74,0.82)',
   },
   imageCaptionText: { color: palette.paper, fontFamily: 'DMSansSemiBold', fontSize: 12 },
   heroNote: {
@@ -514,10 +543,12 @@ const styles = StyleSheet.create({
     bottom: 42,
     width: 175,
     padding: 18,
-    backgroundColor: palette.paper,
-    borderWidth: 1,
-    borderColor: palette.line,
-    borderRadius: 16,
+    backgroundColor: '#CDE7F2',
+    borderWidth: 2,
+    borderStyle: 'dashed',
+    borderColor: palette.ink,
+    borderRadius: 5,
+    transform: [{ rotate: '-4deg' }],
   },
   heroNoteNumber: { color: palette.coral, fontFamily: 'DMSansBold', fontSize: 12, marginBottom: 9 },
   heroNoteText: { color: palette.ink, fontFamily: 'DMSansSemiBold', fontSize: 14, lineHeight: 20 },
@@ -528,12 +559,13 @@ const styles = StyleSheet.create({
     top: 72,
     width: 70,
     height: 70,
-    borderRadius: 35,
-    backgroundColor: palette.coral,
+    borderRadius: 12,
+    backgroundColor: palette.butter,
     alignItems: 'center',
     justifyContent: 'center',
+    transform: [{ rotate: '9deg' }],
   },
-  asterisk: { color: palette.paper, fontSize: 32 },
+  asterisk: { color: palette.ink, fontFamily: 'DMSansBlack', fontSize: 20 },
   marquee: {
     minHeight: 88,
     paddingHorizontal: '5%',
@@ -542,20 +574,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-around',
     gap: 18,
-    backgroundColor: palette.forest,
+    backgroundColor: palette.lavender,
+    borderTopWidth: 2,
+    borderBottomWidth: 2,
+    borderStyle: 'dashed',
+    borderColor: palette.ink,
   },
   marqueeText: {
-    color: palette.paper,
-    fontFamily: 'DMSansBold',
+    color: palette.ink,
+    fontFamily: 'SpaceMono',
     fontSize: 13,
     letterSpacing: 2.4,
   },
-  marqueeStar: { color: palette.coral, fontSize: 17 },
+  marqueeStar: { color: palette.coral, fontSize: 20 },
   section: { paddingHorizontal: '6%', paddingVertical: 110 },
   sectionHeading: { marginBottom: 60 },
   eyebrow: {
     color: palette.coral,
-    fontFamily: 'DMSansBold',
+    fontFamily: 'SpaceMono',
     fontSize: 12,
     letterSpacing: 2,
     textTransform: 'uppercase',
@@ -571,7 +607,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     maxWidth: 680,
     color: palette.ink,
-    fontFamily: 'DMSansBlack',
+    fontFamily: 'CooperHewittBold',
     fontSize: 52,
     lineHeight: 56,
     letterSpacing: -2,
@@ -590,34 +626,48 @@ const styles = StyleSheet.create({
   projectCardOffset: { marginTop: 72 },
   projectImageWrap: {
     height: 410,
-    borderRadius: 24,
+    borderRadius: 5,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
+    borderWidth: 10,
+    borderBottomWidth: 30,
+    borderColor: palette.paper,
   },
-  projectImageSage: { backgroundColor: '#CDD9C9' },
-  projectImageCoral: { backgroundColor: '#E9A28F' },
-  projectImageCream: { backgroundColor: '#E5DECF' },
+  projectImageSage: { backgroundColor: '#C8E6D0' },
+  projectImageCoral: { backgroundColor: '#F7BED0' },
+  projectImageCream: { backgroundColor: '#BFDDEA' },
+  cardTape: {
+    position: 'absolute',
+    zIndex: 3,
+    top: -8,
+    left: '38%',
+    width: 110,
+    height: 28,
+    backgroundColor: 'rgba(248,217,123,0.86)',
+    transform: [{ rotate: '-3deg' }],
+  },
+  cardTapeAlt: { backgroundColor: 'rgba(191,227,192,0.9)', transform: [{ rotate: '4deg' }] },
   projectIndex: {
     position: 'absolute',
     left: 22,
     top: 19,
     color: palette.ink,
-    fontFamily: 'DMSansBold',
+    fontFamily: 'SpaceMono',
     fontSize: 12,
     letterSpacing: 1,
   },
   projectImage: { width: '74%', height: '74%' },
   projectContent: { paddingTop: 22 },
   projectTitleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16 },
-  projectTitle: { flex: 1, color: palette.ink, fontFamily: 'DMSansBold', fontSize: 27 },
+  projectTitle: { flex: 1, color: palette.ink, fontFamily: 'CooperHewittBold', fontSize: 28 },
   roundLink: {
     width: 42,
     height: 42,
-    borderRadius: 21,
+    borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: palette.forest,
+    backgroundColor: palette.coral,
   },
   projectDescription: {
     marginTop: 10,
@@ -630,10 +680,11 @@ const styles = StyleSheet.create({
   pill: {
     paddingHorizontal: 11,
     paddingVertical: 7,
-    borderRadius: 16,
-    borderWidth: 1,
+    borderRadius: 5,
+    borderWidth: 1.5,
     borderColor: palette.line,
     backgroundColor: palette.paper,
+    transform: [{ rotate: '-1deg' }],
   },
   pillLight: { borderColor: 'rgba(255,255,255,0.2)', backgroundColor: 'rgba(255,255,255,0.08)' },
   pillText: { color: palette.ink, fontFamily: 'DMSansSemiBold', fontSize: 11 },
@@ -645,21 +696,24 @@ const styles = StyleSheet.create({
     fontSize: 13,
     textDecorationLine: 'underline',
   },
-  darkSection: { backgroundColor: palette.ink },
-  timeline: { borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.18)' },
+  tiltLeft: { transform: [{ rotate: '-1.2deg' }] },
+  tiltRight: { transform: [{ rotate: '1.2deg' }] },
+  darkSection: { backgroundColor: '#6268A8' },
+  timeline: { borderTopWidth: 2, borderTopColor: 'rgba(255,255,255,0.32)', borderStyle: 'dashed' },
   timelineItem: {
     flexDirection: 'row',
     gap: '8%',
     paddingVertical: 48,
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255,255,255,0.18)',
+    borderBottomWidth: 2,
+    borderBottomColor: 'rgba(255,255,255,0.3)',
+    borderStyle: 'dashed',
   },
   timelineItemCompact: { flexDirection: 'column', gap: 26 },
   timelineMeta: { width: 190 },
   timelineNumber: { color: palette.coral, fontFamily: 'DMSansBold', fontSize: 13 },
   timelinePeriod: { color: palette.sage, fontFamily: 'DMSans', fontSize: 13, marginTop: 14 },
   timelineBody: { flex: 1, maxWidth: 820 },
-  timelineRole: { color: palette.paper, fontFamily: 'DMSansBold', fontSize: 28 },
+  timelineRole: { color: palette.paper, fontFamily: 'CooperHewittBold', fontSize: 30 },
   timelineCompany: { color: palette.sage, fontFamily: 'DMSansSemiBold', fontSize: 15, marginTop: 7 },
   bulletList: { gap: 12, marginTop: 24 },
   bulletRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
@@ -673,10 +727,18 @@ const styles = StyleSheet.create({
   },
   aboutGrid: { flexDirection: 'row', gap: '8%', marginBottom: 90 },
   aboutGridCompact: { flexDirection: 'column', gap: 60 },
-  aboutStatement: { flex: 1, padding: 32, borderRadius: 24, backgroundColor: palette.coral },
+  aboutStatement: {
+    flex: 1,
+    padding: 32,
+    borderRadius: 6,
+    backgroundColor: palette.coral,
+    transform: [{ rotate: '-1.5deg' }],
+    borderWidth: 3,
+    borderColor: palette.paper,
+  },
   aboutQuote: {
     color: palette.paper,
-    fontFamily: 'DMSansSemiBold',
+    fontFamily: 'DMSansItalic',
     fontSize: 26,
     lineHeight: 38,
     letterSpacing: -0.5,
@@ -700,10 +762,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingBottom: 18,
-    borderBottomWidth: 1,
+    borderBottomWidth: 2,
+    borderStyle: 'dashed',
     borderBottomColor: palette.ink,
   },
-  skillsTitle: { color: palette.ink, fontFamily: 'DMSansBold', fontSize: 24 },
+  skillsTitle: { color: palette.ink, fontFamily: 'CooperHewittBold', fontSize: 26 },
   skillsCount: { color: palette.coral, fontFamily: 'DMSansBold', fontSize: 14 },
   skillsGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 22, marginTop: 24 },
   skillGroup: { paddingVertical: 18 },
@@ -713,7 +776,7 @@ const styles = StyleSheet.create({
     paddingTop: 110,
     paddingBottom: 34,
     alignItems: 'center',
-    backgroundColor: palette.forest,
+    backgroundColor: palette.coral,
   },
   contactEyebrow: {
     color: palette.sage,
@@ -725,14 +788,18 @@ const styles = StyleSheet.create({
   contactTitle: {
     marginTop: 24,
     color: palette.paper,
-    fontFamily: 'DMSansBlack',
+    fontFamily: 'CooperHewittBold',
     fontSize: 68,
     lineHeight: 73,
     letterSpacing: -3,
     textAlign: 'center',
   },
   contactTitleCompact: { fontSize: 45, lineHeight: 50, letterSpacing: -2 },
-  contactTitleAccent: { color: palette.coral, fontFamily: 'DMSansItalic' },
+  contactTitleAccent: {
+    color: palette.ink,
+    fontFamily: 'DMSansItalic',
+    backgroundColor: palette.butter,
+  },
   contactButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -751,7 +818,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: palette.sage,
+    backgroundColor: palette.butter,
   },
   footer: {
     width: '100%',
