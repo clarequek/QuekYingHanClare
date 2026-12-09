@@ -593,6 +593,7 @@ export default function PortfolioScreen() {
                           <PhotoCarousel
                             photos={experience.photos}
                             account={experience.instagramHandle}
+                            logo={experience.logo}
                             dark={isDarkMode}
                           />
                         </View>
@@ -630,6 +631,7 @@ export default function PortfolioScreen() {
                           <PhotoCarousel
                             photos={experience.photos}
                             account={experience.instagramHandle}
+                            logo={experience.logo}
                             dark={isDarkMode}
                           />
                         </View>

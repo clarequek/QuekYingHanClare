@@ -23,11 +23,14 @@ export type ExperiencePhoto = { source: ImageSourcePropType; alt: string };
 function PhotoCarousel({
   photos,
   account,
+  logo,
   location = 'Singapore',
   dark = false,
 }: {
   photos: ExperiencePhoto[];
   account: string;
+  /** Profile picture for the post header; falls back to the account's initial. */
+  logo?: ImageSourcePropType;
   location?: string;
   dark?: boolean;
 }) {
@@ -57,7 +60,11 @@ function PhotoCarousel({
       <View style={styles.header}>
         <View style={styles.avatarRing}>
           <View style={[styles.avatar, dark && styles.postDark]}>
-            <Text style={styles.avatarText}>{account.charAt(0)}</Text>
+            {logo ? (
+              <Image source={logo} style={styles.avatarLogo} accessibilityIgnoresInvertColors />
+            ) : (
+              <Text style={styles.avatarText}>{account.charAt(0)}</Text>
+            )}
           </View>
         </View>
         <View style={styles.headerText}>
@@ -184,7 +191,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
   },
+  avatarLogo: { width: '100%', height: '100%' },
   avatarText: { color: '#D94B68', fontFamily: 'DMSansBold', fontSize: 13 },
   headerText: { flex: 1 },
   account: { fontFamily: 'DMSansBold', fontSize: 13 },

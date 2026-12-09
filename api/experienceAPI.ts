@@ -1,3 +1,4 @@
+import type { ImageSourcePropType } from 'react-native';
 import type { ExperiencePhoto } from '../components/PhotoCarousel';
 
 const experienceData = [
@@ -15,6 +16,7 @@ const experienceData = [
     caseStudyLabel: null,
     caseStudyUrl: null,
     instagramHandle: 'monee',
+    logo: undefined as ImageSourcePropType | undefined,
     photos: [
       {
         source: require('@/assets/images/experience/monee-office.jpg'),
@@ -43,6 +45,7 @@ const experienceData = [
     caseStudyLabel: null,
     caseStudyUrl: null,
     instagramHandle: 'underarmour',
+    logo: undefined as ImageSourcePropType | undefined,
     // Solo photo first, then the team photos.
     photos: [
       {
@@ -83,6 +86,7 @@ const experienceData = [
     caseStudyUrl:
       'https://help.ww.coffeemeetsbagel.com/hc/en-us/articles/51421126097427-Multi-language-Support',
     instagramHandle: 'coffeemeetsbagel',
+    logo: undefined as ImageSourcePropType | undefined,
     photos: [
       {
         source: require('@/assets/images/experience/cmb-team.jpg'),
