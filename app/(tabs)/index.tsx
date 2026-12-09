@@ -108,10 +108,20 @@ function SectionHeading({
   );
 }
 
-function Pill({ children, light = false }: { children: string; light?: boolean }) {
+function Pill({
+  children,
+  light = false,
+  dark = false,
+}: {
+  children: string;
+  light?: boolean;
+  dark?: boolean;
+}) {
   return (
-    <View style={[styles.pill, light && styles.pillLight]}>
-      <Text style={[styles.pillText, light && styles.pillTextLight]}>{children}</Text>
+    <View style={[styles.pill, light && styles.pillLight, dark && styles.pillDark]}>
+      <Text style={[styles.pillText, light && styles.pillTextLight, dark && styles.pillTextDark]}>
+        {children}
+      </Text>
     </View>
   );
 }
@@ -123,6 +133,7 @@ export default function PortfolioScreen() {
   const scrollRef = useRef<ScrollView>(null);
   const [sectionPositions, setSectionPositions] = useState<Record<string, number>>({});
   const [timeGreeting, setTimeGreeting] = useState(getTimeGreeting);
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => setTimeGreeting(getTimeGreeting()), 60_000);
@@ -148,28 +159,52 @@ export default function PortfolioScreen() {
   };
 
   return (
-    <View style={styles.page}>
+    <View style={[styles.page, isDarkMode && styles.pageDark]}>
       <ScrollView
         ref={scrollRef}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.nav}>
+        <View style={[styles.nav, isDarkMode && styles.navDark]}>
           <Pressable onPress={() => scrollTo('home')} style={styles.brand}>
             <View style={styles.brandMark}>
               <Text style={styles.brandInitials}>CQ</Text>
             </View>
-            {!isCompact ? <Text style={styles.brandName}>Clare’s little corner</Text> : null}
+            {!isCompact ? (
+              <Text style={[styles.brandName, isDarkMode && styles.navTextDark]}>
+                Clare’s little corner
+              </Text>
+            ) : null}
           </Pressable>
 
           <View style={styles.navLinks}>
             {!isCompact
               ? navigation.map(([label, section]) => (
                   <Pressable key={section} onPress={() => scrollTo(section)} style={styles.navLink}>
-                    <Text style={styles.navLinkText}>{label}</Text>
+                    <Text style={[styles.navLinkText, isDarkMode && styles.navTextDark]}>
+                      {label}
+                    </Text>
                   </Pressable>
                 ))
               : null}
+            <Pressable
+              accessibilityLabel={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+              onPress={() => setIsDarkMode((current) => !current)}
+              style={[styles.themeToggle, isDarkMode && styles.themeToggleDark]}
+            >
+              <View style={[styles.themeToggleKnob, isDarkMode && styles.themeToggleKnobDark]}>
+                <Ionicons
+                  name={isDarkMode ? 'sunny-outline' : 'moon-outline'}
+                  size={15}
+                  color={isDarkMode ? '#6A4B14' : palette.paper}
+                />
+              </View>
+              {!isCompact ? (
+                <Text style={[styles.themeToggleText, isDarkMode && styles.themeToggleTextDark]}>
+                  {isDarkMode ? 'Lights on' : 'Lights off'}
+                </Text>
+              ) : null}
+            </Pressable>
             <Pressable onPress={() => openLink(socialLinks.email)} style={styles.navCta}>
               <Text style={styles.navCtaText}>{isCompact ? 'Say hi' : 'Let’s talk'}</Text>
               <Ionicons name="arrow-forward" size={16} color={palette.paper} />
@@ -180,27 +215,43 @@ export default function PortfolioScreen() {
         <View style={styles.main}>
           <View
             onLayout={recordSection('home')}
-            style={[styles.hero, isMedium && styles.heroCompact]}
+            style={[styles.hero, isDarkMode && styles.heroDark, isMedium && styles.heroCompact]}
           >
             <View pointerEvents="none" style={styles.heroSkyGlow} />
             <View pointerEvents="none" style={styles.heroCloudOne} />
             <View pointerEvents="none" style={styles.heroCloudTwo} />
             <View pointerEvents="none" style={styles.heroMeadow} />
-            <View style={[styles.heroCopy, isMedium && styles.heroCopyCompact]}>
-              <View style={styles.folderTab}>
-                <Text style={styles.folderTabText}>CLARE’S IDEA ARCHIVE</Text>
+            <View
+              style={[
+                styles.heroCopy,
+                isDarkMode && styles.heroCopyDark,
+                isMedium && styles.heroCopyCompact,
+              ]}
+            >
+              <View style={[styles.folderTab, isDarkMode && styles.folderTabDark]}>
+                <Text style={[styles.folderTabText, isDarkMode && styles.heroMutedTextDark]}>
+                  CLARE’S IDEA ARCHIVE
+                </Text>
               </View>
               <View style={styles.availability}>
                 <View style={styles.availabilityDot} />
-                <Text style={styles.availabilityText}>{timeGreeting}</Text>
+                <Text style={[styles.availabilityText, isDarkMode && styles.heroMutedTextDark]}>
+                  {timeGreeting}
+                </Text>
               </View>
 
-              <Text style={[styles.heroTitle, isCompact && styles.heroTitleCompact]}>
+              <Text
+                style={[
+                  styles.heroTitle,
+                  isDarkMode && styles.heroTitleDark,
+                  isCompact && styles.heroTitleCompact,
+                ]}
+              >
                 Ideas, data{'\n'}
                 <Text style={styles.heroTitleAccent}>& a little magic.</Text>
               </Text>
 
-              <Text style={styles.heroBody}>
+              <Text style={[styles.heroBody, isDarkMode && styles.heroBodyDark]}>
                 Hi, I'm Clare. I'm a Business Analytics student in Singapore with way too many
                 ideas, and I'm slowly learning which ones people actually want.
               </Text>
@@ -211,8 +262,14 @@ export default function PortfolioScreen() {
                   <Ionicons name="arrow-down" size={17} color={palette.paper} />
                 </Pressable>
                 <Pressable onPress={() => openLink(socialLinks.linkedin)} style={styles.textButton}>
-                  <Text style={styles.textButtonText}>LinkedIn</Text>
-                  <Ionicons name="arrow-up-outline" size={17} color={palette.ink} />
+                  <Text style={[styles.textButtonText, isDarkMode && styles.textButtonTextDark]}>
+                    LinkedIn
+                  </Text>
+                  <Ionicons
+                    name="arrow-up-outline"
+                    size={17}
+                    color={isDarkMode ? '#F7ECF1' : palette.ink}
+                  />
                 </Pressable>
                 <Pressable
                   onPress={() => openLink(socialLinks.flowerShop)}
@@ -252,10 +309,10 @@ export default function PortfolioScreen() {
             </View>
           </View>
 
-          <View style={styles.marquee}>
+          <View style={[styles.marquee, isDarkMode && styles.marqueeDark]}>
             {['PRODUCT', 'DATA', 'RESEARCH', 'DESIGN'].map((item) => (
               <React.Fragment key={item}>
-                <Text style={styles.marqueeText}>{item}</Text>
+                <Text style={[styles.marqueeText, isDarkMode && styles.navTextDark]}>{item}</Text>
                 <Text style={styles.marqueeStar}>✦</Text>
               </React.Fragment>
             ))}
@@ -263,12 +320,17 @@ export default function PortfolioScreen() {
 
           <View
             onLayout={recordSection('about')}
-            style={[styles.section, styles.journeyAboutSection]}
+            style={[
+              styles.section,
+              styles.journeyAboutSection,
+              isDarkMode && styles.journeyAboutSectionDark,
+            ]}
           >
             <SectionHeading
               eyebrow="About me"
               title="Ideas first. Ego second."
               introduction="A few wrong turns taught me more about product than getting everything right ever could."
+              dark={isDarkMode}
             />
 
             <View style={[styles.journeyAboutLayout, isMedium && styles.journeyAboutLayoutCompact]}>
@@ -282,15 +344,31 @@ export default function PortfolioScreen() {
                 </View>
               </View>
 
-              <View style={[styles.journeyAboutStory, isCompact && styles.journeyAboutStoryCompact]}>
+              <View
+                style={[
+                  styles.journeyAboutStory,
+                  isDarkMode && styles.journeyAboutStoryDark,
+                  isCompact && styles.journeyAboutStoryCompact,
+                ]}
+              >
                 <View style={styles.journeyAboutTape} />
-                <Text style={styles.journeyAboutParagraph}>
+                <Text
+                  style={[
+                    styles.journeyAboutParagraph,
+                    isDarkMode && styles.bodyTextDark,
+                  ]}
+                >
                   I've always been full of ideas. Give me one and I'll want to build a prototype by
                   the weekend. One of mine was a dating app that matched people by MBTI, and I was
                   very proud of it, until I learned that making something cool and making something
                   people want are two different things.
                 </Text>
-                <Text style={styles.journeyAboutParagraph}>
+                <Text
+                  style={[
+                    styles.journeyAboutParagraph,
+                    isDarkMode && styles.bodyTextDark,
+                  ]}
+                >
                   I've been humbled a lot since then. I once pitched Instagram-style Stories for a
                   dating app, and users politely told me they'd never share that with strangers. I
                   stayed up several nights fixing bugs on a team project because I thought it'd be
@@ -298,14 +376,25 @@ export default function PortfolioScreen() {
                   didn't trust them. I tested whether MBTI could predict good matches, and the data
                   said no.
                 </Text>
-                <Text style={styles.journeyAboutParagraph}>
+                <Text
+                  style={[
+                    styles.journeyAboutParagraph,
+                    isDarkMode && styles.bodyTextDark,
+                  ]}
+                >
                   Every one of those moments made me better at this. I now love it when users prove
                   me wrong, because it's the fastest way to find out what people need. I've learned
                   to trust my team and fix the process instead of just working harder. And I've
                   learned to keep digging when the obvious answer isn't good enough, which is how I
                   ended up teaching myself machine learning.
                 </Text>
-                <Text style={[styles.journeyAboutParagraph, styles.journeyAboutLastParagraph]}>
+                <Text
+                  style={[
+                    styles.journeyAboutParagraph,
+                    styles.journeyAboutLastParagraph,
+                    isDarkMode && styles.strongTextDark,
+                  ]}
+                >
                   That's what this corner of the internet is: my ideas, my projects, the internships
                   where I figured things out (sometimes the hard way), and the occasional flower
                   arrangement. Take a look around.
@@ -316,20 +405,28 @@ export default function PortfolioScreen() {
 
           <View
             onLayout={recordSection('experience')}
-            style={[styles.section, styles.darkSection]}
+            style={[
+              styles.section,
+              styles.darkSection,
+              isDarkMode && styles.experienceSectionDark,
+            ]}
           >
             <SectionHeading
               eyebrow="Experience"
               title="Learning by doing."
               introduction={`I'm a huge believer in "if you never try, you'll never know", so I put myself through multiple product management internships. Here's what each one taught me.`}
+              dark={isDarkMode}
             />
 
             <View style={styles.spiralRow}>
               {Array.from({ length: isCompact ? 7 : 15 }).map((_, index) => (
-                <View key={index} style={styles.spiralLoop} />
+                <View
+                  key={index}
+                  style={[styles.spiralLoop, isDarkMode && styles.spiralLoopDark]}
+                />
               ))}
             </View>
-            <View style={styles.timeline}>
+            <View style={[styles.timeline, isDarkMode && styles.timelineDark]}>
               {experienceData.map((experience, index) => (
                 <View
                   key={experience.id}
@@ -342,7 +439,11 @@ export default function PortfolioScreen() {
                     </View>
                   </View>
                   <View style={styles.timelineBody}>
-                    <Text style={styles.timelineCompany}>{experience.company}</Text>
+                    <Text
+                      style={[styles.timelineCompany, isDarkMode && styles.strongTextDark]}
+                    >
+                      {experience.company}
+                    </Text>
                     <Text style={styles.timelineRole}>
                       {experience.jobTitle} · {experience.period}
                     </Text>
@@ -351,7 +452,13 @@ export default function PortfolioScreen() {
                     </View>
                     <View style={styles.reflectionParagraphs}>
                       {experience.reflections.map((reflection, reflectionIndex) => (
-                        <Text key={reflectionIndex} style={styles.reflectionParagraph}>
+                        <Text
+                          key={reflectionIndex}
+                          style={[
+                            styles.reflectionParagraph,
+                            isDarkMode && styles.bodyTextDark,
+                          ]}
+                        >
                           {reflection}
                         </Text>
                       ))}
@@ -372,11 +479,15 @@ export default function PortfolioScreen() {
             </View>
           </View>
 
-          <View onLayout={recordSection('projects')} style={styles.section}>
+          <View
+            onLayout={recordSection('projects')}
+            style={[styles.section, isDarkMode && styles.sectionDark]}
+          >
             <SectionHeading
               eyebrow="Selected work"
               title="Projects with purpose."
               introduction="Here's a mix of school and personal projects I've worked on!"
+              dark={isDarkMode}
             />
 
             <View style={styles.projectGrid}>
@@ -406,7 +517,9 @@ export default function PortfolioScreen() {
                   </View>
                   <View style={styles.projectContent}>
                     <View style={styles.projectTitleRow}>
-                      <Text style={styles.projectTitle}>{project.name}</Text>
+                      <Text style={[styles.projectTitle, isDarkMode && styles.strongTextDark]}>
+                        {project.name}
+                      </Text>
                       <Pressable
                         accessibilityLabel={`Open ${project.name} GitHub repository`}
                         onPress={() => openLink(project.githubRepoUrl)}
@@ -415,18 +528,28 @@ export default function PortfolioScreen() {
                         <Ionicons name="arrow-up-outline" size={19} color={palette.paper} />
                       </Pressable>
                     </View>
-                    <Text style={styles.projectDescription}>{project.description}</Text>
+                    <Text
+                      style={[styles.projectDescription, isDarkMode && styles.bodyTextDark]}
+                    >
+                      {project.description}
+                    </Text>
                     <View style={styles.pillRow}>
                       {project.skills.slice(0, 4).map((skill) => (
-                        <Pill key={skill}>{skill}</Pill>
+                        <Pill key={skill} dark={isDarkMode}>
+                          {skill}
+                        </Pill>
                       ))}
                     </View>
                     <View style={styles.projectLinks}>
                       <Pressable onPress={() => openLink(project.videoDemoUrl)}>
-                        <Text style={styles.inlineLink}>View demo</Text>
+                        <Text style={[styles.inlineLink, isDarkMode && styles.strongTextDark]}>
+                          View demo
+                        </Text>
                       </Pressable>
                       <Pressable onPress={() => openLink(project.githubRepoUrl)}>
-                        <Text style={styles.inlineLink}>Source code</Text>
+                        <Text style={[styles.inlineLink, isDarkMode && styles.strongTextDark]}>
+                          Source code
+                        </Text>
                       </Pressable>
                     </View>
                   </View>
@@ -437,12 +560,17 @@ export default function PortfolioScreen() {
 
           <View
             onLayout={recordSection('flowers')}
-            style={[styles.section, styles.flowerTalkSection]}
+            style={[
+              styles.section,
+              styles.flowerTalkSection,
+              isDarkMode && styles.flowerTalkSectionDark,
+            ]}
           >
             <SectionHeading
               eyebrow="Product delighters"
               title="What can products learn from flowers?"
               introduction="A playful presentation about why the most memorable product moments are not always the most functional ones."
+              dark={isDarkMode}
             />
 
             <View style={[styles.flowerTalkHero, isCompact && styles.flowerTalkHeroCompact]}>
@@ -495,20 +623,24 @@ export default function PortfolioScreen() {
               </View>
             </View>
 
-            <View style={styles.flowerThesis}>
+            <View style={[styles.flowerThesis, isDarkMode && styles.flowerThesisDark]}>
               <Text style={styles.flowerThesisEyebrow}>The central idea</Text>
-              <Text style={styles.flowerThesisQuote}>
+              <Text style={[styles.flowerThesisQuote, isDarkMode && styles.strongTextDark]}>
                 “A flower feature isn’t useful in a practical sense, but people love it.”
               </Text>
-              <Text style={styles.flowerThesisBody}>
+              <Text style={[styles.flowerThesisBody, isDarkMode && styles.bodyTextDark]}>
                 Like a bouquet, a thoughtful feature can create emotion beyond utility. These
                 moments are unexpected, deeply human, and disproportionately memorable.
               </Text>
             </View>
 
             <View style={styles.flowerPatternsHeader}>
-              <Text style={styles.flowerPatternsTitle}>Inside the presentation</Text>
-              <Text style={styles.flowerPatternsNote}>Selected pages from the deck</Text>
+              <Text style={[styles.flowerPatternsTitle, isDarkMode && styles.strongTextDark]}>
+                Inside the presentation
+              </Text>
+              <Text style={[styles.flowerPatternsNote, isDarkMode && styles.bodyTextDark]}>
+                Selected pages from the deck
+              </Text>
             </View>
             <View style={styles.flowerPatterns}>
               {flowerFeaturePatterns.map((pattern, index) => (
@@ -546,9 +678,14 @@ export default function PortfolioScreen() {
             </View>
           </View>
 
-          <View onLayout={recordSection('skills')} style={styles.section}>
-            <View style={styles.skillsHeader}>
-              <Text style={styles.skillsTitle}>Tools, methods & strengths</Text>
+          <View
+            onLayout={recordSection('skills')}
+            style={[styles.section, isDarkMode && styles.sectionDark]}
+          >
+            <View style={[styles.skillsHeader, isDarkMode && styles.skillsHeaderDark]}>
+              <Text style={[styles.skillsTitle, isDarkMode && styles.strongTextDark]}>
+                Tools, methods & strengths
+              </Text>
               <Text style={styles.skillsCount}>{skillsData.length.toString().padStart(2, '0')}</Text>
             </View>
             <View style={styles.skillsGrid}>
@@ -557,10 +694,14 @@ export default function PortfolioScreen() {
                   key={group.id}
                   style={[styles.skillGroup, { width: isMedium ? '100%' : '48.5%' }]}
                 >
-                  <Text style={styles.skillGroupTitle}>{group.id}</Text>
+                  <Text style={[styles.skillGroupTitle, isDarkMode && styles.strongTextDark]}>
+                    {group.id}
+                  </Text>
                   <View style={styles.pillRow}>
                     {group.skills.map((skill) => (
-                      <Pill key={skill}>{skill}</Pill>
+                      <Pill key={skill} dark={isDarkMode}>
+                        {skill}
+                      </Pill>
                     ))}
                   </View>
                 </View>
@@ -606,6 +747,7 @@ export default function PortfolioScreen() {
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: '#FFF9EF' },
+  pageDark: { backgroundColor: '#171722' },
   scrollContent: { flexGrow: 1 },
   nav: {
     minHeight: 84,
@@ -618,6 +760,7 @@ const styles = StyleSheet.create({
     borderBottomColor: palette.line,
     backgroundColor: '#FFF9EF',
   },
+  navDark: { backgroundColor: '#171722', borderBottomColor: '#4A4858' },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   brandMark: {
     width: 42,
@@ -630,7 +773,7 @@ const styles = StyleSheet.create({
   },
   brandInitials: { color: palette.paper, fontFamily: 'SpaceMono', fontSize: 13 },
   brandName: { color: palette.ink, fontFamily: 'SpaceMono', fontSize: 14 },
-  navLinks: { flexDirection: 'row', alignItems: 'center', gap: 26 },
+  navLinks: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   navLink: { paddingVertical: 12 },
   navLinkText: {
     color: palette.ink,
@@ -638,6 +781,31 @@ const styles = StyleSheet.create({
     fontSize: 12,
     textDecorationLine: 'underline',
   },
+  navTextDark: { color: '#F7ECF1' },
+  themeToggle: {
+    height: 38,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    paddingLeft: 4,
+    paddingRight: 10,
+    borderRadius: 20,
+    borderWidth: 1.5,
+    borderColor: '#B68DA0',
+    backgroundColor: '#4A405D',
+  },
+  themeToggleDark: { borderColor: '#D6B85E', backgroundColor: '#332F3A' },
+  themeToggleKnob: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#7D6D9B',
+  },
+  themeToggleKnobDark: { backgroundColor: '#F8D97B' },
+  themeToggleText: { color: palette.paper, fontFamily: 'SpaceMono', fontSize: 9 },
+  themeToggleTextDark: { color: '#F8D97B' },
   navCta: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -659,6 +827,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: '#F8D7E5',
   },
+  heroDark: { backgroundColor: '#242132' },
   heroCompact: { flexDirection: 'column', gap: 56, paddingTop: 58 },
   heroSkyGlow: {
     position: 'absolute',
@@ -711,6 +880,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(126,56,85,0.18)',
     transform: [{ rotate: '-1deg' }],
   },
+  heroCopyDark: { backgroundColor: '#3A2A3D', borderColor: '#6B4B60' },
   heroCopyCompact: { width: '100%', maxWidth: 760, alignSelf: 'center', paddingHorizontal: 26 },
   folderTab: {
     position: 'absolute',
@@ -722,6 +892,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 13,
     backgroundColor: '#E887AA',
   },
+  folderTabDark: { backgroundColor: '#5B3C52' },
   folderTabText: {
     color: '#74384F',
     fontFamily: 'SpaceMono',
@@ -737,6 +908,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1.1,
     textTransform: 'uppercase',
   },
+  heroMutedTextDark: { color: '#E7BFD0' },
   heroTitle: {
     color: '#572A3C',
     fontFamily: 'CooperHewittBold',
@@ -744,6 +916,7 @@ const styles = StyleSheet.create({
     lineHeight: 74,
     letterSpacing: -3,
   },
+  heroTitleDark: { color: '#FFF4F7' },
   heroTitleCompact: { fontSize: 46, lineHeight: 50, letterSpacing: -2 },
   heroTitleAccent: {
     color: '#A42957',
@@ -758,6 +931,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     lineHeight: 29,
   },
+  heroBodyDark: { color: '#E1CBD5' },
   heroActions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 24, marginTop: 34 },
   primaryButton: {
     flexDirection: 'row',
@@ -776,6 +950,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     textDecorationLine: 'underline',
   },
+  textButtonTextDark: { color: '#F7ECF1' },
   flowerButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -887,6 +1062,7 @@ const styles = StyleSheet.create({
     borderStyle: 'dashed',
     borderColor: palette.ink,
   },
+  marqueeDark: { backgroundColor: '#302C3D', borderColor: '#6A6475' },
   marqueeText: {
     color: palette.ink,
     fontFamily: 'SpaceMono',
@@ -895,6 +1071,9 @@ const styles = StyleSheet.create({
   },
   marqueeStar: { color: palette.coral, fontSize: 20 },
   section: { paddingHorizontal: '6%', paddingVertical: 110, backgroundColor: '#FFF9EF' },
+  sectionDark: { backgroundColor: '#1B1B27' },
+  bodyTextDark: { color: '#C9C5D2' },
+  strongTextDark: { color: '#FFF7FA' },
   sectionHeading: { marginBottom: 60 },
   eyebrow: {
     color: palette.coral,
@@ -994,8 +1173,10 @@ const styles = StyleSheet.create({
     transform: [{ rotate: '-1deg' }],
   },
   pillLight: { borderColor: '#D6C4DD', backgroundColor: '#F1E8F8' },
+  pillDark: { borderColor: '#595566', backgroundColor: '#2A2937' },
   pillText: { color: palette.ink, fontFamily: 'DMSansSemiBold', fontSize: 11 },
   pillTextLight: { color: palette.ink },
+  pillTextDark: { color: '#EEE8F0' },
   projectLinks: { flexDirection: 'row', gap: 22, marginTop: 20 },
   inlineLink: {
     color: palette.ink,
@@ -1011,6 +1192,7 @@ const styles = StyleSheet.create({
     borderTopColor: '#D8CFC1',
     borderStyle: 'dashed',
   },
+  flowerTalkSectionDark: { backgroundColor: '#191C28', borderTopColor: '#485269' },
   flowerTalkHero: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -1125,6 +1307,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     backgroundColor: '#FFFEF8',
   },
+  flowerThesisDark: { backgroundColor: '#252634', borderColor: '#6E83BD' },
   flowerThesisEyebrow: {
     color: '#F13B0A',
     fontFamily: 'SpaceMono',
@@ -1257,6 +1440,7 @@ const styles = StyleSheet.create({
     borderStyle: 'dashed',
     borderColor: '#CE8CA4',
   },
+  experienceSectionDark: { backgroundColor: '#2A202C', borderColor: '#694555' },
   spiralRow: {
     zIndex: 3,
     marginHorizontal: 20,
@@ -1272,6 +1456,7 @@ const styles = StyleSheet.create({
     borderColor: palette.ink,
     backgroundColor: 'transparent',
   },
+  spiralLoopDark: { borderColor: '#E9DCE3' },
   timeline: {
     paddingHorizontal: 34,
     paddingTop: 28,
@@ -1281,6 +1466,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     backgroundColor: palette.paper,
   },
+  timelineDark: { backgroundColor: '#22222E', borderColor: '#565160' },
   timelineItem: {
     flexDirection: 'row',
     gap: '6%',
@@ -1372,6 +1558,7 @@ const styles = StyleSheet.create({
     borderBottomColor: '#B7CCD9',
     borderStyle: 'dashed',
   },
+  journeyAboutSectionDark: { backgroundColor: '#1E2932', borderBottomColor: '#475B68' },
   journeyAboutLayout: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -1424,6 +1611,7 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: '#C7D4DA',
   },
+  journeyAboutStoryDark: { backgroundColor: '#232A31', borderColor: '#53616A' },
   journeyAboutStoryCompact: { paddingHorizontal: 24, paddingTop: 44, paddingBottom: 30 },
   journeyAboutTape: {
     position: 'absolute',
@@ -1487,6 +1675,7 @@ const styles = StyleSheet.create({
     borderStyle: 'dashed',
     borderBottomColor: palette.ink,
   },
+  skillsHeaderDark: { borderBottomColor: '#6A6475' },
   skillsTitle: { color: palette.ink, fontFamily: 'CooperHewittBold', fontSize: 26 },
   skillsCount: { color: palette.coral, fontFamily: 'DMSansBold', fontSize: 14 },
   skillsGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 22, marginTop: 24 },
