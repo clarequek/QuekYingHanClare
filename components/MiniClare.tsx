@@ -156,7 +156,7 @@ function MiniClare({
       <View style={fill}>
         <Layer>
           <Path
-            d="M 19.5 31 Q 18 47 27 52 L 53 52 Q 62 47 60.5 31 Q 59 10 40 10 Q 21 10 19.5 31 Z"
+            d="M 21 31 Q 19.5 47 28 52 L 52 52 Q 60.5 47 59 31 Q 57.5 10.5 40 10.5 Q 22.5 10.5 21 31 Z"
             fill="url(#mc-hair)"
             transform="rotate(-7 40 40)"
           />
@@ -214,15 +214,9 @@ function MiniClare({
 
           {/* Head, tilted a little */}
           <G transform="rotate(-7 40 40)">
-            {/* Ears */}
-            <Ellipse cx={21.6} cy={36.5} rx={2.8} ry={3.4} fill="url(#mc-skin)" />
-            <Ellipse cx={58.4} cy={36.5} rx={2.8} ry={3.4} fill="url(#mc-skin)" />
-            <Ellipse cx={21.9} cy={36.6} rx={1.2} ry={1.8} fill="#E4A98D" opacity={0.6} />
-            <Ellipse cx={58.1} cy={36.6} rx={1.2} ry={1.8} fill="#E4A98D" opacity={0.6} />
-
             {/* Face */}
             <Path
-              d="M 40 12 C 53 12 59 21 59 31.5 C 59 42.5 51.5 49 40 49 C 28.5 49 21 42.5 21 31.5 C 21 21 27 12 40 12 Z"
+              d="M 40 12.5 C 52 12.5 57.5 21 57.5 31 C 57.5 38.5 53 44.2 46.8 47.4 Q 42.6 49.6 40 49.6 Q 37.4 49.6 33.2 47.4 C 27 44.2 22.5 38.5 22.5 31 C 22.5 21 28 12.5 40 12.5 Z"
               fill="url(#mc-skin)"
             />
 
@@ -234,25 +228,25 @@ function MiniClare({
             />
 
             {/* Toy-like face: wide-set glossy eyes, tiny nose, small mouth */}
-            <Ellipse cx={33.2} cy={35.3} rx={2.25} ry={2.75} fill="#1C1311" />
-            <Ellipse cx={46.8} cy={35.3} rx={2.25} ry={2.75} fill="#1C1311" />
-            <Circle cx={33.9} cy={34.2} r={0.9} fill="#FFFFFF" />
-            <Circle cx={47.5} cy={34.2} r={0.9} fill="#FFFFFF" />
-            <Circle cx={32.6} cy={36.5} r={0.4} fill="#FFFFFF" opacity={0.8} />
-            <Circle cx={46.2} cy={36.5} r={0.4} fill="#FFFFFF" opacity={0.8} />
+            <Ellipse cx={33.6} cy={35.1} rx={2.1} ry={2.6} fill="#1C1311" />
+            <Ellipse cx={46.4} cy={35.1} rx={2.1} ry={2.6} fill="#1C1311" />
+            <Circle cx={34.3} cy={34} r={0.85} fill="#FFFFFF" />
+            <Circle cx={47.1} cy={34} r={0.85} fill="#FFFFFF" />
+            <Circle cx={33} cy={36.3} r={0.38} fill="#FFFFFF" opacity={0.8} />
+            <Circle cx={45.8} cy={36.3} r={0.38} fill="#FFFFFF" opacity={0.8} />
             <Ellipse cx={40.1} cy={39.9} rx={1.1} ry={1.4} fill="#E7AD91" opacity={0.65} />
             <Ellipse cx={39.8} cy={39.4} rx={0.5} ry={0.6} fill="#FFF3EA" opacity={0.9} />
-            <Path d="M 38.9 43.1 Q 40.1 43.9 41.3 43.1" stroke="#C46F74" strokeWidth={1.1} fill="none" strokeLinecap="round" />
-            <Ellipse cx={29.4} cy={40.6} rx={4.3} ry={2.9} fill="url(#mc-blush)" />
-            <Ellipse cx={50.6} cy={40.6} rx={4.3} ry={2.9} fill="url(#mc-blush)" />
+            <Path d="M 38.9 43.4 Q 40.1 44.2 41.3 43.4" stroke="#C46F74" strokeWidth={1.1} fill="none" strokeLinecap="round" />
+            <Ellipse cx={30.2} cy={40.4} rx={3.6} ry={2.5} fill="url(#mc-blush)" />
+            <Ellipse cx={49.8} cy={40.4} rx={3.6} ry={2.5} fill="url(#mc-blush)" />
 
             {/* Hair: centre part with curtain bangs */}
             <Path
-              d="M 20.5 37 Q 18 13.5 40 11.5 Q 62 13.5 59.5 37 Q 56.5 30 51 27.2 Q 44.5 25 40.5 19.5 Q 36 25 29 27.2 Q 23.5 30 20.5 37 Z"
+              d="M 21.6 37 Q 19.5 14 40 12 Q 60.5 14 58.4 37 Q 56 30 51 27.2 Q 44.5 25 40.5 19.5 Q 36 25 29 27.2 Q 24 30 21.6 37 Z"
               fill="url(#mc-hair)"
             />
-            <Path d="M 21.5 32 Q 19.5 39 22 46" stroke="#2A1C19" strokeWidth={1.7} fill="none" strokeLinecap="round" />
-            <Path d="M 58.5 32 Q 60.5 39 58 46" stroke="#2A1C19" strokeWidth={1.7} fill="none" strokeLinecap="round" />
+            <Path d="M 22.4 32 Q 20.8 39 23 46" stroke="#2A1C19" strokeWidth={1.7} fill="none" strokeLinecap="round" />
+            <Path d="M 57.6 32 Q 59.2 39 57 46" stroke="#2A1C19" strokeWidth={1.7} fill="none" strokeLinecap="round" />
             {/* Glossy sheen */}
             <Path d="M 27 18.5 Q 33 14.5 39 14.2" stroke="#FFFFFF" strokeWidth={1.6} fill="none" strokeLinecap="round" opacity={0.28} />
             <Path d="M 43 14.5 Q 50 15.5 54 19.5" stroke="#FFFFFF" strokeWidth={1.2} fill="none" strokeLinecap="round" opacity={0.2} />
@@ -311,7 +305,7 @@ function MiniClare({
           <Arm d="M 51 57 Q 55 66 47 73" />
 
           {/* Lavender bouquet with white paper and a gold ribbon */}
-          <G>
+          <G transform="translate(0 2.5)">
             <Path d="M 31 59 L 58 55 L 47 86 Z" fill="url(#mc-paper)" {...edge} />
             <Path d="M 34 61 L 55 58 L 47 84 Z" fill="url(#mc-wrap)" />
             <Path
