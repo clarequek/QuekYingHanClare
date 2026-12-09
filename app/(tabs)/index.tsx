@@ -249,7 +249,7 @@ export default function PortfolioScreen() {
             <SectionHeading
               eyebrow="Selected work"
               title="Projects with purpose."
-              introduction="A mix of product, analytics, and interface work—each shaped by curiosity and a desire to make things easier to use."
+              introduction="Here's a mix of school and personal projects I've worked on!"
             />
 
             <View style={styles.projectGrid}>
