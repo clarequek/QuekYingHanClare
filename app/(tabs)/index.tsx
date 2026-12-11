@@ -15,6 +15,7 @@ import {
 } from 'react-native';
 import Svg, { Circle, Defs, Pattern, Rect } from 'react-native-svg';
 import { Asset } from 'expo-asset';
+import { Link } from 'expo-router';
 
 import experienceData from '../../api/experienceAPI';
 import CozyRoomScene, { ROOM, ROOM_WALL } from '../../components/CozyRoomScene';
@@ -22,6 +23,7 @@ import MiniClare, { MINI_CLARE_RATIO } from '../../components/MiniClare';
 import PhotoCarousel from '../../components/PhotoCarousel';
 import projectsData from '../../api/projectsAPI';
 import skillsData from '../../api/skillsAPI';
+import thoughts from '../../constants/thoughts';
 
 const palette = {
   ink: '#31304A',
@@ -42,36 +44,9 @@ const navigation = [
   ['About', 'about'],
   ['Experience', 'experience'],
   ['Projects', 'projects'],
-  ['Thoughts', 'flowers'],
+  ['Thoughts', 'thoughts'],
   ['Skills', 'skills'],
   ['Contact', 'contact'],
-] as const;
-
-const flowerFeaturePatterns = [
-  {
-    title: 'Gesture features',
-    description: 'Small, personal touches that turn a routine action into a message.',
-    image: require('../../assets/images/flowers-product-talk/gesture-features.jpg'),
-    color: '#DCE8FF',
-  },
-  {
-    title: 'Streaks & surprise',
-    description: 'Rituals, rewards, and unexpected moments that feel like a gift.',
-    image: require('../../assets/images/flowers-product-talk/streaks-and-surprise.jpg'),
-    color: '#FFF0A8',
-  },
-  {
-    title: 'Disappearing features',
-    description: 'Brief experiences whose scarcity makes the moment feel more meaningful.',
-    image: require('../../assets/images/flowers-product-talk/disappearing-features.jpg'),
-    color: '#FAD4DF',
-  },
-  {
-    title: 'When delight is worth building',
-    description: 'A practical hierarchy: make it work beautifully before adding the memorable peak.',
-    image: require('../../assets/images/flowers-product-talk/worth-building.jpg'),
-    color: '#DDECCB',
-  },
 ] as const;
 
 const portraitSource = require('../../assets/images/clare-portrait.jpg');
@@ -232,6 +207,16 @@ export default function PortfolioScreen() {
       animated: true,
     });
   };
+
+  // Coming back from a thought page ("/#thoughts"): jump to that section once it is laid out.
+  const handledHash = useRef(false);
+  useEffect(() => {
+    if (handledHash.current || Platform.OS !== 'web' || typeof window === 'undefined') return;
+    const target = window.location.hash.replace('#', '');
+    if (!target || sectionPositions[target] === undefined) return;
+    handledHash.current = true;
+    scrollRef.current?.scrollTo({ y: Math.max(sectionPositions[target] - 24, 0), animated: false });
+  }, [sectionPositions]);
 
   const openLink = (url: string) => {
     Linking.openURL(url).catch(() => undefined);
@@ -807,122 +792,79 @@ export default function PortfolioScreen() {
           </View>
 
           <View
-            onLayout={recordSection('flowers')}
+            onLayout={recordSection('thoughts')}
             style={[
               styles.section,
-              styles.flowerTalkSection,
-              isDarkMode && styles.flowerTalkSectionDark,
+              styles.thoughtsSection,
+              isDarkMode && styles.thoughtsSectionDark,
             ]}
           >
             <SectionHeading
-              eyebrow="Product delighters"
-              title="What can products learn from flowers?"
-              introduction={`I came across an Instagram post asking why people keep buying flowers when they're, well, useless. It got me thinking about product management. The nice-to-haves, the features that aren't functional, are always the first to be deprioritised. But what if they matter more than we think? Could the little things that don't "do" anything still have a big impact on how users feel?`}
+              eyebrow="Thoughts"
+              title="Ideas I couldn't stop thinking about..."
+              introduction="Product ideas, talks and little experiments. Tap one to read the whole thing."
               dark={isDarkMode}
             />
 
-            <View style={[styles.flowerTalkHero, isCompact && styles.flowerTalkHeroCompact]}>
-              <View
-                style={[
-                  styles.flowerTalkCopy,
-                  { width: isMedium ? '100%' : '43%' },
-                ]}
-              >
-                <View style={styles.flowerTalkLabel}>
-                  <Ionicons name="flower-outline" size={16} color="#F13B0A" />
-                  <Text style={styles.flowerTalkLabelText}>Independent product talk</Text>
-                </View>
-                <Text style={[styles.flowerTalkTitle, isCompact && styles.flowerTalkTitleCompact]}>
-                  Flowers are a{'\n'}terrible gift.
-                </Text>
-                <Text style={styles.flowerTalkBody}>
-                  They are expensive, temporary, and require work—yet people keep buying them. I
-                  used that contradiction to explore product “delighters”: features people may
-                  never request or miss, but will remember.
-                </Text>
-                <View style={styles.flowerTalkPills}>
-                  <View style={styles.flowerTalkPill}>
-                    <Text style={styles.flowerTalkPillText}>Product thinking</Text>
-                  </View>
-                  <View style={styles.flowerTalkPill}>
-                    <Text style={styles.flowerTalkPillText}>Behavioural research</Text>
-                  </View>
-                  <View style={styles.flowerTalkPill}>
-                    <Text style={styles.flowerTalkPillText}>Storytelling</Text>
-                  </View>
-                </View>
-              </View>
-
-              <View
-                style={[
-                  styles.flowerTalkCoverFrame,
-                  { width: isMedium ? '100%' : '50%' },
-                ]}
-              >
-                <View style={styles.flowerTalkTape} />
-                <View style={styles.flowerTalkCoverViewport}>
-                  <Image
-                    source={require('../../assets/images/flowers-product-talk/cover.jpg')}
-                    style={styles.flowerTalkCover}
-                    resizeMode="contain"
-                  />
-                </View>
-                <Text style={styles.flowerTalkCaption}>A presentation in 19 slides</Text>
-              </View>
-            </View>
-
-            <View style={[styles.flowerThesis, isDarkMode && styles.flowerThesisDark]}>
-              <Text style={styles.flowerThesisEyebrow}>The central idea</Text>
-              <Text style={[styles.flowerThesisQuote, isDarkMode && styles.strongTextDark]}>
-                “A flower feature isn’t useful in a practical sense, but people love it.”
-              </Text>
-              <Text style={[styles.flowerThesisBody, isDarkMode && styles.bodyTextDark]}>
-                Like a bouquet, a thoughtful feature can create emotion beyond utility. These
-                moments are unexpected, deeply human, and disproportionately memorable.
-              </Text>
-            </View>
-
-            <View style={styles.flowerPatternsHeader}>
-              <Text style={[styles.flowerPatternsTitle, isDarkMode && styles.strongTextDark]}>
-                Inside the presentation
-              </Text>
-              <Text style={[styles.flowerPatternsNote, isDarkMode && styles.bodyTextDark]}>
-                Selected pages from the deck
-              </Text>
-            </View>
-            <View style={styles.flowerPatterns}>
-              {flowerFeaturePatterns.map((pattern, index) => (
+            <View style={styles.thoughtGrid}>
+              {thoughts.map((thought, index) => (
                 <View
-                  key={pattern.title}
+                  key={thought.slug}
                   style={[
-                    styles.flowerPatternCard,
-                    { backgroundColor: pattern.color, width: isMedium ? '100%' : '48.5%' },
+                    styles.thoughtCardSlot,
+                    { width: isMedium ? '100%' : '48.5%' },
+                    !isMedium && (index % 2 === 0 ? styles.tiltLeft : styles.tiltRight),
                   ]}
                 >
-                  <View style={styles.flowerPatternImageFrame}>
-                    <Image
-                      source={pattern.image}
-                      style={styles.flowerPatternImage}
-                      resizeMode="contain"
-                    />
-                  </View>
-                  <Text style={styles.flowerPatternNumber}>0{index + 1}</Text>
-                  <Text style={styles.flowerPatternTitle}>{pattern.title}</Text>
-                  <Text style={styles.flowerPatternDescription}>{pattern.description}</Text>
+                  <Link href={`/thoughts/${thought.slug}`} asChild>
+                    <Pressable
+                      accessibilityRole="link"
+                      accessibilityLabel={`Read: ${thought.title}`}
+                      // Link passes this style straight through, so it must be one flat object.
+                      style={StyleSheet.flatten([
+                        styles.thoughtCard,
+                        isDarkMode && styles.thoughtCardDark,
+                      ])}
+                    >
+                      <View style={[styles.thoughtCoverWrap, { backgroundColor: thought.tint }]}>
+                        <View style={[styles.cardTape, index % 2 === 1 && styles.cardTapeAlt]} />
+                        <Image
+                          source={thought.cover}
+                          style={styles.thoughtCover}
+                          resizeMode="contain"
+                        />
+                      </View>
+                      <View style={styles.thoughtContent}>
+                        <View style={styles.thoughtMeta}>
+                          <Text style={[styles.thoughtKind, { color: thought.accent }]}>
+                            {thought.kind}
+                          </Text>
+                          <Text style={styles.thoughtDate}>{thought.date}</Text>
+                        </View>
+                        <Text style={[styles.thoughtTitle, isDarkMode && styles.strongTextDark]}>
+                          {thought.title}
+                        </Text>
+                        <Text style={[styles.thoughtSummary, isDarkMode && styles.bodyTextDark]}>
+                          {thought.summary}
+                        </Text>
+                        <View style={styles.thoughtFooter}>
+                          <View style={styles.pillRow}>
+                            {thought.tags.map((tag) => (
+                              <Pill key={tag} dark={isDarkMode}>
+                                {tag}
+                              </Pill>
+                            ))}
+                          </View>
+                          <View style={[styles.thoughtRead, { backgroundColor: thought.accent }]}>
+                            <Text style={styles.thoughtReadText}>Read</Text>
+                            <Ionicons name="arrow-forward" size={16} color={palette.paper} />
+                          </View>
+                        </View>
+                      </View>
+                    </Pressable>
+                  </Link>
                 </View>
               ))}
-            </View>
-
-            <View style={styles.flowerTakeaway}>
-              <Text style={styles.flowerTakeawayEyebrow}>My takeaway</Text>
-              <Text style={styles.flowerTakeawayTitle}>
-                Delight should be a milestone, not the foundation.
-              </Text>
-              <Text style={styles.flowerTakeawayBody}>
-                First make it functional, reliable, usable, and pleasurable. Then add a peak—or an
-                ending—that users will remember. Measure whether it earns retention or shares, and
-                retire it when it stops blooming.
-              </Text>
             </View>
           </View>
 
@@ -1507,253 +1449,79 @@ const styles = StyleSheet.create({
   },
   tiltLeft: { transform: [{ rotate: '-1.2deg' }] },
   tiltRight: { transform: [{ rotate: '1.2deg' }] },
-  flowerTalkSection: {
+  thoughtsSection: {
     backgroundColor: '#F7F2E9',
     borderTopWidth: 2,
     borderTopColor: '#D8CFC1',
     borderStyle: 'dashed',
   },
-  flowerTalkSectionDark: { backgroundColor: '#191C28', borderTopColor: '#485269' },
-  flowerTalkHero: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 42,
-    padding: 40,
-    borderRadius: 6,
-    backgroundColor: '#174FBA',
-  },
-  flowerTalkHeroCompact: { padding: 22 },
-  flowerTalkCopy: { minWidth: 0 },
-  flowerTalkLabel: {
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 4,
-    backgroundColor: '#FFFEF8',
-    transform: [{ rotate: '-1deg' }],
-  },
-  flowerTalkLabelText: {
-    color: '#174FBA',
-    fontFamily: 'SpaceMono',
-    fontSize: 10,
-    letterSpacing: 0.6,
-    textTransform: 'uppercase',
-  },
-  flowerTalkTitle: {
-    marginTop: 28,
-    color: '#FFFEF8',
-    fontFamily: 'ArchivoBlack',
-    fontSize: 46,
-    lineHeight: 50,
-    letterSpacing: -2,
-    textTransform: 'uppercase',
-  },
-  flowerTalkTitleCompact: { fontSize: 39, lineHeight: 43 },
-  flowerTalkBody: {
-    maxWidth: 610,
-    marginTop: 22,
-    color: '#E7ECFA',
-    fontFamily: 'DMSans',
-    fontSize: 17,
-    lineHeight: 27,
-  },
-  flowerTalkPills: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 28 },
-  flowerTalkPill: {
-    paddingHorizontal: 11,
-    paddingVertical: 7,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.55)',
-    borderRadius: 20,
-  },
-  flowerTalkPillText: { color: '#FFFEF8', fontFamily: 'DMSansSemiBold', fontSize: 11 },
-  flowerTalkCoverFrame: {
-    padding: 12,
-    paddingBottom: 42,
-    borderRadius: 3,
-    backgroundColor: '#FFFEF8',
-    transform: [{ rotate: '2deg' }],
-    overflow: 'visible',
-  },
-  flowerTalkCoverViewport: {
-    width: '100%',
-    aspectRatio: 16 / 9,
-    position: 'relative',
-    overflow: 'hidden',
-    backgroundColor: '#FFFEF8',
-  },
-  flowerTalkCover: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-    borderRadius: 2,
-    backgroundColor: '#FFFEF8',
-  },
-  flowerTalkTape: {
-    position: 'absolute',
-    zIndex: 2,
-    top: -10,
-    left: '37%',
-    width: 110,
-    height: 28,
-    backgroundColor: 'rgba(255,222,131,0.9)',
-    transform: [{ rotate: '-4deg' }],
-  },
-  flowerTalkCaption: {
-    position: 'absolute',
-    left: 16,
-    bottom: 13,
-    color: palette.ink,
-    fontFamily: 'SpaceMono',
-    fontSize: 10,
-  },
-  flowerThesis: {
-    marginTop: 64,
-    maxWidth: 920,
-    width: '100%',
-    alignSelf: 'center',
-    paddingHorizontal: 42,
-    paddingVertical: 38,
-    borderWidth: 2,
-    borderStyle: 'dashed',
-    borderColor: '#174FBA',
-    borderRadius: 5,
-    backgroundColor: '#FFFEF8',
-  },
-  flowerThesisDark: { backgroundColor: '#252634', borderColor: '#6E83BD' },
-  flowerThesisEyebrow: {
-    color: '#F13B0A',
-    fontFamily: 'SpaceMono',
-    fontSize: 11,
-    letterSpacing: 1.6,
-    textTransform: 'uppercase',
-  },
-  flowerThesisQuote: {
-    marginTop: 18,
-    color: palette.ink,
-    fontFamily: 'CooperHewittBold',
-    fontSize: 30,
-    lineHeight: 38,
-  },
-  flowerThesisBody: {
-    marginTop: 18,
-    color: palette.muted,
-    fontFamily: 'DMSans',
-    fontSize: 15,
-    lineHeight: 24,
-  },
-  flowerPatternsHeader: {
-    marginTop: 72,
-    marginBottom: 28,
-    paddingBottom: 18,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'flex-end',
-    justifyContent: 'space-between',
-    gap: 14,
-    borderBottomWidth: 2,
-    borderBottomColor: palette.ink,
-    borderStyle: 'dashed',
-  },
-  flowerPatternsTitle: {
-    color: palette.ink,
-    fontFamily: 'CooperHewittBold',
-    fontSize: 28,
-  },
-  flowerPatternsNote: { color: palette.muted, fontFamily: 'SpaceMono', fontSize: 10 },
-  flowerPatterns: {
+  thoughtsSectionDark: { backgroundColor: '#191C28', borderTopColor: '#485269' },
+  thoughtGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    gap: 24,
+    gap: 28,
   },
-  flowerPatternCard: {
-    minWidth: 0,
-    padding: 14,
-    paddingBottom: 26,
-    borderWidth: 1.5,
-    borderColor: '#B9AF9F',
-    borderRadius: 5,
-  },
-  flowerPatternImageFrame: {
+  thoughtCardSlot: { minWidth: 0 },
+  thoughtCard: {
     width: '100%',
-    aspectRatio: 16 / 9,
-    position: 'relative',
-    backgroundColor: '#FFFEF8',
-    borderRadius: 2,
     overflow: 'hidden',
-  },
-  flowerPatternImage: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-    borderRadius: 1,
-    backgroundColor: '#FFFEF8',
-  },
-  flowerPatternNumber: {
-    marginTop: 20,
-    color: '#F13B0A',
-    fontFamily: 'SpaceMono',
-    fontSize: 11,
-  },
-  flowerPatternTitle: {
-    marginTop: 8,
-    color: palette.ink,
-    fontFamily: 'CooperHewittBold',
-    fontSize: 24,
-  },
-  flowerPatternDescription: {
-    marginTop: 8,
-    color: palette.muted,
-    fontFamily: 'DMSans',
-    fontSize: 14,
-    lineHeight: 21,
-  },
-  flowerTakeaway: {
-    marginTop: 72,
-    maxWidth: 920,
-    width: '100%',
-    alignSelf: 'center',
-    paddingHorizontal: 42,
-    paddingVertical: 38,
     borderRadius: 6,
-    backgroundColor: '#FFF0A8',
-    transform: [{ rotate: '-0.4deg' }],
+    borderWidth: 1.5,
+    borderColor: '#D8CFC1',
+    backgroundColor: palette.paper,
   },
-  flowerTakeawayEyebrow: {
-    color: '#174FBA',
+  thoughtCardDark: { backgroundColor: '#242433', borderColor: '#454459' },
+  thoughtCoverWrap: {
+    position: 'relative',
+    width: '100%',
+    height: 300,
+    paddingHorizontal: 24,
+    paddingTop: 28,
+    paddingBottom: 18,
+  },
+  thoughtCover: { width: '100%', height: '100%' },
+  thoughtContent: { padding: 24, paddingTop: 22 },
+  thoughtMeta: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  thoughtKind: {
     fontFamily: 'SpaceMono',
     fontSize: 11,
-    letterSpacing: 1.5,
+    letterSpacing: 1.4,
     textTransform: 'uppercase',
   },
-  flowerTakeawayTitle: {
-    marginTop: 16,
+  thoughtDate: { color: palette.muted, fontFamily: 'SpaceMono', fontSize: 11 },
+  thoughtTitle: {
+    marginTop: 12,
     color: palette.ink,
     fontFamily: 'CooperHewittBold',
-    fontSize: 32,
-    lineHeight: 39,
+    fontSize: 27,
+    lineHeight: 32,
   },
-  flowerTakeawayBody: {
-    marginTop: 16,
+  thoughtSummary: {
+    marginTop: 10,
     color: palette.muted,
     fontFamily: 'DMSans',
     fontSize: 15,
-    lineHeight: 24,
+    lineHeight: 23,
   },
+  thoughtFooter: {
+    marginTop: 20,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 14,
+  },
+  thoughtRead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 30,
+  },
+  thoughtReadText: { color: palette.paper, fontFamily: 'DMSansBold', fontSize: 14 },
   darkSection: {
     backgroundColor: '#F7CADB',
     borderTopWidth: 2,
