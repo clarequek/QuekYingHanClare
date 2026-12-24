@@ -8,6 +8,9 @@ const experienceData = [
     company: 'Monee · ShopeePay Wallet Services',
     period: 'Aug – Dec 2026',
     reflectionTitle: 'Learning how a big company really runs.',
+    // Shown on phones in place of the full reflections, with a 'Read more' toggle.
+    summary:
+      'My first big MNC and my fastest-paced internship. I learned how many teams it takes to ship one feature, and how clear processes and good PRDs keep everyone moving.',
     reflections: [
       'Monee was my first time inside a large MNC, and the fastest-paced of all my internships. I learned how many teams it takes to ship one feature, and how clearly each team owns its part.',
       "The biggest lesson was structure. Every launch followed the same path: clarify requirements, write the PRD, review it, build, UAT, live testing, rollout. Clear SOPs meant I always knew what came next. My PRD writing and stakeholder management with engineers and designers improved a lot, and that's my biggest takeaway from the internship.",
@@ -38,6 +41,8 @@ const experienceData = [
     company: 'Under Armour',
     period: 'Jan – Jun 2026',
     reflectionTitle: 'Learning the business side of product.',
+    summary:
+      'I turned retail planners’ pain points into requirements for a machine learning forecasting tool, and wrote my first PRDs, learning to think past the happy flow.',
     reflections: [
       'At Under Armour I moved closer to the business. I spoke with commercial and retail stakeholders, collected their planning pain points, and turned them into requirements for a machine learning forecasting tool for campaign planners.',
       'This is where I wrote my first PRDs. Writing for engineers taught me to present information more clearly and in a more structured way. It also taught me to think through edge cases instead of only the happy flow, because real users rarely follow the happy flow.',
@@ -76,6 +81,8 @@ const experienceData = [
     company: 'Coffee Meets Bagel',
     period: 'Feb – Dec 2025',
     reflectionTitle: 'Where I learned how to be a product person.',
+    summary:
+      'My longest internship, and where I grew the most. I learned to start with the question before the data, helped lift chat engagement 15%, taught myself machine learning, and ran localisation across three markets.',
     reflections: [
       'CMB was my longest internship, and where I grew the most. The first thing it taught me was to use data with purpose. I started out pulling numbers without really asking what I was trying to learn, until I realised the value is in the question you ask before you query. Asking better questions led me to ghosting as a core engagement problem, and chat engagement rose 15% after we launched a fix. Talking to users taught me the same lesson. How you phrase a question decides what you learn, so I got deliberate about my wording, and the insights got much richer.',
       "When simple linear regression wasn't giving me results I was happy with, I taught myself machine learning to push further. It was also my first time building AI features, including writing golden prompts, and later I used LLMs to build an internal tool that boosted productivity for CRM campaigns.",

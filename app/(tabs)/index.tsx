@@ -155,6 +155,11 @@ export default function PortfolioScreen() {
   const [timeGreeting, setTimeGreeting] = useState(getTimeGreeting);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // Phones get shorter copy; these track which 'Read more' blocks are open.
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const toggleExpanded = (key: string) =>
+    setExpanded((current) => ({ ...current, [key]: !current[key] }));
+  const showFull = (key: string) => !isCompact || expanded[key];
   const [contentHeight, setContentHeight] = useState(height);
 
   const [walkingLeft, setWalkingLeft] = useState(false);
@@ -543,53 +548,82 @@ export default function PortfolioScreen() {
                 ]}
               >
                 <View style={styles.journeyAboutTape} />
-                <Text
-                  style={[
-                    styles.journeyAboutParagraph,
-                    isDarkMode && styles.bodyTextDark,
-                  ]}
-                >
-                  I've always been full of ideas. Give me one and I'll want to build a prototype by
-                  the weekend. One of mine was a dating app that matched people by MBTI, and I was
-                  very proud of it, until I learned that making something cool and making something
-                  people want are two different things.
-                </Text>
-                <Text
-                  style={[
-                    styles.journeyAboutParagraph,
-                    isDarkMode && styles.bodyTextDark,
-                  ]}
-                >
-                  I've been humbled a lot since then. I once pitched Instagram-style Stories for a
-                  dating app, and users politely told me they'd never share that with strangers. I
-                  stayed up several nights fixing bugs on a team project because I thought it'd be
-                  faster to do it alone, and my teammates told me, fairly, that it felt like I
-                  didn't trust them. I tested whether MBTI could predict good matches, and the data
-                  said no.
-                </Text>
-                <Text
-                  style={[
-                    styles.journeyAboutParagraph,
-                    isDarkMode && styles.bodyTextDark,
-                  ]}
-                >
-                  Every one of those moments made me better at this. I now love it when users prove
-                  me wrong, because it's the fastest way to find out what people need. I've learned
-                  to trust my team and fix the process instead of just working harder. And I've
-                  learned to keep digging when the obvious answer isn't good enough, which is how I
-                  ended up teaching myself machine learning.
-                </Text>
-                <Text
-                  style={[
-                    styles.journeyAboutParagraph,
-                    styles.journeyAboutLastParagraph,
-                    isDarkMode && styles.strongTextDark,
-                  ]}
-                >
-                  That's what this corner of the internet is: my ideas, my projects, the internships
-                  where I figured things out (sometimes the hard way), and the occasional flower
-                  arrangement. Take a look around.
-                </Text>
+                {showFull('about') ? (
+                  <>
+                    <Text
+                      style={[
+                        styles.journeyAboutParagraph,
+                        isDarkMode && styles.bodyTextDark,
+                      ]}
+                    >
+                      I've always been full of ideas. Give me one and I'll want to build a prototype by
+                      the weekend. One of mine was a dating app that matched people by MBTI, and I was
+                      very proud of it, until I learned that making something cool and making something
+                      people want are two different things.
+                    </Text>
+                    <Text
+                      style={[
+                        styles.journeyAboutParagraph,
+                        isDarkMode && styles.bodyTextDark,
+                      ]}
+                    >
+                      I've been humbled a lot since then. I once pitched Instagram-style Stories for a
+                      dating app, and users politely told me they'd never share that with strangers. I
+                      stayed up several nights fixing bugs on a team project because I thought it'd be
+                      faster to do it alone, and my teammates told me, fairly, that it felt like I
+                      didn't trust them. I tested whether MBTI could predict good matches, and the data
+                      said no.
+                    </Text>
+                    <Text
+                      style={[
+                        styles.journeyAboutParagraph,
+                        isDarkMode && styles.bodyTextDark,
+                      ]}
+                    >
+                      Every one of those moments made me better at this. I now love it when users prove
+                      me wrong, because it's the fastest way to find out what people need. I've learned
+                      to trust my team and fix the process instead of just working harder. And I've
+                      learned to keep digging when the obvious answer isn't good enough, which is how I
+                      ended up teaching myself machine learning.
+                    </Text>
+                    <Text
+                      style={[
+                        styles.journeyAboutParagraph,
+                        styles.journeyAboutLastParagraph,
+                        isDarkMode && styles.strongTextDark,
+                      ]}
+                    >
+                      That's what this corner of the internet is: my ideas, my projects, the internships
+                      where I figured things out (sometimes the hard way), and the occasional flower
+                      arrangement. Take a look around.
+                    </Text>
+                  </>
+                ) : (
+                  <>
+                    <Text style={[styles.journeyAboutParagraph, isDarkMode && styles.bodyTextDark]}>
+                      I've always been full of ideas, but I learned the hard way that making
+                      something cool and making something people want are two different things.
+                    </Text>
+                    <Text
+                      style={[
+                        styles.journeyAboutParagraph,
+                        styles.journeyAboutLastParagraph,
+                        isDarkMode && styles.strongTextDark,
+                      ]}
+                    >
+                      Users, teammates and data have all proved me wrong, and each time it made me
+                      better at this. This corner of the internet is my ideas, projects and
+                      internships. Take a look around.
+                    </Text>
+                  </>
+                )}
+                {isCompact ? (
+                  <ReadMore
+                    open={!!expanded.about}
+                    onPress={() => toggleExpanded('about')}
+                    label="Read my full story"
+                  />
+                ) : null}
               </View>
             </View>
           </View>
@@ -605,7 +639,11 @@ export default function PortfolioScreen() {
             <SectionHeading
               eyebrow="Experience"
               title="Something beyond my resume..."
-              introduction={`I'm a huge believer in "if you never try, you'll never know", so I put myself through multiple product management internships. Here's what each one taught me.`}
+              introduction={
+                isCompact
+                  ? `"If you never try, you'll never know." Here's what each internship taught me.`
+                  : `I'm a huge believer in "if you never try, you'll never know", so I put myself through multiple product management internships. Here's what each one taught me.`
+              }
               dark={isDarkMode}
             />
 
@@ -654,7 +692,10 @@ export default function PortfolioScreen() {
                           <Text style={styles.reflectionTitle}>{experience.reflectionTitle}</Text>
                         </View>
                         <View style={styles.reflectionParagraphs}>
-                          {experience.reflections.map((reflection, reflectionIndex) => (
+                          {(showFull(`exp-${experience.id}`)
+                            ? experience.reflections
+                            : [experience.summary]
+                          ).map((reflection, reflectionIndex) => (
                             <Text
                               key={reflectionIndex}
                               style={[
@@ -666,6 +707,12 @@ export default function PortfolioScreen() {
                             </Text>
                           ))}
                         </View>
+                        {isCompact ? (
+                          <ReadMore
+                            open={!!expanded[`exp-${experience.id}`]}
+                            onPress={() => toggleExpanded(`exp-${experience.id}`)}
+                          />
+                        ) : null}
                         {experience.caseStudyUrl && experience.caseStudyLabel ? (
                           <Pressable
                             onPress={() => openLink(experience.caseStudyUrl)}
@@ -817,7 +864,11 @@ export default function PortfolioScreen() {
             <SectionHeading
               eyebrow="Product delighters"
               title="What can products learn from flowers?"
-              introduction={`I came across an Instagram post asking why people keep buying flowers when they're, well, useless. It got me thinking about product management. The nice-to-haves, the features that aren't functional, are always the first to be deprioritised. But what if they matter more than we think? Could the little things that don't "do" anything still have a big impact on how users feel?`}
+              introduction={
+                isCompact
+                  ? `Why do people keep buying flowers when they're, well, useless? It made me wonder if the features that don't "do" anything matter more than we think.`
+                  : `I came across an Instagram post asking why people keep buying flowers when they're, well, useless. It got me thinking about product management. The nice-to-haves, the features that aren't functional, are always the first to be deprioritised. But what if they matter more than we think? Could the little things that don't "do" anything still have a big impact on how users feel?`
+              }
               dark={isDarkMode}
             />
 
@@ -1017,6 +1068,28 @@ export default function PortfolioScreen() {
   );
 }
 
+function ReadMore({
+  open,
+  onPress,
+  label = 'Read more',
+}: {
+  open: boolean;
+  onPress: () => void;
+  label?: string;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ expanded: open }}
+      onPress={onPress}
+      style={styles.readMore}
+    >
+      <Text style={styles.readMoreText}>{open ? 'Show less' : label}</Text>
+      <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={15} color={palette.cherry} />
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: '#FFF9EF' },
   pageDark: { backgroundColor: '#171722' },
@@ -1064,6 +1137,20 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF9EF',
   },
   navDark: { backgroundColor: '#171722', borderBottomColor: '#4A4858' },
+  readMore: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 10,
+    paddingVertical: 6,
+  },
+  readMoreText: {
+    color: palette.cherry,
+    fontFamily: 'DMSansBold',
+    fontSize: 14,
+    textDecorationLine: 'underline',
+  },
   navCompact: { minHeight: 68, paddingHorizontal: 16, zIndex: 20 },
   menuButton: {
     width: 42,
