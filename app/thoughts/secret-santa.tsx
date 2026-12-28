@@ -17,6 +17,8 @@ const orange = "#EE4D2D";
 
 const FIGMA_URL =
   "https://www.figma.com/design/tVt5gwaRjFVOUHKVSAvUrl/Secret-Santa-x-Shopee";
+const PRD_URL =
+  "https://docs.google.com/document/d/1zzvMjyPQpa2ZgnxbY7CIE1qUoCqM0xt8jUF94T2VahM/edit?tab=t.0";
 
 const steps = [
   {
@@ -106,13 +108,30 @@ export default function SecretSantaThought() {
               </View>
             ))}
           </View>
-          <Pressable
-            onPress={() => Linking.openURL(FIGMA_URL).catch(() => undefined)}
-            style={styles.primaryButton}
-          >
-            <Text style={styles.primaryButtonText}>See the Figma file</Text>
-            <Ionicons name="arrow-up-outline" size={17} color={palette.paper} />
-          </Pressable>
+          <View style={styles.buttonRow}>
+            <Pressable
+              onPress={() => Linking.openURL(FIGMA_URL).catch(() => undefined)}
+              style={styles.primaryButton}
+            >
+              <Text style={styles.primaryButtonText}>See the Figma file</Text>
+              <Ionicons
+                name="arrow-up-outline"
+                size={17}
+                color={palette.paper}
+              />
+            </Pressable>
+            <Pressable
+              onPress={() => Linking.openURL(PRD_URL).catch(() => undefined)}
+              style={[styles.primaryButton, styles.secondaryButton]}
+            >
+              <Text
+                style={[styles.primaryButtonText, styles.secondaryButtonText]}
+              >
+                Read the PRD
+              </Text>
+              <Ionicons name="arrow-up-outline" size={17} color={orange} />
+            </Pressable>
+          </View>
         </View>
 
         <View style={[styles.coverFrame, { width: isMedium ? "100%" : "40%" }]}>
@@ -253,22 +272,25 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFF1EA",
   },
   pillText: { color: "#A5371F", fontFamily: "DMSansSemiBold", fontSize: 12 },
+  buttonRow: { flexDirection: "row", flexWrap: "wrap", gap: 12, marginTop: 28 },
   primaryButton: {
-    alignSelf: "flex-start",
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-    marginTop: 28,
     paddingHorizontal: 20,
     paddingVertical: 14,
     borderRadius: 30,
+    borderWidth: 1.5,
+    borderColor: orange,
     backgroundColor: orange,
   },
+  secondaryButton: { backgroundColor: palette.paper },
   primaryButtonText: {
     color: palette.paper,
     fontFamily: "DMSansBold",
     fontSize: 15,
   },
+  secondaryButtonText: { color: orange },
   coverFrame: {
     alignSelf: "center",
     maxWidth: 420,
